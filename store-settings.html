@@ -114,6 +114,121 @@
       </div>
     </section>
 
+    <!-- Trình Chỉnh Sửa Watermark & Chống Lưu Ảnh -->
+    <section class="glass-card rounded-3xl p-5 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-sm sm:text-base font-extrabold text-slate-900">🛡️ Watermark Logo &amp; Chống Lưu Ảnh Sản Phẩm</h2>
+          <p class="text-xs text-slate-500">Tự động đóng logo + tên Facebook + SĐT Zalo lên mọi hình ảnh (tính theo % kích thước từng ảnh dọc/ngang) và khóa tải ảnh về máy.</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <label class="inline-flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer bg-rose-50 px-3 py-1.5 rounded-full border border-rose-200">
+            <input type="checkbox" id="wmEnabledInput" class="accent-rose-600 w-4 h-4 cursor-pointer" onchange="renderWmPreview()">
+            <span>Bật Watermark</span>
+          </label>
+          <label class="inline-flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer bg-amber-50 px-3 py-1.5 rounded-full border border-amber-200">
+            <input type="checkbox" id="wmShowLogoInput" class="accent-rose-600 w-4 h-4 cursor-pointer" onchange="renderWmPreview()">
+            <span>Kèm Logo Gấu</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Cột trái: Thông số -->
+        <div class="lg:col-span-7 space-y-3 text-xs">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="font-bold text-slate-700 block mb-1">Dòng 1 (Tên Shop / Facebook)</label>
+              <input id="wmText1Input" type="text" placeholder="fb.com/gaubongq7" oninput="renderWmPreview()" class="w-full px-3 py-2 rounded-xl border border-rose-200 bg-white focus:outline-none focus:ring-2 focus:ring-rose-300">
+            </div>
+            <div>
+              <label class="font-bold text-slate-700 block mb-1">Dòng 2 (SĐT / Zalo)</label>
+              <input id="wmText2Input" type="text" placeholder="Zalo: 0333.870.846" oninput="renderWmPreview()" class="w-full px-3 py-2 rounded-xl border border-rose-200 bg-white focus:outline-none focus:ring-2 focus:ring-rose-300">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+            <div class="bg-rose-50/60 p-3 rounded-2xl border border-rose-100 space-y-1.5">
+              <div class="flex justify-between font-bold">
+                <span class="text-slate-700">📐 Kích thước (% cạnh nhỏ của ảnh)</span>
+                <span id="wmSizeVal" class="text-rose-600">58%</span>
+              </div>
+              <input id="wmSizeInput" type="range" min="20" max="92" step="1" class="w-full accent-rose-600 cursor-pointer" oninput="renderWmPreview()">
+              <p class="text-[10px] text-slate-500">Tự scale theo chiều rộng (ảnh dọc) hoặc chiều cao (ảnh ngang) để chữ luôn vừa khung.</p>
+            </div>
+
+            <div class="bg-rose-50/60 p-3 rounded-2xl border border-rose-100 space-y-1.5">
+              <div class="flex justify-between font-bold">
+                <span class="text-slate-700">💧 Độ đậm nhạt (Opacity)</span>
+                <span id="wmOpacityVal" class="text-rose-600">28%</span>
+              </div>
+              <input id="wmOpacityInput" type="range" min="8" max="85" step="1" class="w-full accent-rose-600 cursor-pointer" oninput="renderWmPreview()">
+              <p class="text-[10px] text-slate-500">Khuyên dùng 20% – 35% để đủ đọc mà không che mất bé gấu.</p>
+            </div>
+          </div>
+
+          <div class="bg-slate-50/80 p-3 rounded-2xl border border-slate-200 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-bold text-slate-700">📍 Vị trí Watermark (% Ngang / Dọc)</span>
+              <div class="flex flex-wrap gap-1 text-[10px] font-bold">
+                <button type="button" onclick="setWmPresetPos(50, 50)" class="px-2 py-1 rounded-full bg-rose-100 text-rose-700 hover:bg-rose-200 cursor-pointer">Giữa (50/50)</button>
+                <button type="button" onclick="setWmPresetPos(50, 18)" class="px-2 py-1 rounded-full bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 cursor-pointer">Trên Giữa</button>
+                <button type="button" onclick="setWmPresetPos(50, 84)" class="px-2 py-1 rounded-full bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 cursor-pointer">Dưới Giữa</button>
+                <button type="button" onclick="setWmPresetPos(92, 90)" class="px-2 py-1 rounded-full bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 cursor-pointer">Góc Dưới Phải</button>
+                <button type="button" onclick="setWmPresetPos(8, 10)" class="px-2 py-1 rounded-full bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 cursor-pointer">Góc Trên Trái</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <div class="flex justify-between text-[11px] font-semibold mb-1">
+                  <span>Ngang (X)</span>
+                  <span id="wmPosXVal" class="text-rose-600 font-bold">50%</span>
+                </div>
+                <input id="wmPosXInput" type="range" min="4" max="96" step="1" class="w-full accent-rose-600 cursor-pointer" oninput="renderWmPreview()">
+              </div>
+              <div>
+                <div class="flex justify-between text-[11px] font-semibold mb-1">
+                  <span>Dọc (Y)</span>
+                  <span id="wmPosYVal" class="text-rose-600 font-bold">50%</span>
+                </div>
+                <input id="wmPosYInput" type="range" min="4" max="96" step="1" class="w-full accent-rose-600 cursor-pointer" oninput="renderWmPreview()">
+              </div>
+            </div>
+          </div>
+
+          <div class="flex justify-end pt-1">
+            <button type="button" onclick="saveWatermarkFromInputs()" class="px-4 py-2 rounded-full text-xs font-bold bg-rose-600 text-white hover:bg-rose-700 shadow-xs cursor-pointer">
+              💾 Lưu Cài Đặt Watermark Ngay
+            </button>
+          </div>
+        </div>
+
+        <!-- Cột phải: Xem trước trực tiếp trên ảnh Dọc & Ngang -->
+        <div class="lg:col-span-5 bg-rose-50/50 rounded-2xl p-3.5 border border-rose-100 space-y-2.5">
+          <div class="flex items-center justify-between text-[11px] font-bold text-slate-700">
+            <span>👁️ Xem Trước Tự Co Giãn (Ảnh Dọc &amp; Ngang)</span>
+            <span class="text-rose-600">Live Preview</span>
+          </div>
+          <div class="grid grid-cols-2 gap-3 items-center">
+            <div class="space-y-1 text-center">
+              <div id="wmPreviewPortrait" class="relative w-full aspect-[3/4] rounded-xl overflow-hidden bg-gradient-to-br from-rose-200 via-pink-100 to-amber-100 border border-rose-200 shadow-xs select-none">
+                <div class="absolute inset-0 flex items-center justify-center text-4xl opacity-45 pointer-events-none">🧸</div>
+                <div id="wmPreviewBoxP" class="pointer-events-none select-none absolute z-10 flex items-center gap-1.5 text-white font-bold leading-tight text-left" style="text-shadow: 0 1px 4px rgba(0,0,0,0.65);"></div>
+              </div>
+              <span class="text-[10px] font-semibold text-slate-500">Ảnh Dọc (3:4)</span>
+            </div>
+            <div class="space-y-1 text-center">
+              <div id="wmPreviewLandscape" class="relative w-full aspect-[4/3] rounded-xl overflow-hidden bg-gradient-to-br from-amber-100 via-rose-100 to-pink-200 border border-rose-200 shadow-xs select-none">
+                <div class="absolute inset-0 flex items-center justify-center text-4xl opacity-45 pointer-events-none">🐻‍❄️</div>
+                <div id="wmPreviewBoxL" class="pointer-events-none select-none absolute z-10 flex items-center gap-1.5 text-white font-bold leading-tight text-left" style="text-shadow: 0 1px 4px rgba(0,0,0,0.65);"></div>
+              </div>
+              <span class="text-[10px] font-semibold text-slate-500">Ảnh Ngang (4:3)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Info Banner -->
     <div class="glass-card rounded-3xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
       <div>
@@ -355,6 +470,18 @@
       document.getElementById('heroTitle1Input').value = config.hero.title1 || 'Gấu Bông Quận 7';
       document.getElementById('heroTitle2Input').value = config.hero.title2 || 'Quà Tặng Người Yêu & Tốt Nghiệp';
       document.getElementById('heroDescInput').value = config.hero.desc || 'Gửi gắm yêu thương qua từng bé gấu lông mềm mịn chuẩn xịn — món quà ngọt ngào dành tặng người yêu, bạn gái hay mừng lễ tốt nghiệp ĐH Tôn Đức Thắng, RMIT. Ghé tiệm hoặc nhắn Zalo để được tư vấn chọn mẫu & giao hỏa tốc 1–2h tận tay tại Quận 7!';
+
+      // Populate Watermark Editor
+      const wm = { ...DEFAULT_WATERMARK, ...(config.watermark || {}) };
+      document.getElementById('wmEnabledInput').checked = wm.enabled !== false;
+      document.getElementById('wmShowLogoInput').checked = wm.showLogo !== false;
+      document.getElementById('wmText1Input').value = wm.text1 || DEFAULT_WATERMARK.text1;
+      document.getElementById('wmText2Input').value = wm.text2 || DEFAULT_WATERMARK.text2;
+      document.getElementById('wmSizeInput').value = wm.sizePct;
+      document.getElementById('wmOpacityInput').value = wm.opacity;
+      document.getElementById('wmPosXInput').value = wm.posX;
+      document.getElementById('wmPosYInput').value = wm.posY;
+      renderWmPreview();
 
       // 2. Load Google Sheet products
       const res = await fetch(GOOGLE_SHEET_CSV_URL, { cache: 'no-store' });
@@ -916,6 +1043,90 @@
         });
       }
     }
+
+    const DEFAULT_WATERMARK = {
+      enabled: true,
+      showLogo: true,
+      text1: 'fb.com/gaubongq7',
+      text2: 'Zalo: 0333.870.846',
+      sizePct: 58,
+      opacity: 28,
+      posX: 50,
+      posY: 50
+    };
+
+    function getWatermarkFormValues() {
+      return {
+        enabled: document.getElementById('wmEnabledInput').checked,
+        showLogo: document.getElementById('wmShowLogoInput').checked,
+        text1: document.getElementById('wmText1Input').value.trim(),
+        text2: document.getElementById('wmText2Input').value.trim(),
+        sizePct: Math.min(92, Math.max(20, parseInt(document.getElementById('wmSizeInput').value || '58', 10))),
+        opacity: Math.min(85, Math.max(8, parseInt(document.getElementById('wmOpacityInput').value || '28', 10))),
+        posX: Math.min(96, Math.max(4, parseInt(document.getElementById('wmPosXInput').value || '50', 10))),
+        posY: Math.min(96, Math.max(4, parseInt(document.getElementById('wmPosYInput').value || '50', 10)))
+      };
+    }
+
+    function escapeWmHtml(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function applyWmBoxPreview(containerId, boxId, wm) {
+      const container = document.getElementById(containerId);
+      const box = document.getElementById(boxId);
+      if (!container || !box) return;
+      if (!wm.enabled || (!wm.text1 && !wm.text2 && !wm.showLogo)) {
+        box.style.display = 'none';
+        return;
+      }
+      box.style.display = 'flex';
+      const w = container.clientWidth || 160;
+      const h = container.clientHeight || 160;
+      const minDim = Math.min(w, h);
+      const targetSpan = minDim * (wm.sizePct / 100);
+      const fontSize = Math.max(7, +(targetSpan * 0.115).toFixed(1));
+      const logoSize = Math.max(12, Math.round(fontSize * 2.15));
+
+      box.style.opacity = (wm.opacity / 100).toFixed(2);
+      box.style.left = wm.posX + '%';
+      box.style.top = wm.posY + '%';
+      box.style.transform = `translate(-${wm.posX}%, -${wm.posY}%)`;
+      box.style.maxWidth = '92%';
+      box.style.fontSize = fontSize + 'px';
+
+      const logoSvg = wm.showLogo
+        ? `<svg width="${logoSize}" height="${logoSize}" viewBox="0 0 64 64" style="flex-shrink:0;filter:drop-shadow(0 1px 2px rgba(0,0,0,0.45));"><circle cx="16" cy="18" r="10" fill="white" fill-opacity="0.92"/><circle cx="48" cy="18" r="10" fill="white" fill-opacity="0.92"/><circle cx="32" cy="36" r="21" fill="white" fill-opacity="0.95"/><circle cx="25" cy="32" r="2.6" fill="#8c1d40"/><circle cx="39" cy="32" r="2.6" fill="#8c1d40"/><ellipse cx="32" cy="40" rx="6" ry="4.2" fill="#fda4af"/><circle cx="32" cy="38.5" r="2.2" fill="#8c1d40"/></svg>`
+        : '';
+      const lines = [
+        wm.text1 ? `<div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeWmHtml(wm.text1)}</div>` : '',
+        wm.text2 ? `<div style="font-size:0.88em;opacity:0.95;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeWmHtml(wm.text2)}</div>` : ''
+      ].join('');
+      box.innerHTML = `${logoSvg}<div style="min-width:0;line-height:1.2;">${lines}</div>`;
+    }
+
+    function renderWmPreview() {
+      const wm = getWatermarkFormValues();
+      document.getElementById('wmSizeVal').textContent = wm.sizePct + '%';
+      document.getElementById('wmOpacityVal').textContent = wm.opacity + '%';
+      document.getElementById('wmPosXVal').textContent = wm.posX + '%';
+      document.getElementById('wmPosYVal').textContent = wm.posY + '%';
+      applyWmBoxPreview('wmPreviewPortrait', 'wmPreviewBoxP', wm);
+      applyWmBoxPreview('wmPreviewLandscape', 'wmPreviewBoxL', wm);
+    }
+
+    function setWmPresetPos(x, y) {
+      document.getElementById('wmPosXInput').value = x;
+      document.getElementById('wmPosYInput').value = y;
+      renderWmPreview();
+    }
+
+    function saveWatermarkFromInputs() {
+      config.watermark = getWatermarkFormValues();
+      saveConfig();
+    }
+
+    window.addEventListener('resize', renderWmPreview);
 
     init();
   </script>
