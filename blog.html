@@ -111,12 +111,34 @@
       </div>
     </section>
 
+    <!-- Thanh Sắp Xếp & Lọc Bài Đăng -->
+    <section class="bg-white/95 backdrop-blur-sm rounded-2xl px-4 py-3 border border-rose-100 shadow-xs flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-1.5 text-xs font-bold">
+        <span class="text-slate-500 mr-1">Lọc:</span>
+        <button type="button" onclick="setBlogFilter('all')" data-filter="all" class="blog-filter-btn px-3 py-1.5 rounded-full bg-rose-600 text-white cursor-pointer transition-colors">Tất cả (<span id="blogCountAll">5</span>)</button>
+        <button type="button" onclick="setBlogFilter('news')" data-filter="news" class="blog-filter-btn px-3 py-1.5 rounded-full bg-rose-50 text-rose-700 hover:bg-rose-100 cursor-pointer transition-colors">🆕 Tin mới</button>
+        <button type="button" onclick="setBlogFilter('guide')" data-filter="guide" class="blog-filter-btn px-3 py-1.5 rounded-full bg-rose-50 text-rose-700 hover:bg-rose-100 cursor-pointer transition-colors">🎓 Cẩm nang Q7</button>
+        <button type="button" onclick="setBlogFilter('fanpage')" data-filter="fanpage" class="blog-filter-btn px-3 py-1.5 rounded-full bg-rose-50 text-rose-700 hover:bg-rose-100 cursor-pointer transition-colors">📸 Mẫu Fanpage</button>
+      </div>
+
+      <div class="flex items-center gap-2 text-xs">
+        <label for="blogSortSelect" class="font-bold text-slate-600">Sắp xếp:</label>
+        <select id="blogSortSelect" onchange="sortAndFilterBlogPosts()" class="px-3 py-1.5 rounded-full border border-rose-200 bg-rose-50/70 text-rose-800 font-bold focus:outline-none focus:ring-2 focus:ring-rose-300 cursor-pointer">
+          <option value="newest">🕒 Mới nhất trước</option>
+          <option value="oldest">🕰️ Cũ nhất trước</option>
+          <option value="featured">⭐ Nổi bật nhất</option>
+        </select>
+      </div>
+    </section>
+
+    <div id="blogFeedList" class="space-y-8">
     <!-- BÀI MỚI HÔM NAY (30/11/2026): RA MẮT WEBSITE GAUBONGQUAN7.COM & FANPAGE FB.COM/GAUBONGQ7 -->
-    <article id="tim-shop-gaubongquan7" class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-rose-200 shadow-sm space-y-5">
+    <article id="tim-shop-gaubongquan7" data-date="2026-11-30" data-cat="news" data-featured="1" class="blog-item bg-white rounded-3xl p-6 sm:p-8 border-2 border-rose-200 shadow-sm space-y-5">
       <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-rose-600">
         <div class="flex flex-wrap items-center gap-2">
           <span class="px-2.5 py-0.5 rounded-full bg-rose-600 text-white">🔥 TIN MỚI HÔM NAY</span>
-          <span>📅 30/11/2026 · Thông báo chính thức từ Gấu Bông Q7</span>
+          <time datetime="2026-11-30" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200">📅 30/11/2026</time>
+          <span class="text-slate-500 font-semibold">· Thông báo chính thức từ Gấu Bông Q7</span>
         </div>
         <span class="text-[11px] text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">🌐 gaubongquan7.com</span>
       </div>
@@ -183,10 +205,13 @@
     </article>
 
     <!-- BÀI SEO 1: TỐT NGHIỆP TDTU & RMIT -->
-    <article id="tot-nghiep-tdtu-rmit" class="bg-white rounded-3xl p-6 sm:p-8 border border-rose-100 shadow-sm space-y-5">
-      <div class="flex flex-wrap items-center gap-2 text-xs font-bold text-rose-600">
-        <span class="px-2.5 py-0.5 rounded-full bg-rose-100">🎓 CHỦ ĐỀ HOT MÙA KỶ YẾU</span>
-        <span>· Khu vực: ĐH Tôn Đức Thắng (TDTU) & ĐH RMIT Quận 7</span>
+    <article id="tot-nghiep-tdtu-rmit" data-date="2026-11-28" data-cat="guide" data-featured="2" class="blog-item bg-white rounded-3xl p-6 sm:p-8 border border-rose-100 shadow-sm space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-rose-600">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded-full bg-rose-100">🎓 CHỦ ĐỀ HOT MÙA KỶ YẾU</span>
+          <time datetime="2026-11-28" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600">📅 28/11/2026</time>
+        </div>
+        <span class="text-slate-500 font-semibold">Khu vực: ĐH Tôn Đức Thắng (TDTU) & ĐH RMIT Quận 7</span>
       </div>
       <h2 class="text-xl sm:text-2xl font-cute font-bold text-slate-900">
         Gấu Bông Tặng Quà Tốt Nghiệp Đại Học Tôn Đức Thắng (TDTU) & RMIT Nam Sài Gòn — Ship Hoả Tốc 15 Phút
@@ -221,10 +246,13 @@
     </article>
 
     <!-- BÀI SEO 2: TÂN HƯNG, TÂN QUY, LOTTE MART NAM SÀI GÒN -->
-    <article id="tan-hung-lotte-q7" class="bg-white rounded-3xl p-6 sm:p-8 border border-rose-100 shadow-sm space-y-4">
-      <div class="flex flex-wrap items-center gap-2 text-xs font-bold text-amber-700">
-        <span class="px-2.5 py-0.5 rounded-full bg-amber-100">📍 ĐỊA CHỈ GẦN BẠN</span>
-        <span>· P. Tân Hưng · P. Tân Quy · Lotte Mart Nam Sài Gòn · Phú Mỹ Hưng</span>
+    <article id="tan-hung-lotte-q7" data-date="2026-11-26" data-cat="guide" data-featured="3" class="blog-item bg-white rounded-3xl p-6 sm:p-8 border border-rose-100 shadow-sm space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-amber-700">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded-full bg-amber-100">📍 ĐỊA CHỈ GẦN BẠN</span>
+          <time datetime="2026-11-26" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600">📅 26/11/2026</time>
+        </div>
+        <span class="text-slate-500 font-semibold">P. Tân Hưng · P. Tân Quy · Lotte Mart Nam Sài Gòn · Phú Mỹ Hưng</span>
       </div>
       <h2 class="text-xl sm:text-2xl font-cute font-bold text-slate-900">
         Shop Gấu Bông Tân Hưng Quận 7, Gần Lotte Nam Sài Gòn & Nguyễn Thị Thập — Mở Cửa 24/7
@@ -249,10 +277,13 @@
     </article>
 
     <!-- BÀI ĐĂNG TỪ FANPAGE GẤU BÔNG QUẬN 7 (ẢNH THẬT TRÊN GITHUB) -->
-    <section id="fanpage-posts" class="space-y-4">
+    <section id="fanpage-posts" data-date="2026-11-29" data-cat="fanpage" data-featured="4" class="blog-item space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 class="text-xl sm:text-2xl font-cute font-bold text-slate-900">📸 Bài Đăng Mới Cập Nhật Từ Fanpage Gấu Bông Quận 7</h2>
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <h2 class="text-xl sm:text-2xl font-cute font-bold text-slate-900">📸 Bài Đăng Mới Cập Nhật Từ Fanpage Gấu Bông Quận 7</h2>
+            <time datetime="2026-11-29" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600">📅 29/11/2026</time>
+          </div>
           <p class="text-xs text-slate-500">Hình ảnh chụp thật 100% tại tiệm — lưu trữ trực tiếp tốc độ cao</p>
         </div>
         <a href="https://www.facebook.com/gaubongq7" target="_blank" class="text-xs font-bold text-sky-700 hover:underline">Xem Fanpage Facebook ↗</a>
@@ -340,7 +371,11 @@
     </section>
 
     <!-- BÀI SEO 3: HƯỚNG DẪN CHỌN SIZE -->
-    <article id="chon-size-gau" class="bg-white rounded-3xl p-6 sm:p-8 border border-rose-100 shadow-sm space-y-4">
+    <article id="chon-size-gau" data-date="2026-11-24" data-cat="guide" data-featured="5" class="blog-item bg-white rounded-3xl p-6 sm:p-8 border border-rose-100 shadow-sm space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
+        <span class="px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-700">📏 CẨM NANG CHỌN SIZE</span>
+        <time datetime="2026-11-24" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600">📅 24/11/2026</time>
+      </div>
       <h2 class="text-xl sm:text-2xl font-cute font-bold text-slate-900">📏 Bí Quyết Chọn Size Gấu Bông Chuẩn Đẹp Theo Từng Dịp Tặng</h2>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
         <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/70">
@@ -361,6 +396,7 @@
         </div>
       </div>
     </article>
+    </div>
 
   </main>
 
@@ -368,5 +404,45 @@
     <p><strong>Gấu Bông Q7</strong> — Toà Đồng Kiến Phát, 90 Đường 77, P. Tân Quy, Quận 7, TP.HCM · Hotline/Zalo: <a href="https://zalo.me/0333870846" class="text-rose-600 font-bold">0333.870.846</a></p>
     <p class="mt-1"><a href="index.html" class="underline hover:text-rose-600">Trang chủ danh mục 50+ mẫu gấu</a> · <a href="https://maps.app.goo.gl/eLYNVKUNGd8gYN2K9" target="_blank" class="underline hover:text-rose-600">Chỉ đường Google Maps</a></p>
   </footer>
+
+  <script>
+    let currentBlogFilter = 'all';
+
+    function setBlogFilter(cat) {
+      currentBlogFilter = cat;
+      document.querySelectorAll('.blog-filter-btn').forEach(btn => {
+        const active = btn.dataset.filter === cat;
+        btn.classList.toggle('bg-rose-600', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('bg-rose-50', !active);
+        btn.classList.toggle('text-rose-700', !active);
+      });
+      sortAndFilterBlogPosts();
+    }
+
+    function sortAndFilterBlogPosts() {
+      const container = document.getElementById('blogFeedList');
+      if (!container) return;
+      const sortMode = (document.getElementById('blogSortSelect') && document.getElementById('blogSortSelect').value) || 'newest';
+      const items = Array.from(container.children).filter(el => el.classList.contains('blog-item'));
+
+      items.sort((a, b) => {
+        if (sortMode === 'featured') {
+          return (Number(a.dataset.featured) || 99) - (Number(b.dataset.featured) || 99);
+        }
+        const da = new Date(a.dataset.date || '2026-01-01').getTime();
+        const db = new Date(b.dataset.date || '2026-01-01').getTime();
+        return sortMode === 'oldest' ? da - db : db - da;
+      });
+
+      items.forEach(item => {
+        const show = currentBlogFilter === 'all' || item.dataset.cat === currentBlogFilter;
+        item.style.display = show ? '' : 'none';
+        container.appendChild(item);
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', sortAndFilterBlogPosts);
+  </script>
 </body>
 </html>
