@@ -35,6 +35,42 @@
       }
     }
   </script>
+  <style>
+    .blog-item {
+      scroll-margin-top: 84px;
+    }
+    @keyframes sakuraCardGlow {
+      0% {
+        background-color: #ffe3ee;
+        box-shadow: 0 0 0 4px rgba(244, 114, 182, 0.35), 0 14px 36px -8px rgba(244, 63, 94, 0.24);
+      }
+      22% {
+        background-color: #ffeaf2;
+        box-shadow: 0 0 0 4px rgba(244, 114, 182, 0.28), 0 14px 36px -8px rgba(244, 63, 94, 0.18);
+      }
+      100% {
+        background-color: #ffffff;
+        box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      }
+    }
+    @keyframes sakuraSectionGlow {
+      0% {
+        background-color: rgba(255, 227, 238, 0.85);
+        box-shadow: 0 0 0 6px rgba(255, 227, 238, 0.65);
+      }
+      100% {
+        background-color: transparent;
+        box-shadow: 0 0 0 0 rgba(255, 227, 238, 0);
+      }
+    }
+    article.sakura-jump-glow {
+      animation: sakuraCardGlow 2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    section.sakura-jump-glow {
+      border-radius: 1.5rem;
+      animation: sakuraSectionGlow 2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+  </style>
 
   <!-- Schema.org Blog & Local SEO FAQ -->
   <script type="application/ld+json">
@@ -445,7 +481,38 @@
       });
     }
 
-    document.addEventListener('DOMContentLoaded', sortAndFilterBlogPosts);
+    document.addEventListener('DOMContentLoaded', () => {
+      sortAndFilterBlogPosts();
+      if (window.location.hash) {
+        const initTarget = document.querySelector(window.location.hash);
+        if (initTarget) setTimeout(() => triggerSakuraJumpGlow(initTarget), 120);
+      }
+    });
+
+    function triggerSakuraJumpGlow(el) {
+      if (!el) return;
+      el.classList.remove('sakura-jump-glow');
+      void el.offsetWidth;
+      el.classList.add('sakura-jump-glow');
+      clearTimeout(el._sakuraGlowTimer);
+      el._sakuraGlowTimer = setTimeout(() => el.classList.remove('sakura-jump-glow'), 2050);
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', function (e) {
+        const hash = this.getAttribute('href');
+        if (!hash || hash === '#') return;
+        const target = document.querySelector(hash);
+        if (!target) return;
+        e.preventDefault();
+        if (currentBlogFilter !== 'all' && target.dataset && target.dataset.cat && target.dataset.cat !== currentBlogFilter) {
+          setBlogFilter('all');
+        }
+        history.replaceState(null, '', hash);
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        triggerSakuraJumpGlow(target);
+      });
+    });
 
     // Tự động làm mới khi quay lại bằng Back/Forward hoặc khi chuyển tab nếu có bản cập nhật mới
     (function initSmartAutoRefresh() {
