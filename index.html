@@ -18,6 +18,7 @@
   <meta name="description" content="Gấu Bông Quận 7 (90 Đường 77, Tân Quy) - Chuyên gấu bông đẹp tặng bạn gái, người yêu & quà mừng tốt nghiệp sinh viên ĐH Tôn Đức Thắng, RMIT, gần Lotte Nam Sài Gòn. Giao hỏa tốc 1-2h, mở 24/7." />
   <meta name="keywords" content="gấu bông quận 7, gau bong quan 7, gấu bông tặng bạn gái quận 7, gấu bông tặng người yêu, gấu bông tặng quà tốt nghiệp quận 7, gấu bông đại học tôn đức thắng, gấu bông rmit, gấu bông tân hưng, gấu bông lotte nam sài gòn" />
   <meta property="og:site_name" content="Gấu Bông Q7" />
+  <meta property="og:url" content="https://gaubongquan7.com/" />
   <meta property="og:title" content="Gấu Bông Quận 7 — Quà Tặng Bạn Gái, Người Yêu & Tốt Nghiệp Đại Học" />
   <meta property="og:description" content="Đầy đủ mẫu gấu bông Bobova, Jellycat, Capybara & Bó hoa gấu bông tặng bạn gái, người yêu, mừng tốt nghiệp TDTU, RMIT. Giao hỏa tốc 1-2h tại Quận 7!" />
   <meta property="og:image" content="https://gaubongquan7.com/images/IMG_3407.JPG" />
@@ -525,8 +526,7 @@
 
   </style>
 
-  <!-- Canonical & Robots -->
-  <link rel="canonical" href="https://gaubongquan7.com/" />
+  <!-- Robots -->
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
 
   <!-- Schema.org WebSite Name (Thay thế 'GitHub Pages documentation' trên Google Search) -->
@@ -822,50 +822,58 @@
     </div>
   </div>
 
-  <!-- Top App Bar (Material 3 Elevated Header) -->
+  <!-- Top App Bar (Material 3 Elevated Header — Zero-Overlap Responsive) -->
   <header class="sticky top-0 z-40 w-full bg-white/90 backdrop-blur-md border-b border-m3-outline-variant/30 transition-all shadow-xs">
-    <div class="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-18 py-2.5 sm:py-3 flex items-center justify-between gap-2 sm:gap-4">
+    <div class="w-full max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8 h-14 sm:h-18 py-2 sm:py-2.5 flex items-center justify-between gap-2 sm:gap-4">
       
       <!-- Brand Logo & Title -->
-      <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+      <div class="flex items-center gap-2 sm:gap-3 flex-1 min-w-0">
         <!-- 🐾 Bấm vào biểu tượng chân chó để vào Cài đặt Thứ tự & Nhãn Sản phẩm -->
-        <a href="store-settings.html" title="Cài đặt thứ tự & gắn nhãn Best Seller / New" class="w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-m3-primary-container flex-shrink-0 flex items-center justify-center text-m3-primary shadow-xs hover:scale-110 hover:bg-rose-200 transition-all">
+        <a href="store-settings.html" title="Cài đặt thứ tự & gắn nhãn Best Seller / New" class="w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-m3-primary-container flex-shrink-0 flex items-center justify-center text-m3-primary shadow-xs hover:scale-105 hover:bg-rose-200 transition-all">
           <span class="material-symbols-outlined text-xl sm:text-2xl fill">pets</span>
         </a>
-        <a href="#" class="min-w-0 group">
-          <div class="flex items-center gap-1.5 sm:gap-2">
-            <span class="font-cute font-bold text-base sm:text-xl tracking-tight text-m3-primary truncate group-hover:opacity-85 transition-opacity">Gấu Bông Q7</span>
-            <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-100 text-emerald-800 flex-shrink-0">
+        <a href="#" class="min-w-0 flex-1 group">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="font-cute font-bold text-[15px] sm:text-xl tracking-tight text-m3-primary whitespace-nowrap truncate group-hover:opacity-85 transition-opacity">Gấu Bông Q7</span>
+            <span class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-100 text-emerald-800 flex-shrink-0">
               <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> Mở 24/7
             </span>
           </div>
-          <p class="text-[11px] sm:text-xs text-m3-on-surface-variant font-medium truncate">90 Đường 77, P. Tân Quy, Quận 7</p>
+          <p class="text-[10px] sm:text-xs text-m3-on-surface-variant font-medium truncate leading-tight mt-0.5">
+            <span class="sm:hidden inline-flex items-center gap-1 text-emerald-700 font-bold"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>24/7 ·</span>
+            90 Đường 77, Tân Quy, Q7
+          </p>
         </a>
       </div>
 
-      <!-- Quick Action Buttons -->
-      <div class="flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
-        <!-- 🐧/🦆 Đổi Linh Vật 3D (Bên trái nút Lượt xem) -->
-        <button id="mascotToggleBtn" onclick="toggleMascotModel()" title="Đổi linh vật 3D theo chuột (Cánh cụt / Vịt ngỗng)" class="marshmallow-btn inline-flex items-center gap-1 px-2.5 py-1.5 sm:py-2 rounded-m3-full text-xs font-bold bg-amber-100/90 text-amber-900 border border-amber-300/70 hover:bg-amber-200 transition-colors shadow-xs cursor-pointer">
-          <span id="mascotToggleIcon">🐧</span>
-          <span class="hidden lg:inline">Đổi thú</span>
-        </button>
-        <!-- 📊 Thống Kê Lượt Xem Trang (Bấm để mở trang Analytics chi tiết) -->
-        <a href="analytics.html" id="visitorStatsBtn" title="Xem báo cáo phân tích & thống kê chi tiết" class="marshmallow-btn inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-m3-full text-xs font-bold bg-pink-100/90 text-rose-700 hover:bg-pink-200 transition-colors shadow-xs">
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-          <span id="visitorStatsNum">...</span> <span class="hidden sm:inline">lượt xem</span>
-        </a>
-        <a href="sakura-settings.html" id="toggleSakuraBtn" title="Cài đặt hiệu ứng Hoa Anh Đào 3D (Số lượng, Kích thước, Tốc độ)" class="marshmallow-btn inline-flex items-center justify-center w-8 h-8 rounded-m3-full text-xs bg-pink-50 hover:bg-pink-100 transition-colors shadow-xs cursor-pointer">
-          🌸
-        </a>
+      <!-- Quick Action Pill Cluster & CTA -->
+      <div class="flex items-center gap-1.5 sm:gap-2.5 flex-shrink-0">
+        <div class="inline-flex items-center gap-0.5 sm:gap-1 p-0.5 sm:p-1 rounded-full bg-rose-50/90 border border-rose-200/75 shadow-xs">
+          <!-- 🐧/🦆 Đổi Linh Vật 3D -->
+          <button id="mascotToggleBtn" onclick="toggleMascotModel()" title="Đổi linh vật 3D theo chuột (Cánh cụt / Vịt ngỗng)" class="inline-flex items-center justify-center gap-1 h-7 sm:h-8 px-2 sm:px-2.5 rounded-full text-xs font-bold bg-amber-100/90 text-amber-900 hover:bg-amber-200 transition-colors cursor-pointer">
+            <span id="mascotToggleIcon">🐧</span>
+            <span class="hidden lg:inline">Đổi thú</span>
+          </button>
+          <!-- 📊 Thống Kê Lượt Xem Trang (Bảo vệ bằng mật khẩu) -->
+          <a href="analytics.html" id="visitorStatsBtn" title="Xem báo cáo phân tích & thống kê chi tiết" class="inline-flex items-center gap-1 h-7 sm:h-8 px-2 sm:px-2.5 rounded-full text-[11px] sm:text-xs font-bold bg-white text-rose-700 hover:bg-pink-100/80 transition-colors">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse flex-shrink-0"></span>
+            <span id="visitorStatsNum">...</span>
+            <span class="hidden md:inline">lượt xem</span>
+          </a>
+          <!-- 🌸 Cài Đặt Hoa Anh Đào -->
+          <a href="sakura-settings.html" id="toggleSakuraBtn" title="Cài đặt hiệu ứng Hoa Anh Đào 3D (Số lượng, Kích thước, Tốc độ)" class="inline-flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-full text-xs bg-white/80 hover:bg-pink-100 transition-colors cursor-pointer">
+            🌸
+          </a>
+        </div>
+
         <a href="https://maps.app.goo.gl/eLYNVKUNGd8gYN2K9" target="_blank" onclick="trackGaubongEvent('gaubongq7-click-maps', 'click_maps')" class="hidden md:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-m3-full text-xs font-semibold bg-m3-surface-container text-m3-on-surface hover:bg-m3-surface-container-high transition-colors">
           <span class="material-symbols-outlined text-sm text-m3-primary">location_on</span>
           Chỉ đường
         </a>
-        <a href="https://zalo.me/0333870846" target="_blank" onclick="trackGaubongEvent('gaubongq7-click-zalo-quick', 'click_zalo', {location:'header'})" class="btn-tactile inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-m3-full text-xs sm:text-sm font-bold bg-m3-primary text-white hover:bg-m3-primary-hover shadow-xs transition-all">
-          <span class="material-symbols-outlined text-base">chat</span>
+        <a href="https://zalo.me/0333870846" target="_blank" onclick="trackGaubongEvent('gaubongq7-click-zalo-quick', 'click_zalo', {location:'header'})" class="btn-tactile inline-flex items-center gap-1 sm:gap-2 px-2.5 sm:px-4 h-8 sm:h-9 rounded-m3-full text-xs sm:text-sm font-bold bg-m3-primary text-white hover:bg-m3-primary-hover shadow-xs transition-all">
+          <span class="material-symbols-outlined text-[15px] sm:text-base">chat</span>
           <span class="hidden sm:inline">Hỏi Giá Zalo 0333.870.846</span>
-          <span class="sm:hidden font-bold">Chat Zalo</span>
+          <span class="sm:hidden font-bold">Zalo</span>
         </a>
       </div>
 
@@ -1164,6 +1172,7 @@
           <p class="text-xs text-m3-on-surface-variant font-medium">📍 90 Đường 77, P. Tân Quy, Quận 7, TP.HCM</p>
           <p class="text-xs text-m3-on-surface-variant font-medium">📲 Hotline/Zalo: <strong>0333.870.846</strong></p>
           <p class="text-xs text-m3-on-surface-variant font-medium">🌐 Fanpage: <a href="https://www.facebook.com/gaubongq7" target="_blank" rel="noopener noreferrer" class="text-m3-primary hover:underline font-semibold">fb.com/gaubongq7</a></p>
+          <p class="text-xs text-m3-on-surface-variant font-medium">🌍 Website: <a href="https://gaubongquan7.com" class="text-m3-primary hover:underline font-semibold">gaubongquan7.com</a></p>
           <p class="text-xs text-m3-on-surface-variant font-medium">📝 Nhật ký mẫu mới: <a href="blog.html" class="text-m3-primary hover:underline font-semibold">Blog Gấu Bông Q7</a></p>
         </div>
         <div class="space-y-2">
@@ -1174,7 +1183,7 @@
         </div>
       </div>
       <div class="pt-6 border-t border-m3-outline-variant/30 text-center text-xs text-m3-outline">
-        © 2026 Gấu Bông Q7. Thiết kế chuẩn Google Material 3. Báo giá trực tiếp qua Zalo / Fanpage.
+        © 2026 Gấu Bông Q7 (gaubongquan7.com). Thiết kế chuẩn Google Material 3. Báo giá trực tiếp qua Zalo / Fanpage.
       </div>
     </div>
   </footer>
