@@ -6,7 +6,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <meta name="gbq7-ver" content="v2026.11.30-01" />
+  <meta name="gbq7-ver" content="v2026.11.30-02" />
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -1250,7 +1250,7 @@
       </div>
       <div class="pt-6 border-t border-m3-outline-variant/30 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-m3-outline">
         <span>© 2026 Gấu Bông Q7 (gaubongquan7.com). Thiết kế chuẩn Google Material 3. Báo giá trực tiếp qua Zalo / Fanpage.</span>
-        <span id="siteVersionBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-m3-surface-container text-[11px] font-mono font-bold text-m3-on-surface-variant border border-m3-outline-variant/40">v2026.11.30-01</span>
+        <span id="siteVersionBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-m3-surface-container text-[11px] font-mono font-bold text-m3-on-surface-variant border border-m3-outline-variant/40">v2026.11.30-02</span>
       </div>
     </div>
   </footer>
@@ -1337,7 +1337,11 @@
   </div>
 
   <!-- Floating Action Buttons (FAB) -->
-  <div class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 flex flex-col gap-2.5 sm:gap-3">
+  <div class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 flex flex-col items-center gap-2.5 sm:gap-3">
+    <!-- Back to Top FAB -->
+    <button id="backToTopBtn" type="button" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" title="Lên đầu trang (Back to top)" aria-label="Lên đầu trang" class="hidden w-10 h-10 sm:w-11 sm:h-11 rounded-m3-full bg-white/95 backdrop-blur-xs text-rose-600 items-center justify-center shadow-m3-2 hover:scale-110 hover:bg-rose-50 transition-all border border-rose-200 cursor-pointer">
+      <span class="material-symbols-outlined text-xl">arrow_upward</span>
+    </button>
     <!-- Call Phone FAB -->
     <a href="tel:0333870846" title="Gọi hotline" class="w-11 h-11 sm:w-13 sm:h-13 rounded-m3-full bg-white text-emerald-600 flex items-center justify-center shadow-m3-2 hover:scale-110 transition-transform border border-emerald-100">
       <span class="material-symbols-outlined text-xl sm:text-2xl fill">call</span>
@@ -3652,6 +3656,23 @@
         setTimeout(() => card.classList.remove('ring-4', 'ring-rose-300'), 1800);
       }
     }
+
+    // Hiện nút Back to top khi cuộn xuống
+    (function initBackToTop() {
+      const btn = document.getElementById('backToTopBtn');
+      if (!btn) return;
+      function toggleBtn() {
+        if (window.scrollY > 240) {
+          btn.classList.remove('hidden');
+          btn.classList.add('flex');
+        } else {
+          btn.classList.add('hidden');
+          btn.classList.remove('flex');
+        }
+      }
+      window.addEventListener('scroll', toggleBtn, { passive: true });
+      toggleBtn();
+    })();
 
     // Tự động làm mới khi quay lại bằng Back/Forward hoặc khi có bản cập nhật mới (hỗ trợ cả Cloudflare Worker không trả ETag)
     (function initSmartAutoRefresh() {
