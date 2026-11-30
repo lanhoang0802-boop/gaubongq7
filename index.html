@@ -3503,6 +3503,39 @@
       scanAllImages();
     })();
 
+    // Tự động làm mới khi quay lại bằng Back/Forward hoặc khi chuyển tab nếu có bản cập nhật mới
+    (function initSmartAutoRefresh() {
+      window.addEventListener('pageshow', function (e) {
+        if (e.persisted) window.location.reload();
+      });
+
+      let initialVer = null;
+      let lastCheck = 0;
+      async function checkUpdate(forceReload) {
+        const now = Date.now();
+        if (now - lastCheck < 4000) return;
+        lastCheck = now;
+        try {
+          const url = window.location.pathname + '?_chk=' + now;
+          const res = await fetch(url, { method: 'HEAD', cache: 'no-store' });
+          if (!res.ok) return;
+          const ver = (res.headers.get('etag') || '') + '|' + (res.headers.get('last-modified') || '');
+          if (!ver || ver === '|') return;
+          if (initialVer === null) {
+            initialVer = ver;
+          } else if (forceReload && ver !== initialVer) {
+            window.location.reload();
+          }
+        } catch {}
+      }
+
+      checkUpdate(false);
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') checkUpdate(true);
+      });
+      window.addEventListener('focus', () => checkUpdate(true));
+    })();
+
   </script>
   </body>
 </html>
