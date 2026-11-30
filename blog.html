@@ -154,7 +154,7 @@
     <section class="bg-white/95 backdrop-blur-sm rounded-2xl px-4 py-3 border border-rose-100 shadow-xs flex flex-wrap items-center justify-between gap-3">
       <div class="flex flex-wrap items-center gap-1.5 text-xs font-bold">
         <span class="text-slate-500 mr-1">Lọc:</span>
-        <button type="button" onclick="setBlogFilter('all')" data-filter="all" class="blog-filter-btn px-3 py-1.5 rounded-full bg-rose-600 text-white cursor-pointer transition-colors">Tất cả (<span id="blogCountAll">5</span>)</button>
+        <button type="button" onclick="setBlogFilter('all')" data-filter="all" class="blog-filter-btn px-3 py-1.5 rounded-full bg-rose-600 text-white cursor-pointer transition-colors">Tất cả (<span id="blogCountAll">6</span>)</button>
         <button type="button" onclick="setBlogFilter('news')" data-filter="news" class="blog-filter-btn px-3 py-1.5 rounded-full bg-rose-50 text-rose-700 hover:bg-rose-100 cursor-pointer transition-colors">🆕 Tin mới</button>
         <button type="button" onclick="setBlogFilter('guide')" data-filter="guide" class="blog-filter-btn px-3 py-1.5 rounded-full bg-rose-50 text-rose-700 hover:bg-rose-100 cursor-pointer transition-colors">🎓 Cẩm nang Q7</button>
         <button type="button" onclick="setBlogFilter('fanpage')" data-filter="fanpage" class="blog-filter-btn px-3 py-1.5 rounded-full bg-rose-50 text-rose-700 hover:bg-rose-100 cursor-pointer transition-colors">📸 Mẫu Fanpage</button>
@@ -171,6 +171,40 @@
     </section>
 
     <div id="blogFeedList" class="space-y-8">
+    <!-- BÀI HƯỚNG DẪN TÌM ĐƯỜNG & MUA GẤU (LINK TRANG RIÊNG) -->
+    <article id="tim-duong-gaubongq7" data-date="2026-11-30" data-cat="guide" data-featured="1" class="blog-item bg-white rounded-3xl p-6 sm:p-8 border-2 border-rose-200 shadow-sm space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-rose-600">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded-full bg-rose-600 text-white">📍 HƯỚNG DẪN CHI TIẾT</span>
+          <time datetime="2026-11-30" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200">📅 30/11/2026</time>
+        </div>
+        <span class="text-slate-500 font-semibold">90 Đường 77, Tân Quy, Quận 7</span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+        <a href="huong-dan-mua-va-tim-duong.html" class="md:col-span-5 block rounded-2xl overflow-hidden border border-rose-200 shadow-xs">
+          <img src="images/guide/map-route-q7.jpg" alt="Sơ đồ chỉ đường đến Gấu Bông Quận 7" class="w-full h-48 object-cover hover:scale-105 transition-transform duration-300">
+        </a>
+        <div class="md:col-span-7 space-y-3 text-sm text-slate-700 leading-relaxed">
+          <h2 class="text-xl sm:text-2xl font-cute font-bold text-slate-900">
+            <a href="huong-dan-mua-va-tim-duong.html" class="hover:text-rose-600 transition-colors">
+              Tìm Đường Đến Gấu Bông Quận 7 &amp; Cách Nhận Gấu Tận Tay Siêu Nhanh (24/7) →
+            </a>
+          </h2>
+          <p>
+            Xem bản đồ chỉ đường từ Nguyễn Thị Thập (gần HASAKI) rẽ vào Đ. Số 30 tới 90 Đường 77, ảnh mặt tiền mốc nhận biết (<strong>Cổng Đồng Kiến Phát &amp; Xe điện Khánh Chương</strong>), cách cô chủ mang gấu cùng túi quà xinh xuống giao tận nơi, lưu ý ship gấp đêm khuya và bộ ảnh thật giao gấu cho khách.
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <a href="huong-dan-mua-va-tim-duong.html" class="px-4 py-2 rounded-full text-xs font-bold bg-rose-600 text-white hover:bg-rose-700 shadow-xs">
+              📖 Đọc Bài Hướng Dẫn Chi Tiết →
+            </a>
+            <a href="https://maps.app.goo.gl/eLYNVKUNGd8gYN2K9" target="_blank" class="px-4 py-2 rounded-full text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100">
+              🗺️ Mở Google Maps
+            </a>
+          </div>
+        </div>
+      </div>
+    </article>
+
     <!-- BÀI MỚI HÔM NAY (30/11/2026): RA MẮT WEBSITE GAUBONGQUAN7.COM & FANPAGE FB.COM/GAUBONGQ7 -->
     <article id="tim-shop-gaubongquan7" data-date="2026-11-30" data-cat="news" data-featured="1" class="blog-item bg-white rounded-3xl p-6 sm:p-8 border-2 border-rose-200 shadow-sm space-y-5">
       <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-rose-600">
