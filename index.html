@@ -6,7 +6,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <meta name="gbq7-ver" content="20261130-1145" />
+  <meta name="gbq7-ver" content="20261130-1148" />
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -1387,14 +1387,32 @@
       return num.toLocaleString('vi-VN') + 'đ';
     }
 
+    // Tải CSV trực tiếp từ Google Sheets: ưu tiên gviz (200 OK trực tiếp, không 307 redirect gây lỗi ở Incognito) + retry tự động
+    async function fetchLiveSheetCsv() {
+      const t = Date.now();
+      const endpoints = [
+        `https://docs.google.com/spreadsheets/d/${GOOGLE_SHEET_ID}/gviz/tq?tqx=out:csv&headers=0&t=${t}`,
+        GOOGLE_SHEET_CSV_URL + (GOOGLE_SHEET_CSV_URL.includes('?') ? '&' : '?') + 't=' + t,
+        `https://docs.google.com/spreadsheets/d/${GOOGLE_SHEET_ID}/gviz/tq?tqx=out:csv&headers=0&t=${t + 1}`
+      ];
+      for (const url of endpoints) {
+        try {
+          const r = await fetch(url, { cache: 'no-store' });
+          if (!r.ok) continue;
+          const txt = await r.text();
+          if (txt && (txt.includes('Mã Sản Phẩm') || txt.includes('Tên Sản Phẩm'))) return txt;
+        } catch {}
+      }
+      return null;
+    }
+
     // Tự động load dữ liệu: Tải song song Google Sheet + cấu hình Apps Script để hiển thị nhanh nhất
     async function loadCatalogData() {
       let loadedFromGoogleSheet = false;
       const GBQ7_SYNC_URL = 'https://script.google.com/macros/s/AKfycbzFSYTMoSm8MG861nAFVol2Z9JX1Pg3QM4lAkwtkS5B7PckQHJ-qTRso7xUtEzNNz9mgQ/exec';
 
-      const sheetPromise = (GOOGLE_SHEET_CSV_URL && GOOGLE_SHEET_CSV_URL.trim() !== '')
-        ? fetch(GOOGLE_SHEET_CSV_URL + (GOOGLE_SHEET_CSV_URL.includes('?') ? '&' : '?') + 't=' + Date.now(), { cache: 'no-store' })
-            .then(r => { if (!r.ok) throw new Error('Sheet HTTP ' + r.status); return r.text(); })
+      const sheetPromise = (GOOGLE_SHEET_ID || (GOOGLE_SHEET_CSV_URL && GOOGLE_SHEET_CSV_URL.trim() !== ''))
+        ? fetchLiveSheetCsv()
         : Promise.resolve(null);
 
       const gasPromise = fetch(GBQ7_SYNC_URL + '?t=' + Date.now(), { cache: 'no-store' })
