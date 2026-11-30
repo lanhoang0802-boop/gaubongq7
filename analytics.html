@@ -25,6 +25,25 @@
   </style>
 </head>
 <body class="min-h-screen pb-16">
+  <!-- 🔒 Màn hình khoá mật khẩu Admin (080219) -->
+  <div id="adminLockOverlay" class="fixed inset-0 z-[100] bg-rose-50/95 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 sm:p-7 shadow-2xl border border-rose-100 text-center space-y-4">
+      <div class="w-14 h-14 mx-auto rounded-full bg-rose-100 text-rose-600 flex items-center justify-center text-2xl shadow-xs">📊</div>
+      <div>
+        <h2 class="text-lg font-extrabold text-slate-900">Thống Kê Gấu Bông Q7</h2>
+        <p class="text-xs text-slate-500 mt-1">Nhập mật khẩu quản trị viên để xem phân tích chi tiết</p>
+      </div>
+      <form onsubmit="unlockAnalytics(event)" class="space-y-3">
+        <input id="adminPassInput" type="password" inputmode="numeric" autofocus placeholder="Nhập mật khẩu..." class="w-full px-4 py-2.5 rounded-full border border-rose-200 text-center text-sm font-bold tracking-widest focus:outline-none focus:ring-2 focus:ring-rose-400">
+        <p id="adminPassErr" class="text-xs font-bold text-rose-600 hidden">Mật khẩu chưa đúng, vui lòng thử lại!</p>
+        <button type="submit" class="w-full py-2.5 rounded-full text-sm font-bold bg-rose-600 text-white hover:bg-rose-700 transition-colors shadow-sm cursor-pointer">
+          🔓 Mở Khoá Thống Kê
+        </button>
+      </form>
+      <a href="index.html" class="inline-block text-xs font-semibold text-slate-500 hover:text-rose-600">← Quay lại Cửa Hàng</a>
+    </div>
+  </div>
+
   <!-- Header -->
   <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-rose-100">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
@@ -48,6 +67,9 @@
         <button onclick="loadAllAnalytics()" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-bold bg-rose-600 text-white hover:bg-rose-700 transition-colors cursor-pointer">
           <span class="material-symbols-outlined text-sm">refresh</span>
           Làm mới
+        </button>
+        <button onclick="lockAnalytics()" title="Khoá lại trang thống kê" class="px-2.5 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors cursor-pointer">
+          🔒
         </button>
       </div>
     </div>
@@ -455,7 +477,48 @@
       });
     }
 
-    document.addEventListener('DOMContentLoaded', loadAllAnalytics);
+    const ADMIN_AUTH_KEY = 'gbq7_admin_unlocked';
+    let analyticsLoaded = false;
+
+    function isAnalyticsUnlocked() {
+      return localStorage.getItem(ADMIN_AUTH_KEY) === '1';
+    }
+
+    (function checkAnalyticsLock() {
+      if (isAnalyticsUnlocked()) {
+        const ov = document.getElementById('adminLockOverlay');
+        if (ov) ov.classList.add('hidden');
+      }
+    })();
+
+    function unlockAnalytics(e) {
+      e.preventDefault();
+      const val = (document.getElementById('adminPassInput').value || '').trim();
+      if (val === '080219') {
+        localStorage.setItem(ADMIN_AUTH_KEY, '1');
+        document.getElementById('adminLockOverlay').classList.add('hidden');
+        document.getElementById('adminPassErr').classList.add('hidden');
+        if (!analyticsLoaded) {
+          analyticsLoaded = true;
+          loadAllAnalytics();
+        }
+      } else {
+        document.getElementById('adminPassErr').classList.remove('hidden');
+      }
+    }
+
+    function lockAnalytics() {
+      localStorage.removeItem(ADMIN_AUTH_KEY);
+      document.getElementById('adminPassInput').value = '';
+      document.getElementById('adminLockOverlay').classList.remove('hidden');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      if (isAnalyticsUnlocked()) {
+        analyticsLoaded = true;
+        loadAllAnalytics();
+      }
+    });
   </script>
 </body>
 </html>
