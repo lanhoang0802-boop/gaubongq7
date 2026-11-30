@@ -272,10 +272,15 @@
             📸 Hình Thật Giao Gấu &amp; Đóng Túi Xinh Cho Khách Quận 7
           </h2>
         </div>
-        <a href="index.html" class="text-xs font-bold text-rose-600 hover:underline">Xem toàn bộ 50+ mẫu gấu →</a>
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="driveGalleryBadge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200">
+            🔄 Tự động đồng bộ từ Google Drive
+          </span>
+          <a href="index.html" class="text-xs font-bold text-rose-600 hover:underline">Xem toàn bộ 50+ mẫu gấu →</a>
+        </div>
       </div>
 
-      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+      <div id="liveDriveGalleryGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
         <figure class="rounded-2xl overflow-hidden border border-rose-100 bg-rose-50/30">
           <img src="images/guide/delivery-5.jpg" alt="Gấu bông đóng túi quà Happy Life giao tận tay khách" class="w-full aspect-square object-cover hover:scale-105 transition-transform duration-300">
           <figcaption class="p-2 text-[11px] font-semibold text-slate-600 text-center">Đóng túi quà xinh mang xuống giao khách</figcaption>
@@ -344,7 +349,59 @@
     <p class="mt-1"><a href="index.html" class="underline hover:text-rose-600">Trang chủ (gaubongquan7.com)</a> · <a href="blog.html" class="underline hover:text-rose-600">Blog Gấu Bông Q7</a></p>
   </footer>
 
+  <!-- Lightbox xem ảnh thật phóng to -->
+  <div id="guidePhotoModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-xs items-center justify-center p-4" onclick="this.classList.add('hidden');this.classList.remove('flex')">
+    <button type="button" aria-label="Đóng" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/90 text-slate-900 font-bold text-lg shadow-md hover:bg-white cursor-pointer">✕</button>
+    <img id="guidePhotoModalImg" src="" alt="Ảnh thật Gấu Bông Q7" class="max-w-full max-h-[88vh] rounded-2xl shadow-2xl object-contain" onclick="event.stopPropagation()">
+  </div>
+
   <script>
+    function openGuidePhoto(src, alt) {
+      const modal = document.getElementById('guidePhotoModal');
+      const img = document.getElementById('guidePhotoModalImg');
+      if (!modal || !img) return;
+      img.src = src;
+      img.alt = alt || 'Ảnh thật Gấu Bông Q7';
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    // Tự động tải toàn bộ ảnh thật từ thư mục Google Drive qua Apps Script
+    (async function loadLiveDriveGallery() {
+      const FOLDER_ID = '1P8JiYfIvhyy1xd12PBYEWfPw5tN1euRu';
+      const SYNC_URL = 'https://script.google.com/macros/s/AKfycbzFSYTMoSm8MG861nAFVol2Z9JX1Pg3QM4lAkwtkS5B7PckQHJ-qTRso7xUtEzNNz9mgQ/exec';
+      const grid = document.getElementById('liveDriveGalleryGrid');
+      const badge = document.getElementById('driveGalleryBadge');
+      if (!grid) return;
+
+      try {
+        const res = await fetch(`${SYNC_URL}?action=drive_photos&folder=${FOLDER_ID}&t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!data || !Array.isArray(data.photos) || data.photos.length === 0) return;
+
+        grid.innerHTML = data.photos.map((p, idx) => {
+          const thumbUrl = `https://lh3.googleusercontent.com/d/${p.id}=w700`;
+          const fullUrl = `https://lh3.googleusercontent.com/d/${p.id}=w1400`;
+          const fallbackUrl = `https://drive.google.com/thumbnail?id=${p.id}&sz=w800`;
+          const alt = `Ảnh thật tại tiệm Gấu Bông Quận 7 #${idx + 1}`;
+          return `
+            <figure onclick="openGuidePhoto('${fullUrl}','${alt}')" class="group cursor-pointer rounded-2xl overflow-hidden border border-rose-100 bg-rose-50/30 shadow-xs hover:shadow-md transition-all">
+              <div class="relative overflow-hidden aspect-square bg-rose-50">
+                <img src="${thumbUrl}" onerror="this.onerror=null;this.src='${fallbackUrl}'" loading="lazy" alt="${alt}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+              </div>
+            </figure>
+          `;
+        }).join('');
+
+        if (badge) {
+          badge.textContent = `📸 ${data.photos.length} ảnh thật (tự đồng bộ Drive)`;
+        }
+      } catch (err) {
+        console.warn('Drive gallery sync fallback to static:', err);
+      }
+    })();
+
     (function initSmartAutoRefresh() {
       window.addEventListener('pageshow', function (e) {
         if (e.persisted) window.location.reload();
