@@ -336,7 +336,7 @@
             <div class="flex flex-wrap items-center gap-2">
               <label class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-bold bg-rose-600 text-white hover:bg-rose-700 cursor-pointer shadow-xs">
                 <span>📤 Tải ảnh bìa từ máy</span>
-                <input type="file" accept="image/*" class="hidden" onchange="handleCoverUpload(this)">
+                <input type="file" accept="image/*,.heic,.heif" class="hidden" onchange="handleCoverUpload(this)">
               </label>
               <span id="coverUploadStatus" class="text-[11px] font-semibold text-slate-500"></span>
             </div>
@@ -350,7 +350,7 @@
             <span class="font-bold text-slate-700">📸 Album Ảnh Chi Tiết (<span id="galleryCount">0</span> ảnh)</span>
             <label class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-700 cursor-pointer shadow-xs">
               <span>➕ Thêm nhiều ảnh từ máy</span>
-              <input type="file" accept="image/*" multiple class="hidden" onchange="handleGalleryUpload(this)">
+              <input type="file" accept="image/*,.heic,.heif" multiple class="hidden" onchange="handleGalleryUpload(this)">
             </label>
           </div>
           <div id="edGalleryGrid" class="grid grid-cols-3 sm:grid-cols-5 gap-2.5 pt-1">
@@ -709,7 +709,42 @@
       }
     }
 
-    function compressImageToBase64(file, maxDim = 1000) {
+    let heic2anyLoaderPromise = null;
+    function ensureHeic2Any() {
+      if (window.heic2any) return Promise.resolve(window.heic2any);
+      if (heic2anyLoaderPromise) return heic2anyLoaderPromise;
+      heic2anyLoaderPromise = new Promise((resolve, reject) => {
+        const s = document.createElement('script');
+        s.src = 'https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js';
+        s.onload = () => window.heic2any ? resolve(window.heic2any) : reject(new Error('Không tải được bộ chuyển đổi HEIC'));
+        s.onerror = () => reject(new Error('Không tải được thư viện chuyển đổi HEIC (kiểm tra mạng)'));
+        document.head.appendChild(s);
+      });
+      return heic2anyLoaderPromise;
+    }
+
+    function isHeicFile(file) {
+      const name = (file && file.name || '').toLowerCase();
+      const type = (file && file.type || '').toLowerCase();
+      return name.endsWith('.heic') || name.endsWith('.heif') || type.includes('heic') || type.includes('heif');
+    }
+
+    async function convertHeicIfNeeded(file) {
+      if (!isHeicFile(file)) return file;
+      const heic2any = await ensureHeic2Any();
+      const out = await heic2any({ blob: file, toType: 'image/jpeg', quality: 0.9 });
+      return Array.isArray(out) ? out[0] : out;
+    }
+
+    async function compressImageToBase64(file, maxDim = 1000) {
+      let sourceBlob = file;
+      if (isHeicFile(file)) {
+        try {
+          sourceBlob = await convertHeicIfNeeded(file);
+        } catch (err) {
+          throw new Error(`Không chuyển đổi được ảnh HEIC "${file.name}": ${(err && err.message) || 'định dạng không hỗ trợ'}`);
+        }
+      }
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = (e) => {
@@ -727,11 +762,11 @@
             const dataUrl = canvas.toDataURL('image/jpeg', 0.86);
             resolve({ base64: dataUrl.split(',')[1], previewUrl: dataUrl });
           };
-          img.onerror = reject;
+          img.onerror = () => reject(new Error(`Không đọc được ảnh "${file.name || 'file'}" (định dạng không hỗ trợ hoặc file bị lỗi)`));
           img.src = e.target.result;
         };
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
+        reader.onerror = () => reject(new Error(`Không thể đọc file "${file.name || 'file'}"`));
+        reader.readAsDataURL(sourceBlob);
       });
     }
 
@@ -847,7 +882,7 @@
         syncCoverPreview();
         st.textContent = '✓ Đã tải xong! (Chờ ~20s để GitHub Pages hiển thị)';
       } catch (e) {
-        st.textContent = '⚠️ ' + e.message;
+        st.textContent = '⚠️ ' + ((e && e.message) ? e.message : String(e || 'Lỗi không xác định'));
       }
       input.value = '';
     }
@@ -856,9 +891,9 @@
       const files = Array.from(input.files || []);
       if (files.length === 0) return;
       const st = document.getElementById('coverUploadStatus');
-      st.textContent = `⏳ Đang tải ${files.length} ảnh lên GitHub...`;
       let uploaded = 0;
       for (let i = 0; i < files.length; i++) {
+        st.textContent = `⏳ Đang xử lý & tải ảnh ${i + 1}/${files.length}${isHeicFile(files[i]) ? ' (đổi HEIC → JPG)' : ''}...`;
         try {
           const relPath = await uploadImageToGithub(files[i], `gal${i+1}`);
           currentGalleryList.push(relPath);
@@ -867,7 +902,7 @@
           }
           uploaded++;
         } catch (e) {
-          st.textContent = '⚠️ Lỗi: ' + e.message;
+          st.textContent = '⚠️ Lỗi: ' + ((e && e.message) ? e.message : String(e || 'Không đọc được file ảnh'));
           break;
         }
       }
