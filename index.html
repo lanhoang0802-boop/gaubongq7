@@ -6,7 +6,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <meta name="gbq7-ver" content="v2026.11.30-02" />
+  <meta name="gbq7-ver" content="v2026.12.02-01" />
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -1250,7 +1250,7 @@
       </div>
       <div class="pt-6 border-t border-m3-outline-variant/30 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-m3-outline">
         <span>© 2026 Gấu Bông Q7 (gaubongquan7.com). Thiết kế chuẩn Google Material 3. Báo giá trực tiếp qua Zalo / Fanpage.</span>
-        <span id="siteVersionBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-m3-surface-container text-[11px] font-mono font-bold text-m3-on-surface-variant border border-m3-outline-variant/40">v2026.11.30-02</span>
+        <span id="siteVersionBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-m3-surface-container text-[11px] font-mono font-bold text-m3-on-surface-variant border border-m3-outline-variant/40">v2026.12.02-01</span>
       </div>
     </div>
   </footer>
@@ -1273,7 +1273,7 @@
           <div class="relative w-full aspect-square rounded-m3-lg overflow-hidden bg-m3-surface-container-low shadow-xs">
             <img id="modalMainImg" src="" alt="" class="w-full h-full object-cover">
           </div>
-          <div id="modalGallery" class="flex gap-2 overflow-x-auto w-full no-scrollbar pb-1">
+          <div id="modalGallery" class="flex gap-2 overflow-x-auto w-full no-scrollbar py-1 px-0.5">
             <!-- Thumbnails rendered dynamically -->
           </div>
         </div>
@@ -2006,19 +2006,56 @@
       document.getElementById('modalTitle').innerText = p.name;
       document.getElementById('modalDesc').innerText = p.description;
 
-      // Gallery Thumbnails
+      // Gallery Thumbnails (bọc trong button để không bị chặn click bởi anti-save pointer-events trên img)
       const gallery = document.getElementById('modalGallery');
+      const mainImgEl = document.getElementById('modalMainImg');
       gallery.innerHTML = '';
-      if (p.gallery && Array.isArray(p.gallery)) {
-        p.gallery.forEach(imgSrc => {
+      const galleryList = (p.gallery && Array.isArray(p.gallery) && p.gallery.length > 0)
+        ? p.gallery
+        : (p.image ? [p.image] : []);
+
+      if (galleryList.length > 0) {
+        let activeIdx = galleryList.indexOf(p.image);
+        if (activeIdx === -1) activeIdx = 0;
+        const thumbButtons = [];
+
+        const setActiveThumb = (selectedIdx) => {
+          thumbButtons.forEach((btn, i) => {
+            if (i === selectedIdx) {
+              btn.className = "relative shrink-0 w-14 h-14 rounded-m3-md overflow-hidden border-2 border-m3-primary ring-2 ring-rose-300 opacity-100 cursor-pointer transition-all focus:outline-none";
+              btn.setAttribute('aria-current', 'true');
+            } else {
+              btn.className = "relative shrink-0 w-14 h-14 rounded-m3-md overflow-hidden border-2 border-transparent opacity-75 hover:opacity-100 hover:border-m3-primary/60 cursor-pointer transition-all focus:outline-none";
+              btn.removeAttribute('aria-current');
+            }
+          });
+        };
+
+        galleryList.forEach((imgSrc, idx) => {
+          const thumbBtn = document.createElement('button');
+          thumbBtn.type = 'button';
+          thumbBtn.setAttribute('aria-label', `Xem ảnh ${idx + 1} của ${p.name}`);
+
           const thumb = document.createElement('img');
           thumb.src = imgSrc;
-          thumb.className = "w-14 h-14 rounded-m3-md object-cover border-2 border-transparent hover:border-m3-primary cursor-pointer transition-all";
-          thumb.onclick = () => {
-            document.getElementById('modalMainImg').src = imgSrc;
+          thumb.alt = `${p.name} - ảnh ${idx + 1}`;
+          thumb.dataset.noWm = '1';
+          thumb.setAttribute('draggable', 'false');
+          thumb.className = "w-full h-full object-cover pointer-events-none select-none";
+
+          thumbBtn.appendChild(thumb);
+          thumbBtn.onclick = () => {
+            if (mainImgEl) mainImgEl.src = imgSrc;
+            setActiveThumb(idx);
+            thumbBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
           };
-          gallery.appendChild(thumb);
+
+          thumbButtons.push(thumbBtn);
+          gallery.appendChild(thumbBtn);
         });
+
+        if (mainImgEl && !p.image) mainImgEl.src = galleryList[0];
+        setActiveThumb(activeIdx);
       }
 
       // Xử lý giá trong Modal: Nếu được bật trong Google Sheet thì hiện giá
