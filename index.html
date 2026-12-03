@@ -6,7 +6,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <meta name="gbq7-ver" content="v2026.12.02-01" />
+  <meta name="gbq7-ver" content="v2026.11.30-02" />
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -1250,7 +1250,7 @@
       </div>
       <div class="pt-6 border-t border-m3-outline-variant/30 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-m3-outline">
         <span>© 2026 Gấu Bông Q7 (gaubongquan7.com). Thiết kế chuẩn Google Material 3. Báo giá trực tiếp qua Zalo / Fanpage.</span>
-        <span id="siteVersionBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-m3-surface-container text-[11px] font-mono font-bold text-m3-on-surface-variant border border-m3-outline-variant/40">v2026.12.02-01</span>
+        <span id="siteVersionBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-m3-surface-container text-[11px] font-mono font-bold text-m3-on-surface-variant border border-m3-outline-variant/40">v2026.11.30-02</span>
       </div>
     </div>
   </footer>
@@ -1273,7 +1273,7 @@
           <div class="relative w-full aspect-square rounded-m3-lg overflow-hidden bg-m3-surface-container-low shadow-xs">
             <img id="modalMainImg" src="" alt="" class="w-full h-full object-cover">
           </div>
-          <div id="modalGallery" class="flex gap-2 overflow-x-auto w-full no-scrollbar py-1 px-0.5">
+          <div id="modalGallery" class="flex gap-2 overflow-x-auto w-full no-scrollbar pb-1">
             <!-- Thumbnails rendered dynamically -->
           </div>
         </div>
@@ -1345,6 +1345,13 @@
     <!-- Call Phone FAB -->
     <a href="tel:0333870846" title="Gọi hotline" class="w-11 h-11 sm:w-13 sm:h-13 rounded-m3-full bg-white text-emerald-600 flex items-center justify-center shadow-m3-2 hover:scale-110 transition-transform border border-emerald-100">
       <span class="material-symbols-outlined text-xl sm:text-2xl fill">call</span>
+    </a>
+    <!-- Messenger Fanpage Chat FAB -->
+    <a href="https://m.me/gaubongq7" target="_blank" rel="noopener noreferrer" title="Chat trực tiếp Fanpage Messenger" onclick="if(typeof trackGaubongEvent==='function') trackGaubongEvent('gaubongq7-click-messenger-fab')" class="relative group w-11 h-11 sm:w-13 sm:h-13 rounded-m3-full bg-[#0084FF] text-white flex items-center justify-center shadow-m3-2 hover:scale-110 transition-transform">
+      <span class="absolute right-14 sm:right-16 px-3 py-1 rounded-full text-xs font-bold bg-white text-[#0084FF] shadow-md border border-blue-100 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">Chat Fanpage 💬</span>
+      <svg class="w-6 h-6 sm:w-7 sm:h-7 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 2C6.477 2 2 6.145 2 11.243c0 2.912 1.454 5.512 3.726 7.213V22l3.405-1.869c.909.252 1.872.388 2.869.388 5.523 0 10-4.145 10-9.243C22 6.145 17.523 2 12 2zm1.06 12.416-2.546-2.716-4.968 2.716 5.465-5.802 2.608 2.716 4.906-2.716-5.465 5.802z"/>
+      </svg>
     </a>
     <!-- Zalo Chat FAB with pulse -->
     <a href="https://zalo.me/0333870846" target="_blank" title="Nhắn Zalo tư vấn size & hỏi giá" class="relative group w-12 h-12 sm:w-14 sm:h-14 rounded-m3-full bg-m3-primary text-white flex items-center justify-center shadow-m3-3 hover:scale-110 transition-transform animate-wiggle">
@@ -2006,56 +2013,19 @@
       document.getElementById('modalTitle').innerText = p.name;
       document.getElementById('modalDesc').innerText = p.description;
 
-      // Gallery Thumbnails (bọc trong button để không bị chặn click bởi anti-save pointer-events trên img)
+      // Gallery Thumbnails
       const gallery = document.getElementById('modalGallery');
-      const mainImgEl = document.getElementById('modalMainImg');
       gallery.innerHTML = '';
-      const galleryList = (p.gallery && Array.isArray(p.gallery) && p.gallery.length > 0)
-        ? p.gallery
-        : (p.image ? [p.image] : []);
-
-      if (galleryList.length > 0) {
-        let activeIdx = galleryList.indexOf(p.image);
-        if (activeIdx === -1) activeIdx = 0;
-        const thumbButtons = [];
-
-        const setActiveThumb = (selectedIdx) => {
-          thumbButtons.forEach((btn, i) => {
-            if (i === selectedIdx) {
-              btn.className = "relative shrink-0 w-14 h-14 rounded-m3-md overflow-hidden border-2 border-m3-primary ring-2 ring-rose-300 opacity-100 cursor-pointer transition-all focus:outline-none";
-              btn.setAttribute('aria-current', 'true');
-            } else {
-              btn.className = "relative shrink-0 w-14 h-14 rounded-m3-md overflow-hidden border-2 border-transparent opacity-75 hover:opacity-100 hover:border-m3-primary/60 cursor-pointer transition-all focus:outline-none";
-              btn.removeAttribute('aria-current');
-            }
-          });
-        };
-
-        galleryList.forEach((imgSrc, idx) => {
-          const thumbBtn = document.createElement('button');
-          thumbBtn.type = 'button';
-          thumbBtn.setAttribute('aria-label', `Xem ảnh ${idx + 1} của ${p.name}`);
-
+      if (p.gallery && Array.isArray(p.gallery)) {
+        p.gallery.forEach(imgSrc => {
           const thumb = document.createElement('img');
           thumb.src = imgSrc;
-          thumb.alt = `${p.name} - ảnh ${idx + 1}`;
-          thumb.dataset.noWm = '1';
-          thumb.setAttribute('draggable', 'false');
-          thumb.className = "w-full h-full object-cover pointer-events-none select-none";
-
-          thumbBtn.appendChild(thumb);
-          thumbBtn.onclick = () => {
-            if (mainImgEl) mainImgEl.src = imgSrc;
-            setActiveThumb(idx);
-            thumbBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+          thumb.className = "w-14 h-14 rounded-m3-md object-cover border-2 border-transparent hover:border-m3-primary cursor-pointer transition-all";
+          thumb.onclick = () => {
+            document.getElementById('modalMainImg').src = imgSrc;
           };
-
-          thumbButtons.push(thumbBtn);
-          gallery.appendChild(thumbBtn);
+          gallery.appendChild(thumb);
         });
-
-        if (mainImgEl && !p.image) mainImgEl.src = galleryList[0];
-        setActiveThumb(activeIdx);
       }
 
       // Xử lý giá trong Modal: Nếu được bật trong Google Sheet thì hiện giá
