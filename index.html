@@ -6,7 +6,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <meta name="gbq7-ver" content="v2026.12.03-04" />
+  <meta name="gbq7-ver" content="v2026.11.30-02" />
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -39,25 +39,25 @@
         extend: {
           colors: {
             m3: {
-              primary: '#b91d57',
-              'primary-hover': '#9e1447',
-              'on-primary': '#ffffff',
-              'primary-container': '#ffd9e2',
-              'on-primary-container': '#3e001d',
-              surface: '#fff8f8',
-              'surface-dim': '#ded8d9',
+              primary: '#6b1831',
+              'primary-hover': '#4d0929',
+              'on-primary': '#fffbf5',
+              'primary-container': '#f2e2da',
+              'on-primary-container': '#32001e',
+              surface: '#fffbf5',
+              'surface-dim': '#e8d5cc',
               'surface-container-lowest': '#ffffff',
-              'surface-container-low': '#fdf1f3',
-              'surface-container': '#fbebee',
-              'surface-container-high': '#f5e2e6',
-              'surface-container-highest': '#eedde1',
-              'on-surface': '#21191b',
-              'on-surface-variant': '#514347',
-              outline: '#837377',
-              'outline-variant': '#d5c2c6',
-              secondary: '#75565f',
-              'secondary-container': '#ffd9e2',
-              tertiary: '#904a43'
+              'surface-container-low': '#fdf5ee',
+              'surface-container': '#f7ebe3',
+              'surface-container-high': '#f2e2da',
+              'surface-container-highest': '#e8d5cc',
+              'on-surface': '#32001e',
+              'on-surface-variant': '#6b3b4c',
+              outline: '#8c3447',
+              'outline-variant': '#d6bfb4',
+              secondary: '#8c3447',
+              'secondary-container': '#fce2cc',
+              tertiary: '#f28832'
             }
           },
           fontFamily: {
@@ -90,12 +90,187 @@
       overflow-x: hidden;
     }
     body {
-      background-color: #fff8f8;
-      color: #21191b;
+      background: linear-gradient(160deg, #32001e 0%, #581227 48%, #3a0720 100%) fixed;
+      background-color: #32001e;
+      color: #fffbf5;
       font-family: 'Plus Jakarta Sans', sans-serif;
       overflow-x: hidden;
       width: 100%;
       -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Uiverse Lissy2019/fat-wasp-24 Noel SVG Stroke-Dash Text */
+    .noel-svg-text {
+      font-family: 'Quicksand', 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 56px;
+      letter-spacing: 1px;
+    }
+    .noel-ghost-base {
+      fill: rgba(255, 251, 245, 0.08);
+      stroke: rgba(252, 226, 204, 0.25);
+      stroke-width: 1.5;
+    }
+    .noel-dash {
+      fill: none;
+      stroke-width: 3.4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      filter: drop-shadow(0 0 8px rgba(247, 183, 122, 0.5));
+      animation: noelDashArray 2.2s ease-in-out infinite, noelDashOffset 2.2s linear infinite;
+    }
+    .noel-spin-ring {
+      transform-origin: center;
+      animation: spinDashArray 2.2s ease-in-out infinite, noelSpin 8s ease-in-out infinite, noelDashOffset 2.2s linear infinite;
+    }
+    .noel-bulb-glow {
+      transform-origin: 50px 58px;
+      animation: noelBulbPulse 2.2s ease-in-out infinite;
+    }
+    .noel-bulb-rays {
+      transform-origin: 50px 58px;
+      animation: noelRaysPulse 2.2s ease-in-out infinite;
+    }
+    @keyframes noelBulbPulse {
+      0%, 100% { opacity: 1; transform: scale(1.06); filter: drop-shadow(0 0 18px rgba(253, 224, 71, 0.95)); }
+      50% { opacity: 0.22; transform: scale(0.92); filter: drop-shadow(0 0 2px rgba(247, 183, 122, 0.2)); }
+    }
+    @keyframes noelRaysPulse {
+      0%, 100% { opacity: 0.95; transform: scale(1.08); }
+      50% { opacity: 0; transform: scale(0.75); }
+    }
+
+    /* ✨ Golden Christmas Light Comet Hover Border (Hero Badges & Menu Panel) */
+    @property --noel-angle {
+      syntax: '<angle>';
+      initial-value: 0deg;
+      inherits: false;
+    }
+    .noel-hover-ring {
+      position: relative;
+      z-index: 1;
+      transition: transform 0.2s ease, box-shadow 0.25s ease;
+    }
+    .noel-hover-ring::before {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      border-radius: inherit;
+      padding: 2px;
+      background: conic-gradient(from var(--noel-angle), transparent 0deg, transparent 210deg, #f28832 265deg, #fde047 315deg, #fffbeb 345deg, transparent 360deg);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0;
+      transition: opacity 0.22s ease;
+      pointer-events: none;
+    }
+    .noel-hover-ring:hover::before {
+      opacity: 1;
+      animation: noelRingSpin 1.45s linear infinite;
+    }
+    .noel-hover-ring:hover {
+      box-shadow: 0 0 18px rgba(253, 224, 71, 0.42), 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+    @keyframes noelRingSpin {
+      to { --noel-angle: 360deg; }
+    }
+
+    /* 🎀 Wiggle effect on product card buttons when hovered */
+    @keyframes btnWiggleHover {
+      0%, 100% { transform: rotate(0deg) scale(1.04); }
+      20% { transform: rotate(-4deg) scale(1.06); }
+      45% { transform: rotate(4deg) scale(1.06); }
+      70% { transform: rotate(-2.5deg) scale(1.05); }
+      85% { transform: rotate(2deg) scale(1.04); }
+    }
+    .btn-wiggle-hover:hover {
+      animation: btnWiggleHover 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+
+    /* 🌸 Live Theme Switcher Override: Sakura Pastel Mode (when body.theme-sakura is active) */
+    body.theme-sakura {
+      background: #fff8f8 !important;
+      color: #21191b !important;
+    }
+    body.theme-sakura header {
+      background-color: rgba(255, 255, 255, 0.92) !important;
+      border-color: rgba(213, 194, 198, 0.4) !important;
+    }
+    body.theme-sakura header .text-\[\#fce2cc\] { color: #b91d57 !important; }
+    body.theme-sakura header .text-\[\#f2e2da\]\/85 { color: #514347 !important; }
+    body.theme-sakura #heroBanner > div {
+      background: linear-gradient(135deg, #ffd9e2 0%, #fbebee 52%, #fffbeb 100%) !important;
+      border-color: rgba(213, 194, 198, 0.45) !important;
+      color: #21191b !important;
+    }
+    body.theme-sakura #heroBanner .noel-ghost-base {
+      fill: #21191b !important;
+      stroke: rgba(185, 29, 87, 0.25) !important;
+    }
+    body.theme-sakura #heroBanner #heroTitleLine2 { color: #b91d57 !important; }
+    body.theme-sakura #heroBanner #heroDescText,
+    body.theme-sakura #heroBanner #heroDescText strong { color: #514347 !important; }
+    body.theme-sakura .card-popout-sakura {
+      background: #ffffff !important;
+      border-color: rgba(213, 194, 198, 0.45) !important;
+      color: #21191b !important;
+      box-shadow: 0 4px 14px rgba(140, 29, 64, 0.08) !important;
+    }
+    body.theme-sakura .card-popout-sakura h3 { color: #21191b !important; }
+    body.theme-sakura .card-popout-sakura:hover {
+      border-color: #f43f5e !important;
+      box-shadow: 0 0 0 4px #fb7185, 0 0 24px 4px rgba(244, 63, 94, 0.45) !important;
+    }
+    body.theme-sakura #aboutShopSection,
+    body.theme-sakura #cua-hang-thuc-te > div {
+      background: rgba(255, 255, 255, 0.96) !important;
+      color: #21191b !important;
+      border-color: rgba(244, 63, 94, 0.25) !important;
+    }
+    body.theme-sakura #aboutShopSection h2,
+    body.theme-sakura #aboutShopSection h3,
+    body.theme-sakura #aboutShopSection details summary,
+    body.theme-sakura #cua-hang-thuc-te h2,
+    body.theme-sakura #cua-hang-thuc-te h3 { color: #21191b !important; }
+    body.theme-sakura #aboutShopSection p,
+    body.theme-sakura #cua-hang-thuc-te p { color: #514347 !important; }
+    body.theme-sakura #aboutShopSection .feature-box,
+    body.theme-sakura #aboutShopSection details,
+    body.theme-sakura #cua-hang-thuc-te .grid > div {
+      background-color: #fdf1f3 !important;
+      border-color: rgba(213, 194, 198, 0.45) !important;
+    }
+    body.theme-sakura footer {
+      background: #f5e2e6 !important;
+      color: #514347 !important;
+      border-color: rgba(213, 194, 198, 0.5) !important;
+    }
+    body.theme-sakura footer h4,
+    body.theme-sakura footer p,
+    body.theme-sakura footer span { color: #514347 !important; }
+    body.theme-sakura footer a,
+    body.theme-sakura footer strong { color: #b91d57 !important; }
+    @keyframes noelDashArray {
+      0% { stroke-dasharray: 0 1 359 0; }
+      50% { stroke-dasharray: 0 359 1 0; }
+      100% { stroke-dasharray: 359 1 0 0; }
+    }
+    @keyframes spinDashArray {
+      0% { stroke-dasharray: 270 90; }
+      50% { stroke-dasharray: 0 360; }
+      100% { stroke-dasharray: 250 90; }
+    }
+    @keyframes noelDashOffset {
+      0% { stroke-dashoffset: 385; }
+      100% { stroke-dashoffset: 5; }
+    }
+    @keyframes noelSpin {
+      0% { transform: rotate(0deg); }
+      12.5%, 25% { transform: rotate(270deg); }
+      37.5%, 50% { transform: rotate(540deg); }
+      62.5%, 75% { transform: rotate(810deg); }
+      87.5%, 100% { transform: rotate(1080deg); }
     }
 
     /* Hide cursor penguin on touch devices (phones & tablets) */
@@ -110,7 +285,7 @@
       transition: border-color 0.2s ease;
     }
     .card-tactile:hover {
-      border-color: rgba(185, 29, 87, 0.45);
+      border-color: rgba(253, 224, 71, 0.75);
     }
     .btn-tactile {
       transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, box-shadow 0.2s ease;
@@ -168,44 +343,55 @@
       font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
     }
     .chip-active {
-      background-color: #ffd9e2 !important;
-      color: #3e001d !important;
-      font-weight: 700;
-      border-color: #b91d57 !important;
+      background-color: #f28832 !important;
+      color: #32001e !important;
+      font-weight: 800;
+      border-color: #fce2cc !important;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35) !important;
+    }
+    .filter-chip:not(.chip-active) {
+      background-color: #4d0929 !important;
+      color: #fce2cc !important;
+      border-color: rgba(247, 183, 122, 0.3) !important;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3) !important;
+    }
+    .filter-chip:not(.chip-active):hover {
+      background-color: #6b1831 !important;
+      color: #ffffff !important;
     }
             /* High-contrast Tab Switcher */
     .tab-active {
-      background: #b91d57 !important;
-      color: #ffffff !important;
+      background: #f28832 !important;
+      color: #32001e !important;
       font-weight: 800 !important;
-      box-shadow: 0 4px 12px rgba(185, 29, 87, 0.35) !important;
-      border: 1px solid #9e1447 !important;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4) !important;
+      border: 1px solid #fce2cc !important;
     }
     .tab-inactive {
       background: transparent !important;
-      color: #21191b !important;
+      color: #fce2cc !important;
       font-weight: 700 !important;
       border: 1px solid transparent !important;
     }
     .tab-inactive:hover {
-      color: #b91d57 !important;
-      background: rgba(255, 217, 226, 0.4) !important;
+      color: #f7b77a !important;
+      background: rgba(247, 183, 122, 0.16) !important;
     }
     /* old */
     .old-tab {
-      background-color: #b91d57 !important;
-      color: #ffffff !important;
+      background-color: #f28832 !important;
+      color: #32001e !important;
       font-weight: 800 !important;
-      box-shadow: 0px 3px 8px rgba(185, 29, 87, 0.35) !important;
+      box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.35) !important;
     }
     .tab-inactive {
       background-color: transparent !important;
-      color: #21191b !important;
+      color: #fce2cc !important;
       font-weight: 700 !important;
     }
     .tab-inactive:hover {
-      color: #b91d57 !important;
-      background-color: rgba(255, 217, 226, 0.5) !important;
+      color: #f7b77a !important;
+      background-color: rgba(247, 183, 122, 0.16) !important;
     }
     .no-scrollbar::-webkit-scrollbar {
       display: none;
@@ -215,32 +401,34 @@
       scrollbar-width: none;
     }
 
-    /* Về Tiệm Gấu Bông Q7 & FAQ section */
+    /* Về Tiệm Gấu Bông Q7 & FAQ section (Costa UK Plum Noel) */
     #aboutShopSection {
-      background-color: #ffffff !important;
-      color: #21191b !important;
-      border-color: rgba(214, 194, 197, 0.4) !important;
+      background: linear-gradient(135deg, rgba(77, 9, 41, 0.94) 0%, rgba(50, 0, 30, 0.96) 100%) !important;
+      color: #f2e2da !important;
+      border-color: rgba(247, 183, 122, 0.35) !important;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.5) !important;
     }
     #aboutShopSection h2 {
-      color: #21191b !important;
+      color: #fce2cc !important;
     }
     #aboutShopSection h3 {
-      color: #21191b !important;
+      color: #f7b77a !important;
     }
     #aboutShopSection p,
     #aboutShopSection span.text-m3-on-surface-variant {
-      color: #514347 !important;
+      color: #f2e2da !important;
     }
     #aboutShopSection strong {
-      color: #b91d57 !important;
+      color: #f7b77a !important;
     }
     #aboutShopSection .feature-box,
     #aboutShopSection details {
-      background-color: #fdf1f3 !important;
-      border-color: rgba(214, 194, 197, 0.4) !important;
+      background-color: rgba(50, 0, 30, 0.72) !important;
+      border-color: rgba(247, 183, 122, 0.28) !important;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3) !important;
     }
     #aboutShopSection details summary {
-      color: #21191b !important;
+      color: #fce2cc !important;
     }
   
     /* ==============================================================
@@ -414,20 +602,21 @@
       transition: opacity 0.35s ease;
     }
 
-    /* 🌸🧸 LIGHTWEIGHT PRODUCT CARD (Zero hover lag + 4px glowing rose border) */
+    /* 🎄🧸 LIGHTWEIGHT PRODUCT CARD (Zero hover lag + Christmas Gold glow border) */
     .card-popout-sakura {
       position: relative;
       z-index: 20;
-      box-shadow: 0 4px 12px -4px rgba(140, 29, 64, 0.07);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
     @media (hover: hover) {
       .card-popout-sakura:hover {
-        border-color: #f43f5e !important;
+        border-color: #fde047 !important;
         box-shadow:
-          0 0 0 4px #fb7185,
-          0 0 24px 4px rgba(244, 63, 94, 0.52),
-          0 0 10px 1px rgba(251, 113, 133, 0.65) !important;
+          0 0 0 3px #f7b77a,
+          0 0 28px 6px rgba(253, 224, 71, 0.55),
+          0 0 12px 2px rgba(242, 136, 50, 0.72),
+          0 16px 38px rgba(0, 0, 0, 0.5) !important;
         z-index: 25 !important;
       }
     }
@@ -650,169 +839,28 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/DRACOLoader.js"></script>
 
 </head>
-<!-- 🌸🌳 Interactive Background Sakura Tree (Đằng sau toàn bộ elements) -->
+<!-- 🎄✨ Interactive Background Christmas Pine Tree & Garlands (Ảnh PNG thật tách nền) -->
   <div id="sakuraTreeWrap" aria-hidden="true">
-    <svg id="sakuraTreeSvg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
-      <defs>
-        <linearGradient id="trunkGradLeft" x1="0%" y1="50%" x2="100%" y2="30%">
-          <stop offset="0%" stop-color="#3b231d" stop-opacity="0.48"/>
-          <stop offset="55%" stop-color="#5a382e" stop-opacity="0.38"/>
-          <stop offset="100%" stop-color="#7c5246" stop-opacity="0.26"/>
-        </linearGradient>
-        <linearGradient id="trunkGradRight" x1="100%" y1="60%" x2="0%" y2="40%">
-          <stop offset="0%" stop-color="#3b231d" stop-opacity="0.48"/>
-          <stop offset="55%" stop-color="#5a382e" stop-opacity="0.38"/>
-          <stop offset="100%" stop-color="#7c5246" stop-opacity="0.26"/>
-        </linearGradient>
-        <radialGradient id="petalGradPink" cx="50%" cy="35%" r="65%">
-          <stop offset="0%" stop-color="#fbcfe8"/>
-          <stop offset="60%" stop-color="#f472b6"/>
-          <stop offset="100%" stop-color="#ec4899"/>
-        </radialGradient>
-        <radialGradient id="petalGradSoft" cx="50%" cy="35%" r="65%">
-          <stop offset="0%" stop-color="#fff1f5"/>
-          <stop offset="65%" stop-color="#f9a8d4"/>
-          <stop offset="100%" stop-color="#f472b6"/>
-        </radialGradient>
-
-        <!-- Bông hoa anh đào 5 cánh sắc nét (Đậm vừa) -->
-        <g id="sakuraFlowerDeep">
-          <g fill="url(#petalGradPink)" opacity="0.62">
-            <path d="M0,-4 C-6,-11 -11,-21 -4,-26 L0,-22 L4,-26 C11,-21 6,-11 0,-4 Z" transform="rotate(0)"/>
-            <path d="M0,-4 C-6,-11 -11,-21 -4,-26 L0,-22 L4,-26 C11,-21 6,-11 0,-4 Z" transform="rotate(72)"/>
-            <path d="M0,-4 C-6,-11 -11,-21 -4,-26 L0,-22 L4,-26 C11,-21 6,-11 0,-4 Z" transform="rotate(144)"/>
-            <path d="M0,-4 C-6,-11 -11,-21 -4,-26 L0,-22 L4,-26 C11,-21 6,-11 0,-4 Z" transform="rotate(216)"/>
-            <path d="M0,-4 C-6,-11 -11,-21 -4,-26 L0,-22 L4,-26 C11,-21 6,-11 0,-4 Z" transform="rotate(288)"/>
-          </g>
-          <circle cx="0" cy="0" r="3.4" fill="#be185d" opacity="0.55"/>
-          <circle cx="0" cy="0" r="1.6" fill="#fde68a" opacity="0.8"/>
-        </g>
-
-        <!-- Bông hoa anh đào 5 cánh hồng phấn nhẹ -->
-        <g id="sakuraFlowerSoft">
-          <g fill="url(#petalGradSoft)" opacity="0.68">
-            <path d="M0,-4 C-6,-11 -11,-21 -4,-26 L0,-22 L4,-26 C11,-21 6,-11 0,-4 Z" transform="rotate(0)"/>
-            <path d="M0,-4 C-6,-11 -11,-21 -4,-26 L0,-22 L4,-26 C11,-21 6,-11 0,-4 Z" transform="rotate(72)"/>
-            <path d="M0,-4 C-6,-11 -11,-21 -4,-26 L0,-22 L4,-26 C11,-21 6,-11 0,-4 Z" transform="rotate(144)"/>
-            <path d="M0,-4 C-6,-11 -11,-21 -4,-26 L0,-22 L4,-26 C11,-21 6,-11 0,-4 Z" transform="rotate(216)"/>
-            <path d="M0,-4 C-6,-11 -11,-21 -4,-26 L0,-22 L4,-26 C11,-21 6,-11 0,-4 Z" transform="rotate(288)"/>
-          </g>
-          <circle cx="0" cy="0" r="3" fill="#db2777" opacity="0.45"/>
-          <circle cx="0" cy="0" r="1.4" fill="#fef08a" opacity="0.75"/>
-        </g>
-      </defs>
-
-      <!-- 🌿 CÀNH TRÁI VƯƠN RỘNG & UM TÙM HƠN -->
-      <path d="M-30,268 C65,260 155,238 265,198 C355,165 445,168 538,204 C462,150 385,134 295,156 C355,112 422,74 510,58 C408,64 328,104 256,154 C206,118 168,78 136,34 C150,88 182,130 226,168 C142,202 58,224 -30,226 Z" fill="url(#trunkGradLeft)"/>
-      <!-- Nhánh phụ rủ xuống & vươn rộng bên trái -->
-      <path d="M148,224 C196,266 238,316 282,384 C252,314 214,262 170,214 Z" fill="url(#trunkGradLeft)"/>
-      <path d="M296,178 C345,214 388,262 425,318 C398,258 360,212 316,172 Z" fill="url(#trunkGradLeft)"/>
-      <path d="M402,162 C448,176 488,196 525,228 C488,188 452,166 414,152 Z" fill="url(#trunkGradLeft)"/>
-      <path d="M118,106 C82,118 46,126 12,120 C52,132 90,128 130,118 Z" fill="url(#trunkGradLeft)"/>
-      <!-- Nhánh dưới trái -->
-      <path d="M-28,690 C48,672 128,646 212,608 C275,580 326,574 378,592 C318,554 258,556 198,582 C232,542 268,512 315,496 C258,504 214,536 172,578 C110,612 40,636 -28,648 Z" fill="url(#trunkGradLeft)"/>
-
-      <!-- 🌿 CÀNH PHẢI VƯƠN RỘNG & UM TÙM HƠN -->
-      <path d="M1470,632 C1365,624 1265,595 1170,548 C1090,508 1005,500 912,534 C1002,480 1085,480 1168,512 C1118,452 1055,406 972,384 C1062,392 1132,436 1196,496 C1242,442 1292,394 1352,356 C1312,402 1270,452 1230,510 C1312,556 1392,584 1470,592 Z" fill="url(#trunkGradRight)"/>
-      <!-- Nhánh phụ phải rủ xuống & vươn rộng -->
-      <path d="M1275,576 C1222,624 1178,678 1140,748 C1184,682 1230,628 1294,584 Z" fill="url(#trunkGradRight)"/>
-      <path d="M1115,512 C1062,558 1024,606 994,664 C1034,608 1078,562 1136,520 Z" fill="url(#trunkGradRight)"/>
-      <path d="M1045,492 C992,482 945,482 902,502 C950,470 998,468 1056,482 Z" fill="url(#trunkGradRight)"/>
-      <!-- Nhánh góc trên phải vươn rộng -->
-      <path d="M1470,148 C1380,168 1295,198 1205,244 C1142,276 1082,286 1025,274 C1088,302 1152,298 1218,266 C1188,306 1156,338 1112,358 C1168,346 1210,312 1244,264 C1316,230 1390,204 1470,188 Z" fill="url(#trunkGradRight)"/>
-
-      <!-- 🌸 NỀN TÁN HOA MỀM TĂNG ĐỘ DÀY UM TÙM -->
-      <g opacity="0.22" fill="#f9a8d4">
-        <circle cx="165" cy="145" r="125"/>
-        <circle cx="315" cy="135" r="110"/>
-        <circle cx="445" cy="165" r="90"/>
-        <circle cx="240" cy="275" r="95"/>
-        <circle cx="165" cy="595" r="105"/>
-        <circle cx="1285" cy="215" r="115"/>
-        <circle cx="1145" cy="275" r="90"/>
-        <circle cx="1265" cy="515" r="130"/>
-        <circle cx="1075" cy="485" r="115"/>
-        <circle cx="1175" cy="635" r="95"/>
-      </g>
-
-      <!-- 🌸 CỤM HOA ANH ĐÀO BÊN TRÁI (Rậm rạp, nhiều tầng) -->
-      <use href="#sakuraFlowerDeep" transform="translate(36, 224) scale(1.35) rotate(12)"/>
-      <use href="#sakuraFlowerSoft" transform="translate(82, 260) scale(1.08) rotate(40)"/>
-      <use href="#sakuraFlowerDeep" transform="translate(48, 125) scale(1.15) rotate(-22)"/>
-      <use href="#sakuraFlowerSoft" transform="translate(98, 108) scale(1.25) rotate(18)"/>
-      <use href="#sakuraFlowerDeep" transform="translate(132, 46) scale(1.05) rotate(52)"/>
-      <use href="#sakuraFlowerSoft" transform="translate(164, 92) scale(1.32) rotate(-14)"/>
-      <use href="#sakuraFlowerDeep" transform="translate(132, 168) scale(1.42) rotate(24)"/>
-      <use href="#sakuraFlowerSoft" transform="translate(188, 198) scale(1.18) rotate(55)"/>
-      <use href="#sakuraFlowerDeep" transform="translate(232, 140) scale(1.36) rotate(-25)"/>
-      <use href="#sakuraFlowerSoft" transform="translate(278, 178) scale(1.22) rotate(10)"/>
-      <use href="#sakuraFlowerDeep" transform="translate(298, 96) scale(1.30) rotate(32)"/>
-      <use href="#sakuraFlowerSoft" transform="translate(352, 74) scale(1.18) rotate(-18)"/>
-      <use href="#sakuraFlowerDeep" transform="translate(412, 62) scale(1.05) rotate(42)"/>
-      <use href="#sakuraFlowerSoft" transform="translate(478, 60) scale(0.92) rotate(15)"/>
-      <use href="#sakuraFlowerDeep" transform="translate(362, 134) scale(1.38) rotate(-8)"/>
-      <use href="#sakuraFlowerSoft" transform="translate(422, 148) scale(1.24) rotate(28)"/>
-      <use href="#sakuraFlowerDeep" transform="translate(476, 178) scale(1.15) rotate(-32)"/>
-      <use href="#sakuraFlowerSoft" transform="translate(528, 206) scale(0.95) rotate(22)"/>
-      <use href="#sakuraFlowerDeep" transform="translate(198, 286) scale(1.16) rotate(14)"/>
-      <use href="#sakuraFlowerSoft" transform="translate(248, 336) scale(1.02) rotate(-30)"/>
-      <use href="#sakuraFlowerDeep" transform="translate(282, 382) scale(0.86) rotate(45)"/>
-      <use href="#sakuraFlowerSoft" transform="translate(345, 244) scale(1.18) rotate(42)"/>
-      <use href="#sakuraFlowerDeep" transform="translate(396, 286) scale(1.02) rotate(8)"/>
-      <use href="#sakuraFlowerSoft" transform="translate(432, 326) scale(0.84) rotate(-24)"/>
-      <!-- Cụm hoa nhánh dưới trái -->
-      <use href="#sakuraFlowerDeep" transform="translate(46, 652) scale(1.28) rotate(18)"/>
-      <use href="#sakuraFlowerSoft" transform="translate(108, 626) scale(1.15) rotate(-20)"/>
-      <use href="#sakuraFlowerDeep" transform="translate(172, 576) scale(1.32) rotate(34)"/>
-      <use href="#sakuraFlowerSoft" transform="translate(232, 534) scale(1.12) rotate(-12)"/>
-      <use href="#sakuraFlowerDeep" transform="translate(296, 502) scale(0.96) rotate(26)"/>
-      <use href="#sakuraFlowerSoft" transform="translate(274, 576) scale(1.18) rotate(48)"/>
-      <use href="#sakuraFlowerDeep" transform="translate(352, 594) scale(0.98) rotate(-28)"/>
-
-      <!-- 🌸 CỤM HOA ANH ĐÀO BÊN PHẢI (Rậm rạp, nhiều tầng) -->
-      <use href="#sakuraFlowerDeep" transform="translate(1402, 586) scale(1.38) rotate(-15)"/>
-      <use href="#sakuraFlowerSoft" transform="translate(1346, 624) scale(1.18) rotate(24)"/>
-      <use href="#sakuraFlowerDeep" transform="translate(1338, 408) scale(1.26) rotate(10)"/>
-      <use href="#sakuraFlowerSoft" transform="translate(1372, 362) scale(1.02) rotate(-32)"/>
-      <use href="#sakuraFlowerDeep" transform="translate(1284, 464) scale(1.42) rotate(35)"/>
-      <use href="#sakuraFlowerSoft" transform="translate(1234, 514) scale(1.26) rotate(-14)"/>
-      <use href="#sakuraFlowerDeep" transform="translate(1176, 448) scale(1.34) rotate(20)"/>
-      <use href="#sakuraFlowerSoft" transform="translate(1122, 412) scale(1.18) rotate(48)"/>
-      <use href="#sakuraFlowerDeep" transform="translate(1042, 392) scale(1.08) rotate(-18)"/>
-      <use href="#sakuraFlowerSoft" transform="translate(978, 386) scale(0.92) rotate(36)"/>
-      <use href="#sakuraFlowerDeep" transform="translate(1106, 496) scale(1.32) rotate(-22)"/>
-      <use href="#sakuraFlowerSoft" transform="translate(1038, 498) scale(1.16) rotate(16)"/>
-      <use href="#sakuraFlowerDeep" transform="translate(972, 488) scale(1.05) rotate(-35)"/>
-      <use href="#sakuraFlowerSoft" transform="translate(920, 524) scale(0.92) rotate(24)"/>
-      <use href="#sakuraFlowerDeep" transform="translate(1046, 594) scale(1.12) rotate(16)"/>
-      <use href="#sakuraFlowerSoft" transform="translate(1002, 654) scale(0.92) rotate(-26)"/>
-      <use href="#sakuraFlowerDeep" transform="translate(1204, 656) scale(1.18) rotate(-18)"/>
-      <use href="#sakuraFlowerSoft" transform="translate(1152, 728) scale(0.96) rotate(32)"/>
-      <use href="#sakuraFlowerDeep" transform="translate(1262, 608) scale(1.08) rotate(44)"/>
-      <!-- Cụm hoa nhánh góc trên phải -->
-      <use href="#sakuraFlowerDeep" transform="translate(1410, 168) scale(1.32) rotate(18)"/>
-      <use href="#sakuraFlowerSoft" transform="translate(1346, 198) scale(1.20) rotate(-24)"/>
-      <use href="#sakuraFlowerDeep" transform="translate(1278, 224) scale(1.28) rotate(40)"/>
-      <use href="#sakuraFlowerSoft" transform="translate(1214, 260) scale(1.16) rotate(-12)"/>
-      <use href="#sakuraFlowerDeep" transform="translate(1156, 318) scale(1.06) rotate(26)"/>
-      <use href="#sakuraFlowerSoft" transform="translate(1104, 354) scale(0.90) rotate(-34)"/>
-      <use href="#sakuraFlowerDeep" transform="translate(1062, 272) scale(1.02) rotate(14)"/>
-      <use href="#sakuraFlowerSoft" transform="translate(1018, 274) scale(0.86) rotate(48)"/>
-
-      <!-- 🌸 HOA RƠI BAY NHẸ GIỮA KHÔNG GIAN -->
-      <use href="#sakuraFlowerSoft" transform="translate(575, 145) scale(0.76) rotate(25)"/>
-      <use href="#sakuraFlowerDeep" transform="translate(615, 255) scale(0.64) rotate(-40)"/>
-      <use href="#sakuraFlowerSoft" transform="translate(885, 315) scale(0.72) rotate(15)"/>
-      <use href="#sakuraFlowerDeep" transform="translate(850, 445) scale(0.64) rotate(52)"/>
-      <use href="#sakuraFlowerSoft" transform="translate(420, 560) scale(0.66) rotate(-18)"/>
-      <use href="#sakuraFlowerDeep" transform="translate(940, 620) scale(0.62) rotate(32)"/>
-    </svg>
+    <div id="sakuraTreeSvg" class="relative w-full h-full opacity-80">
+      <!-- Top-left corner pine swag with red & gold ornaments -->
+      <img src="images/noel/garland_3.png" alt="" class="absolute -top-3 -left-3 w-48 sm:w-72 lg:w-80 pointer-events-none select-none drop-shadow-md" />
+      <!-- Top-right corner pine swag (mirrored) -->
+      <img src="images/noel/garland_3.png" alt="" class="absolute -top-3 -right-3 w-48 sm:w-72 lg:w-80 pointer-events-none select-none drop-shadow-md" style="transform: scaleX(-1);" />
+      <!-- Left side lush pine garland with warm fairy lights -->
+      <img src="images/noel/garland_27.png" alt="" class="hidden md:block absolute top-1/3 -left-44 w-96 pointer-events-none select-none opacity-85" style="transform: rotate(84deg);" />
+      <!-- Right side lush pine garland with warm fairy lights -->
+      <img src="images/noel/garland_27.png" alt="" class="hidden md:block absolute top-1/3 -right-44 w-96 pointer-events-none select-none opacity-85" style="transform: rotate(-84deg);" />
+      <!-- Bottom-left & bottom-right realistic Christmas pine trees -->
+      <img src="images/noel/tree_1.png" alt="" class="absolute -bottom-6 -left-10 w-44 sm:w-64 lg:w-72 pointer-events-none select-none opacity-85 drop-shadow-lg" />
+      <img src="images/noel/tree_1.png" alt="" class="absolute -bottom-6 -right-10 w-44 sm:w-64 lg:w-72 pointer-events-none select-none opacity-85 drop-shadow-lg" style="transform: scaleX(-1);" />
+    </div>
   </div>
 
-  <!-- 🎐 Các chi tiết nổi bật random trên cây hoa anh đào (Luôn đặt ở vùng trống không đè element chính) -->
-  <div id="treeHotspotsContainer" aria-label="Điểm lắc cây hoa anh đào"></div>
+  <!-- 🎄 Các chi tiết Trái Châu & Ngôi Sao click rung cây thông Noel -->
+  <div id="treeHotspotsContainer" aria-label="Điểm lắc cây thông Noel"></div>
 
 <!-- 🌸 E5: 3-Plane 3D Depth-of-Field Sakura Canvases (Far: z=5 | Mid: z=15 | Near/Front: z=35) -->
   <canvas id="sakuraBackCanvas"></canvas>
@@ -820,12 +868,12 @@
   <canvas id="sakuraFrontCanvas"></canvas>
 
   <body class="min-h-screen flex flex-col w-full overflow-x-hidden selection:bg-m3-primary selection:text-white">
-  <!-- 🌸🌿 Intro Transition: 2 Tán Cây Sakura Từ Từ Tách Ra (3.0s, Nền Trong Suốt, Responsive PC/Tablet/Phone) -->
-  <div id="sakuraPartingIntro" aria-hidden="true" style="position:fixed; inset:0; z-index:99998; pointer-events:none; overflow:hidden; display:none;">
+  <!-- ❄️✨ Intro Transition: Reveal #1 Frosted Blizzard (Blur ngay từ frame đầu tiên) -->
+  <div id="sakuraPartingIntro" aria-hidden="true" style="position:fixed; inset:0; z-index:99998; pointer-events:none; overflow:hidden; display:block; background:rgba(50,0,30,0.88); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);">
     <canvas id="sakuraPartingCanvas" style="width:100%; height:100%; display:block;"></canvas>
   </div>
   <!-- Reading Scroll Progress Bar -->
-  <div id="scrollProgress" class="fixed top-0 left-0 h-1 bg-gradient-to-r from-pink-500 via-rose-400 to-pink-600 z-[100] w-0 transition-all duration-75 pointer-events-none"></div>
+  <div id="scrollProgress" class="fixed top-0 left-0 h-1 bg-gradient-to-r from-[#6b1831] via-[#f28832] to-[#f7b77a] z-[100] w-0 transition-all duration-75 pointer-events-none"></div>
 
   <!-- 🐧🦆 3D GLB RUNNING & WALKING MASCOT MOUSE COMPANION -->
   <div id="cursorPenguin" class="pointer-events-none fixed z-[99999] transition-opacity duration-200 select-none" style="top: 0; left: 0; will-change: transform;">
@@ -839,25 +887,25 @@
     </div>
   </div>
 
-  <!-- Top App Bar (Material 3 Elevated Header — Zero-Overlap Responsive) -->
-  <header class="sticky top-0 z-40 w-full bg-white/90 backdrop-blur-md border-b border-m3-outline-variant/30 transition-all shadow-xs">
+  <!-- Top App Bar (Material 3 Elevated Header — Costa UK Plum Noel Theme) -->
+  <header class="sticky top-0 z-40 w-full bg-[#32001e]/90 backdrop-blur-md border-b border-[#f7b77a]/25 transition-all shadow-[0_8px_24px_rgba(0,0,0,0.38)]">
     <div class="w-full max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8 h-14 sm:h-18 py-2 sm:py-2.5 flex items-center justify-between gap-2 sm:gap-4">
       
       <!-- Brand Logo & Title -->
       <div class="flex items-center gap-2 sm:gap-3 flex-1 min-w-0">
         <!-- 🐾 Bấm vào biểu tượng chân chó để vào Cài đặt Thứ tự & Nhãn Sản phẩm -->
-        <a href="store-settings.html" title="Cài đặt thứ tự & gắn nhãn Best Seller / New" class="w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-m3-primary-container flex-shrink-0 flex items-center justify-center text-m3-primary shadow-xs hover:scale-105 hover:bg-rose-200 transition-all">
+        <a href="store-settings.html" title="Cài đặt thứ tự & gắn nhãn Best Seller / New" class="w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-[#6b1831] border border-[#f7b77a]/40 flex-shrink-0 flex items-center justify-center text-[#fce2cc] shadow-md hover:scale-105 hover:bg-[#8c3447] transition-all">
           <span class="material-symbols-outlined text-xl sm:text-2xl fill">pets</span>
         </a>
         <a href="#" class="min-w-0 flex-1 group">
           <div class="flex items-center gap-2 min-w-0">
-            <span class="font-cute font-bold text-[15px] sm:text-xl tracking-tight text-m3-primary whitespace-nowrap truncate group-hover:opacity-85 transition-opacity">Gấu Bông Q7</span>
-            <span class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-100 text-emerald-800 flex-shrink-0">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> Mở 24/7
+            <span class="font-cute font-bold text-[15px] sm:text-xl tracking-tight text-[#fce2cc] whitespace-nowrap truncate group-hover:opacity-85 transition-opacity">Gấu Bông Q7</span>
+            <span class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#4d0929] text-[#f7b77a] border border-[#f7b77a]/35 flex-shrink-0">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#f28832] animate-pulse"></span> Mở 24/7
             </span>
           </div>
-          <p class="text-[10px] sm:text-xs text-m3-on-surface-variant font-medium truncate leading-tight mt-0.5">
-            <span class="sm:hidden inline-flex items-center gap-1 text-emerald-700 font-bold"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>24/7 ·</span>
+          <p class="text-[10px] sm:text-xs text-[#f2e2da]/85 font-medium truncate leading-tight mt-0.5">
+            <span class="sm:hidden inline-flex items-center gap-1 text-[#f7b77a] font-bold"><span class="w-1.5 h-1.5 rounded-full bg-[#f28832] animate-pulse"></span>24/7 ·</span>
             90 Đường 77, Tân Quy, Q7
           </p>
         </a>
@@ -865,29 +913,34 @@
 
       <!-- Quick Action Pill Cluster & CTA -->
       <div class="flex items-center gap-1.5 sm:gap-2.5 flex-shrink-0">
-        <div class="inline-flex items-center gap-0.5 sm:gap-1 p-0.5 sm:p-1 rounded-full bg-rose-50/90 border border-rose-200/75 shadow-xs">
+        <div class="inline-flex items-center gap-0.5 sm:gap-1 p-0.5 sm:p-1 rounded-full bg-[#4d0929]/90 border border-[#f7b77a]/30 shadow-md">
           <!-- 🐧/🦆 Đổi Linh Vật 3D -->
-          <button id="mascotToggleBtn" onclick="toggleMascotModel()" title="Đổi linh vật 3D theo chuột (Cánh cụt / Vịt ngỗng)" class="inline-flex items-center justify-center gap-1 h-7 sm:h-8 px-2 sm:px-2.5 rounded-full text-xs font-bold bg-amber-100/90 text-amber-900 hover:bg-amber-200 transition-colors cursor-pointer">
+          <button id="mascotToggleBtn" onclick="toggleMascotModel()" title="Đổi linh vật 3D theo chuột (Cánh cụt / Vịt ngỗng)" class="inline-flex items-center justify-center gap-1 h-7 sm:h-8 px-2 sm:px-2.5 rounded-full text-xs font-bold bg-[#6b1831] text-[#fce2cc] hover:bg-[#8c3447] transition-colors cursor-pointer">
             <span id="mascotToggleIcon">🐧</span>
             <span class="hidden lg:inline">Đổi thú</span>
           </button>
           <!-- 📊 Thống Kê Lượt Xem Trang (Bảo vệ bằng mật khẩu) -->
-          <a href="analytics.html" id="visitorStatsBtn" title="Xem báo cáo phân tích & thống kê chi tiết" class="inline-flex items-center gap-1 h-7 sm:h-8 px-2 sm:px-2.5 rounded-full text-[11px] sm:text-xs font-bold bg-white text-rose-700 hover:bg-pink-100/80 transition-colors">
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse flex-shrink-0"></span>
+          <a href="analytics.html" id="visitorStatsBtn" title="Xem báo cáo phân tích & thống kê chi tiết" class="inline-flex items-center gap-1 h-7 sm:h-8 px-2 sm:px-2.5 rounded-full text-[11px] sm:text-xs font-bold bg-[#32001e]/80 text-[#fce2cc] hover:bg-[#6b1831] transition-colors">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#f28832] animate-pulse flex-shrink-0"></span>
             <span id="visitorStatsNum">...</span>
             <span class="hidden md:inline">lượt xem</span>
           </a>
-          <!-- 🌸 Cài Đặt Hoa Anh Đào -->
-          <a href="sakura-settings.html" id="toggleSakuraBtn" title="Cài đặt hiệu ứng Hoa Anh Đào 3D (Số lượng, Kích thước, Tốc độ)" class="inline-flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-full text-xs bg-white/80 hover:bg-pink-100 transition-colors cursor-pointer">
-            🌸
+          <!-- 🎨 Chuyển Theme Noel 🎄 ↔ Sakura 🌸 -->
+          <button id="themeSwitchBtn" onclick="toggleSiteTheme()" title="Chuyển giao diện: Giáng Sinh 🎄 / Hoa Anh Đào 🌸" class="inline-flex items-center justify-center gap-1 h-7 sm:h-8 px-2 sm:px-2.5 rounded-full text-xs font-bold bg-[#32001e]/80 text-[#fce2cc] hover:bg-[#6b1831] transition-colors cursor-pointer">
+            <span id="themeSwitchIcon">🎄</span>
+            <span class="hidden xl:inline" id="themeSwitchLabel">Noel</span>
+          </button>
+          <!-- ⚙️ Cài Đặt Tuyết Rơi / Hoa Rơi 3D -->
+          <a href="sakura-settings.html" id="toggleSakuraBtn" title="Cài đặt hiệu ứng Tuyết Rơi / Hoa Rơi 3D (Số lượng, Kích thước, Tốc độ)" class="inline-flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-full text-xs bg-[#32001e]/80 hover:bg-[#6b1831] transition-colors cursor-pointer">
+            ❄️
           </a>
         </div>
 
-        <a href="https://maps.app.goo.gl/eLYNVKUNGd8gYN2K9" target="_blank" onclick="trackGaubongEvent('gaubongq7-click-maps', 'click_maps')" class="hidden md:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-m3-full text-xs font-semibold bg-m3-surface-container text-m3-on-surface hover:bg-m3-surface-container-high transition-colors">
-          <span class="material-symbols-outlined text-sm text-m3-primary">location_on</span>
+        <a href="https://maps.app.goo.gl/eLYNVKUNGd8gYN2K9" target="_blank" onclick="trackGaubongEvent('gaubongq7-click-maps', 'click_maps')" class="hidden md:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-m3-full text-xs font-semibold bg-[#4d0929] text-[#fce2cc] border border-[#f7b77a]/30 hover:bg-[#6b1831] transition-colors shadow-sm">
+          <span class="material-symbols-outlined text-sm text-[#f7b77a]">location_on</span>
           Chỉ đường
         </a>
-        <a href="https://zalo.me/0333870846" target="_blank" onclick="trackGaubongEvent('gaubongq7-click-zalo-quick', 'click_zalo', {location:'header'})" class="btn-tactile inline-flex items-center gap-1 sm:gap-2 px-2.5 sm:px-4 h-8 sm:h-9 rounded-m3-full text-xs sm:text-sm font-bold bg-m3-primary text-white hover:bg-m3-primary-hover shadow-xs transition-all">
+        <a href="https://zalo.me/0333870846" target="_blank" onclick="trackGaubongEvent('gaubongq7-click-zalo-quick', 'click_zalo', {location:'header'})" class="btn-tactile inline-flex items-center gap-1 sm:gap-2 px-2.5 sm:px-4 h-8 sm:h-9 rounded-m3-full text-xs sm:text-sm font-bold bg-[#f28832] text-[#32001e] hover:bg-[#f7b77a] shadow-md transition-all">
           <span class="material-symbols-outlined text-[15px] sm:text-base">chat</span>
           <span class="hidden sm:inline">Hỏi Giá Zalo 0333.870.846</span>
           <span class="sm:hidden font-bold">Zalo</span>
@@ -897,30 +950,87 @@
     </div>
   </header>
 
-  <!-- Hero Banner (Material 3 Expressive Card) -->
-  <section class="relative z-10 w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-2 min-w-0">
-    <div class="relative w-full overflow-hidden rounded-m3-xl bg-gradient-to-br from-m3-primary-container via-m3-surface-container to-amber-50 p-4 sm:p-8 lg:p-10 border border-m3-outline-variant/40 shadow-sm">
-      <!-- 🎨 FX 2: Fluid Pastel Mesh Gradient Canvas (Showcase 2) -->
-      <canvas id="heroMeshCanvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-60 rounded-m3-xl"></canvas>
+  <!-- Hero Banner (Costa UK Plum Noel Expressive Card) -->
+  <section id="heroBanner" class="relative z-10 w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-2 min-w-0">
+    <div style="background: linear-gradient(135deg, #32001e 0%, #6b1831 52%, #4d0929 100%);" class="relative w-full overflow-hidden rounded-m3-xl p-4 sm:p-8 lg:p-10 border border-[#f7b77a]/35 shadow-lg text-[#fffbf5]">
+      <!-- 🎨 FX 2: Fluid Costa Plum & Caramel Mesh Gradient Canvas -->
+      <canvas id="heroMeshCanvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-55 rounded-m3-xl"></canvas>
+      <!-- ❄️ Hero Snowflake Particle Canvas -->
+      <canvas id="heroSnowCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-20 rounded-m3-xl"></canvas>
       <div class="w-full relative z-10 space-y-3 sm:space-y-4">
-        <h1 id="proxStage" style="font-size: clamp(1.45rem, 3.1vw, 3.05rem);" class="font-cute font-bold tracking-tight text-m3-on-surface leading-[1.2] select-none w-full">
-          <span id="heroTitleLine1" class="inline-block">Gấu Bông Quận 7</span>
-          <br>
-          <span id="heroTitleLine2" class="text-m3-primary inline-block">Quà Tặng Người Yêu &amp; Tốt Nghiệp</span>
+        <div class="noel-hover-ring inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#f7b77a]/20 backdrop-blur-xs text-[11px] sm:text-xs font-bold text-[#fce2cc] border border-[#f7b77a]/40 cursor-default">
+          <span>🎄</span> <span>Giáng Sinh Ấm Áp · Gấu Bông Quận 7</span> <span>❄️</span>
+        </div>
+
+        <h1 id="proxStage" class="select-none w-full space-y-1">
+          <span class="sr-only" id="heroTitleLine1">Gấu Bông Quận 7</span>
+          <div class="flex flex-wrap items-center gap-2.5 sm:gap-3.5">
+            <!-- Golden Blinking Christmas Light Bulb (Synced 2.2s with text dash rhythm) -->
+            <svg width="46" height="46" viewBox="0 0 100 100" fill="none" class="shrink-0 sm:w-[54px] sm:h-[54px] overflow-visible" aria-hidden="true">
+              <defs>
+                <radialGradient id="noelBulbRadial" cx="50%" cy="45%" r="55%">
+                  <stop offset="0%" stop-color="#fffbeb" />
+                  <stop offset="40%" stop-color="#fde047" />
+                  <stop offset="80%" stop-color="#f28832" />
+                  <stop offset="100%" stop-color="#b45309" />
+                </radialGradient>
+                <radialGradient id="noelHaloGrad" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="rgba(253, 224, 71, 0.8)" />
+                  <stop offset="60%" stop-color="rgba(247, 183, 122, 0.28)" />
+                  <stop offset="100%" stop-color="rgba(242, 136, 50, 0)" />
+                </radialGradient>
+                <linearGradient id="noelGradText" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="720" y2="90">
+                  <stop offset="0%" stop-color="#fffbf5" />
+                  <stop offset="35%" stop-color="#f7b77a" />
+                  <stop offset="70%" stop-color="#f28832" />
+                  <stop offset="100%" stop-color="#fce2cc" />
+                  <animate attributeName="x1" values="0; -200; 0" dur="5s" repeatCount="indefinite" />
+                  <animate attributeName="x2" values="720; 920; 720" dur="5s" repeatCount="indefinite" />
+                </linearGradient>
+              </defs>
+              <!-- Wire & Brass Cap -->
+              <path d="M 50 4 L 50 18" stroke="#f7b77a" stroke-width="4" stroke-linecap="round" />
+              <rect x="38" y="17" width="24" height="11" rx="3" fill="#b45309" stroke="#fde047" stroke-width="1.5" />
+              <rect x="41" y="27" width="18" height="6" rx="2" fill="#f7b77a" />
+              <!-- Warm Halo & Sparkle Rays -->
+              <g class="noel-bulb-rays">
+                <circle cx="50" cy="58" r="42" fill="url(#noelHaloGrad)" />
+                <line x1="12" y1="58" x2="21" y2="58" stroke="#fde047" stroke-width="3" stroke-linecap="round" />
+                <line x1="79" y1="58" x2="88" y2="58" stroke="#fde047" stroke-width="3" stroke-linecap="round" />
+                <line x1="22" y1="36" x2="29" y2="42" stroke="#fde047" stroke-width="2.5" stroke-linecap="round" />
+                <line x1="78" y1="36" x2="71" y2="42" stroke="#fde047" stroke-width="2.5" stroke-linecap="round" />
+                <line x1="22" y1="80" x2="29" y2="74" stroke="#fde047" stroke-width="2.5" stroke-linecap="round" />
+                <line x1="78" y1="80" x2="71" y2="74" stroke="#fde047" stroke-width="2.5" stroke-linecap="round" />
+              </g>
+              <!-- Glowing Golden Christmas Bulb -->
+              <g class="noel-bulb-glow">
+                <path d="M 50 32 C 33 32 25 46 27 60 C 29 73 39 87 50 90 C 61 87 71 73 73 60 C 75 46 67 32 50 32 Z" fill="url(#noelBulbRadial)" stroke="#fffbeb" stroke-width="2" />
+                <path d="M 43 52 Q 50 44 57 52" fill="none" stroke="#fffbeb" stroke-width="2.5" stroke-linecap="round" />
+                <ellipse cx="40" cy="48" rx="4.5" ry="9" transform="rotate(-20 40 48)" fill="#ffffff" opacity="0.65" />
+              </g>
+            </svg>
+            <div class="flex-1 min-w-[230px]">
+              <svg viewBox="0 0 640 80" class="w-full max-w-[560px] h-auto overflow-visible" role="img" aria-label="Gấu Bông Quận 7">
+                <text x="2" y="60" class="noel-svg-text noel-ghost-base">Gấu Bông Quận 7</text>
+                <text x="2" y="60" class="noel-svg-text noel-dash" pathLength="360" stroke="url(#noelGradText)">Gấu Bông Quận 7</text>
+              </svg>
+            </div>
+          </div>
+          <span id="heroTitleLine2" style="font-size: clamp(1.15rem, 2.2vw, 1.95rem);" class="font-cute font-bold text-[#f7b77a] block leading-snug">Quà Tặng Giáng Sinh, Người Yêu &amp; Tốt Nghiệp 🎁</span>
         </h1>
-        <p id="heroDescText" style="font-size: clamp(0.875rem, 1.15vw, 1.1rem);" class="w-full text-m3-on-surface-variant font-medium leading-relaxed">
-          Gửi gắm yêu thương qua từng bé gấu lông mềm mịn chuẩn xịn — món quà ngọt ngào dành tặng <strong>người yêu, bạn gái</strong> hay <strong>mừng lễ tốt nghiệp ĐH Tôn Đức Thắng, RMIT</strong>. Ghé tiệm hoặc nhắn Zalo để được tư vấn chọn mẫu &amp; <strong>giao hỏa tốc 1–2h tận tay tại Quận 7!</strong>
+        <p id="heroDescText" style="font-size: clamp(0.875rem, 1.15vw, 1.1rem);" class="w-full text-[#f2e2da] font-medium leading-relaxed">
+          Gửi gắm hơi ấm mùa đông qua từng bé gấu lông mềm mịn chuẩn xịn — món quà Noel ngọt ngào dành tặng <strong class="text-[#fce2cc]">người yêu, bạn gái</strong> hay <strong class="text-[#fce2cc]">mừng lễ tốt nghiệp ĐH Tôn Đức Thắng, RMIT</strong>. Ghé tiệm hoặc nhắn Zalo để được tư vấn chọn mẫu &amp; <strong class="text-[#fce2cc]">giao hỏa tốc 1–2h tận tay tại Quận 7!</strong>
         </p>
         
         <!-- Value Propositions Chips -->
         <div class="flex flex-wrap items-center gap-2 pt-1">
-          <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-m3-lg bg-m3-surface-container-lowest/90 backdrop-blur-xs text-xs font-semibold text-m3-on-surface shadow-xs">
-            <span class="material-symbols-outlined text-base text-rose-500 fill">verified</span> 100% Gòn sạch tinh khiết
+          <div class="noel-hover-ring inline-flex items-center gap-1.5 px-3 py-1.5 rounded-m3-lg bg-[#fffbf5]/15 backdrop-blur-xs text-xs font-semibold text-[#fce2cc] border border-[#f7b77a]/30 shadow-xs cursor-default">
+            <span class="material-symbols-outlined text-base text-[#f7b77a] fill">verified</span> 100% Gòn sạch tinh khiết
           </div>
-          <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-m3-lg bg-m3-surface-container-lowest/90 backdrop-blur-xs text-xs font-semibold text-m3-on-surface shadow-xs">
-            <span class="material-symbols-outlined text-base text-emerald-500 fill">bolt</span> Ship hỏa tốc Q7 trong 1-2h
+          <div class="noel-hover-ring inline-flex items-center gap-1.5 px-3 py-1.5 rounded-m3-lg bg-[#fffbf5]/15 backdrop-blur-xs text-xs font-semibold text-[#fce2cc] border border-[#f7b77a]/30 shadow-xs cursor-default">
+            <span class="material-symbols-outlined text-base text-[#f7b77a] fill">bolt</span> Ship hỏa tốc Q7 trong 1-2h
           </div>
-          <a href="https://gaubongquan7.com/huong-dan-mua-va-tim-duong" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-m3-lg bg-rose-500 hover:bg-rose-600 text-white text-xs font-bold shadow-xs hover:shadow-m3-1 transition-all cursor-pointer active:scale-95">
+          <a href="https://gaubongquan7.com/huong-dan-mua-va-tim-duong" class="noel-hover-ring inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-m3-lg bg-[#f28832] hover:bg-[#e07620] text-[#fffbf5] text-xs font-bold shadow-xs hover:shadow-m3-1 transition-all cursor-pointer active:scale-95">
             <span class="material-symbols-outlined text-base">directions</span> Click hướng dẫn đường đi tới shop
           </a>
         </div>
@@ -933,37 +1043,37 @@
 
   
 
-  <!-- View Mode Tabs & Search Bar -->
-  <section class="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3 sm:py-4 space-y-3 sm:space-y-4 min-w-0">
+  <!-- View Mode Tabs & Search Bar (z-20 to sit cleanly above side pine garlands) -->
+  <section class="relative z-20 w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3 sm:py-4 space-y-3 sm:space-y-4 min-w-0">
     
     <!-- Top Controls: View Switcher & Search Input (Mobile 50/50 split tabs) -->
     <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 min-w-0">
       
       <!-- View Switcher Tabs (Responsive 2x2 on mobile, inline on desktop) -->
-      <div class="w-full md:w-auto grid grid-cols-2 sm:grid-cols-4 md:inline-flex p-1 rounded-m3-full bg-m3-surface-container border border-m3-outline-variant/40 shadow-xs text-center min-w-0">
-        <button id="tabModels" onclick="switchView('models')" class="tab-active marshmallow-btn px-2.5 sm:px-4 py-2 rounded-m3-full text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer">
+      <div class="w-full md:w-auto grid grid-cols-2 sm:grid-cols-4 md:inline-flex p-1 rounded-m3-full bg-[#4d0929]/90 border border-[#f7b77a]/30 shadow-[0_10px_24px_rgba(0,0,0,0.38)] text-center min-w-0">
+        <button id="tabModels" onclick="switchView('models')" class="tab-active noel-hover-ring marshmallow-btn px-2.5 sm:px-4 py-2 rounded-m3-full text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer">
           <span>🧸</span> <span>Sản Phẩm</span> (<span id="modelCount">...</span>)
         </button>
-        <button id="tabAllPhotos" onclick="switchView('photos')" class="tab-inactive marshmallow-btn px-2.5 sm:px-4 py-2 rounded-m3-full text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer">
+        <button id="tabAllPhotos" onclick="switchView('photos')" class="tab-inactive noel-hover-ring marshmallow-btn px-2.5 sm:px-4 py-2 rounded-m3-full text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer">
           <span>📷</span> <span id="allPhotosLabelDesktop" class="hidden sm:inline">Ảnh Gấu Bông</span><span id="allPhotosLabelMobile" class="sm:hidden">Ảnh Gấu</span>
         </button>
-        <a href="blog.html" title="Blog Gấu Bông Q7 - Quà tặng người yêu & tốt nghiệp TDTU, RMIT" class="tab-inactive marshmallow-btn px-2.5 sm:px-4 py-2 rounded-m3-full text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer hover:text-m3-primary">
+        <a href="blog.html" title="Blog Gấu Bông Q7 - Quà tặng người yêu & tốt nghiệp TDTU, RMIT" class="tab-inactive noel-hover-ring marshmallow-btn px-2.5 sm:px-4 py-2 rounded-m3-full text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer hover:text-[#f7b77a]">
           <span>📝</span> <span class="hidden sm:inline">Blog Quà Tặng</span><span class="sm:hidden">Blog</span>
         </a>
-        <a href="https://gaubongquan7.com/huong-dan-mua-va-tim-duong#anh-that-tai-tiem" title="Xem ảnh giao hàng & ảnh thật 100% tại tiệm" class="tab-inactive marshmallow-btn px-2.5 sm:px-4 py-2 rounded-m3-full text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer hover:text-m3-primary">
+        <a href="https://gaubongquan7.com/huong-dan-mua-va-tim-duong#anh-that-tai-tiem" title="Xem ảnh giao hàng & ảnh thật 100% tại tiệm" class="tab-inactive noel-hover-ring marshmallow-btn px-2.5 sm:px-4 py-2 rounded-m3-full text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer hover:text-[#f7b77a]">
           <span>🛵</span> <span>Ảnh Giao Hàng</span>
         </a>
       </div>
 
       <!-- Search Bar -->
       <div class="relative flex-1 max-w-md w-full min-w-0">
-        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-m3-on-surface-variant">
+        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#f7b77a]">
           <span class="material-symbols-outlined text-lg">search</span>
         </span>
         <input type="text" id="searchInput" placeholder="Tìm kiếm mẫu gấu bông..." 
-               class="w-full pl-10 pr-9 py-2.5 rounded-m3-full bg-m3-surface-container border border-m3-outline-variant/40 text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-m3-primary focus:bg-m3-surface-container-lowest transition-all placeholder:text-m3-outline"
+               class="w-full pl-10 pr-9 py-2.5 rounded-m3-full bg-[#4d0929]/90 border border-[#f7b77a]/30 text-[#fffbf5] text-xs sm:text-sm font-medium shadow-[0_10px_24px_rgba(0,0,0,0.35)] focus:outline-none focus:ring-2 focus:ring-[#f7b77a] focus:bg-[#32001e] transition-all placeholder:text-[#f2e2da]/65"
                oninput="handleSearch()">
-        <button id="clearSearch" onclick="clearSearchInput()" class="hidden absolute inset-y-0 right-0 pr-3 flex items-center text-m3-outline hover:text-m3-on-surface">
+        <button id="clearSearch" onclick="clearSearchInput()" class="hidden absolute inset-y-0 right-0 pr-3 flex items-center text-[#f7b77a] hover:text-white">
           <span class="material-symbols-outlined text-base">cancel</span>
         </button>
       </div>
@@ -972,63 +1082,25 @@
 
     <!-- Category Filter Chips (Active in Models View) - Protected with overflow-hidden & min-w-0 to prevent flex expansion -->
     <div class="w-full min-w-0 overflow-hidden">
-      <div id="categoryChipsBar" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1 w-full max-w-full">
-        <button onclick="filterCategory('all', this)" class="chip-active filter-chip neu-pastel-pill marshmallow-btn shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-m3-lg text-xs font-semibold bg-m3-surface-container border border-m3-outline-variant/50 hover:bg-m3-surface-container-high transition-colors whitespace-nowrap">
+      <div id="categoryChipsBar" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1.5 px-1 w-full max-w-full">
+        <button onclick="filterCategory('all', this)" class="chip-active filter-chip noel-hover-ring neu-pastel-pill marshmallow-btn shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-m3-lg text-xs font-semibold bg-m3-surface-container border border-m3-outline-variant/50 hover:bg-m3-surface-container-high transition-colors whitespace-nowrap">
           <span class="material-symbols-outlined text-sm">grid_view</span> Tất cả
         </button>
-        <button onclick="filterCategory('bobova', this)" class="filter-chip neu-pastel-pill marshmallow-btn shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-m3-lg text-xs font-semibold bg-m3-surface-container border border-m3-outline-variant/50 hover:bg-m3-surface-container-high transition-colors whitespace-nowrap">
+        <button onclick="filterCategory('bobova', this)" class="filter-chip noel-hover-ring neu-pastel-pill marshmallow-btn shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-m3-lg text-xs font-semibold bg-m3-surface-container border border-m3-outline-variant/50 hover:bg-m3-surface-container-high transition-colors whitespace-nowrap">
           🐘 Bobova Lông Thỏ
         </button>
-        <button onclick="filterCategory('om-ngu', this)" class="filter-chip neu-pastel-pill marshmallow-btn shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-m3-lg text-xs font-semibold bg-m3-surface-container border border-m3-outline-variant/50 hover:bg-m3-surface-container-high transition-colors whitespace-nowrap">
+        <button onclick="filterCategory('om-ngu', this)" class="filter-chip noel-hover-ring neu-pastel-pill marshmallow-btn shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-m3-lg text-xs font-semibold bg-m3-surface-container border border-m3-outline-variant/50 hover:bg-m3-surface-container-high transition-colors whitespace-nowrap">
           🛌 Gấu Ôm Ngủ
         </button>
-        <button onclick="filterCategory('sanrio', this)" class="filter-chip neu-pastel-pill marshmallow-btn shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-m3-lg text-xs font-semibold bg-m3-surface-container border border-m3-outline-variant/50 hover:bg-m3-surface-container-high transition-colors whitespace-nowrap">
+        <button onclick="filterCategory('sanrio', this)" class="filter-chip noel-hover-ring neu-pastel-pill marshmallow-btn shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-m3-lg text-xs font-semibold bg-m3-surface-container border border-m3-outline-variant/50 hover:bg-m3-surface-container-high transition-colors whitespace-nowrap">
           🎀 Sanrio (Kuromi/Melody)
         </button>
-        <button onclick="filterCategory('jellycat', this)" class="filter-chip neu-pastel-pill marshmallow-btn shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-m3-lg text-xs font-semibold bg-m3-surface-container border border-m3-outline-variant/50 hover:bg-m3-surface-container-high transition-colors whitespace-nowrap">
+        <button onclick="filterCategory('jellycat', this)" class="filter-chip noel-hover-ring neu-pastel-pill marshmallow-btn shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-m3-lg text-xs font-semibold bg-m3-surface-container border border-m3-outline-variant/50 hover:bg-m3-surface-container-high transition-colors whitespace-nowrap">
           🦁 Jellycat Style
         </button>
-        <button onclick="filterCategory('thu-cung', this)" class="filter-chip neu-pastel-pill marshmallow-btn shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-m3-lg text-xs font-semibold bg-m3-surface-container border border-m3-outline-variant/50 hover:bg-m3-surface-container-high transition-colors whitespace-nowrap">
+        <button onclick="filterCategory('thu-cung', this)" class="filter-chip noel-hover-ring neu-pastel-pill marshmallow-btn shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-m3-lg text-xs font-semibold bg-m3-surface-container border border-m3-outline-variant/50 hover:bg-m3-surface-container-high transition-colors whitespace-nowrap">
           🐼 Thú Ngộ Nghĩnh
         </button>
-        <button id="chipPreOrder" onclick="filterCategory('pre-order', this)" class="filter-chip neu-pastel-pill marshmallow-btn shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-m3-lg text-xs font-semibold bg-violet-50 text-violet-800 border border-violet-200 hover:bg-violet-100 transition-colors whitespace-nowrap">
-          📦 Pre-Order <span id="preOrderChipCount" class="hidden px-1.5 py-0.5 rounded-full text-[10px] font-extrabold bg-violet-600 text-white leading-none">0</span>
-        </button>
-        <button id="chipBigSize" onclick="filterCategory('big-size', this)" class="filter-chip neu-pastel-pill marshmallow-btn shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-m3-lg text-xs font-semibold bg-rose-50 text-rose-800 border border-rose-200 hover:bg-rose-100 transition-colors whitespace-nowrap">
-          🧸 Big Size 90cm+ <span id="bigSizeChipCount" class="hidden px-1.5 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-600 text-white leading-none">0</span>
-        </button>
-      </div>
-    </div>
-
-    <!-- Quick Status/Size Filter & Price Sort Controls (Active in Models View) -->
-    <div id="sortFilterBar" class="relative z-20 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pt-0.5 min-w-0">
-      <div class="w-full sm:w-auto min-w-0 overflow-hidden">
-        <div id="quickFilterPills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 w-full">
-          <button type="button" data-qfilter="all" onclick="setQuickFilter('all', this)" class="qfilter-chip shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-m3-full text-xs font-bold bg-m3-primary text-white shadow-xs transition-all cursor-pointer whitespace-nowrap">
-            ✨ Tất cả
-          </button>
-          <button type="button" data-qfilter="ready" onclick="setQuickFilter('ready', this)" class="qfilter-chip shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-m3-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 transition-all cursor-pointer whitespace-nowrap">
-            🟢 Mẫu sẵn <span id="qfReadyCount" class="text-[10px] opacity-80"></span>
-          </button>
-          <button type="button" data-qfilter="preorder" onclick="setQuickFilter('preorder', this)" class="qfilter-chip shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-m3-full text-xs font-semibold bg-violet-50 text-violet-800 border border-violet-200 hover:bg-violet-100 transition-all cursor-pointer whitespace-nowrap">
-            📦 Mẫu Pre-Order <span id="qfPreOrderCount" class="text-[10px] opacity-80"></span>
-          </button>
-          <button type="button" data-qfilter="bigsize" onclick="setQuickFilter('bigsize', this)" class="qfilter-chip shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-m3-full text-xs font-semibold bg-rose-50 text-rose-800 border border-rose-200 hover:bg-rose-100 transition-all cursor-pointer whitespace-nowrap">
-            🧸 Big Size 90cm+ <span id="qfBigSizeCount" class="text-[10px] opacity-80"></span>
-          </button>
-        </div>
-      </div>
-
-      <div class="flex items-center gap-2 shrink-0 self-start sm:self-auto">
-        <label for="sortSelect" class="text-[11px] font-bold text-m3-on-surface-variant flex items-center gap-1 whitespace-nowrap">
-          <span class="material-symbols-outlined text-base text-m3-primary">swap_vert</span>
-          <span>Sắp xếp:</span>
-        </label>
-        <select id="sortSelect" onchange="setSortOrder(this.value)" class="px-3.5 py-1.5 rounded-m3-full bg-white/95 border border-m3-outline-variant/60 text-xs font-bold text-m3-on-surface shadow-2xs focus:outline-none focus:ring-2 focus:ring-m3-primary cursor-pointer">
-          <option value="default">Mặc định của Shop</option>
-          <option value="price-desc">Giá: Cao → Thấp</option>
-          <option value="price-asc">Giá: Thấp → Cao</option>
-        </select>
       </div>
     </div>
 
@@ -1047,71 +1119,21 @@
       <!-- Rendered dynamically via JavaScript -->
     </div>
 
-    <!-- Pre-Order Section: Mục riêng cho các mẫu Gấu Bông Pre-Order (Đặt hàng trước) -->
-    <section id="preOrderSection" class="hidden mt-10 sm:mt-14 pt-8 sm:pt-10 border-t border-violet-200/70 min-w-0">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-full bg-violet-100 text-violet-700 flex items-center justify-center shrink-0">
-            <span class="material-symbols-outlined text-xl">local_shipping</span>
-          </div>
-          <div>
-            <h2 class="font-cute text-xl font-bold text-m3-on-surface flex items-center gap-2 flex-wrap">
-              Mẫu Gấu Bông Pre-Order <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-violet-100 text-violet-800 border border-violet-200">Đặt hàng trước</span>
-            </h2>
-            <p class="text-xs text-m3-on-surface-variant font-medium">Các mẫu gấu hot trend nhận đặt trước theo đợt (về hàng sau 5–10 ngày). Nhắn Zalo để giữ suất &amp; nhận ưu đãi!</p>
-          </div>
-        </div>
-        <span id="preOrderCount" class="text-xs font-bold text-violet-800 bg-violet-50 border border-violet-200 px-3 py-1 rounded-full self-start sm:self-auto">
-          0 mẫu
-        </span>
-      </div>
-
-      <!-- Pre-Order Grid -->
-      <div id="preOrderGrid" class="w-full grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6 min-w-0">
-        <!-- Rendered dynamically via JavaScript -->
-      </div>
-    </section>
-
-    <!-- Big Size Section: Tự động tổng hợp tất cả mẫu >= 90cm vào mục Big Size -->
-    <section id="bigSizeSection" class="hidden mt-10 sm:mt-14 pt-8 sm:pt-10 border-t border-rose-200/70 min-w-0">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-full bg-rose-100 text-rose-700 flex items-center justify-center shrink-0">
-            <span class="material-symbols-outlined text-xl">straighten</span>
-          </div>
-          <div>
-            <h2 class="font-cute text-xl font-bold text-m3-on-surface flex items-center gap-2 flex-wrap">
-              Mẫu Gấu Bông Big Size <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 border border-rose-200">Từ 90cm trở lên</span>
-            </h2>
-            <p class="text-xs text-m3-on-surface-variant font-medium">Các bé gấu bông cỡ đại từ 90cm – 1m2+ ôm cực đã, tự động tổng hợp từ toàn bộ danh mục (kể cả hàng có sẵn &amp; Pre-Order).</p>
-          </div>
-        </div>
-        <span id="bigSizeCount" class="text-xs font-bold text-rose-800 bg-rose-50 border border-rose-200 px-3 py-1 rounded-full self-start sm:self-auto">
-          0 mẫu
-        </span>
-      </div>
-
-      <!-- Big Size Grid -->
-      <div id="bigSizeGrid" class="w-full grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6 min-w-0">
-        <!-- Rendered dynamically via JavaScript -->
-      </div>
-    </section>
-
         <!-- Out of Stock Section: Tự động gom các mẫu có Tồn Kho = 0 xuống đây -->
-    <div id="outOfStockSection" class="hidden mt-12 sm:mt-16 pt-8 sm:pt-10 border-t border-m3-outline-variant/30 min-w-0">
+    <div id="outOfStockSection" class="hidden mt-12 sm:mt-16 pt-8 sm:pt-10 border-t border-[#f7b77a]/25 min-w-0">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-full bg-amber-100 text-amber-800 flex items-center justify-center shrink-0">
+          <div class="w-10 h-10 rounded-full bg-[#4d0929] border border-[#f7b77a]/35 text-[#f7b77a] flex items-center justify-center shrink-0 shadow-md">
             <span class="material-symbols-outlined text-xl">inventory_2</span>
           </div>
           <div>
-            <h2 class="font-cute text-xl font-bold text-m3-on-surface flex items-center gap-2">
-              Mẫu Tạm Hết Hàng <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">Đang về thêm</span>
+            <h2 class="font-cute text-xl font-bold text-[#fce2cc] flex items-center gap-2">
+              Mẫu Tạm Hết Hàng <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-[#f28832]/20 text-[#f7b77a] border border-[#f7b77a]/30">Đang về thêm</span>
             </h2>
-            <p class="text-xs text-m3-on-surface-variant font-medium">Các mẫu tạm thời hết sẵn tại tiệm. Quý khách có thể nhắn Zalo để đặt trước đợt hàng về kế tiếp!</p>
+            <p class="text-xs text-[#f2e2da]/85 font-medium">Các mẫu tạm thời hết sẵn tại tiệm. Quý khách có thể nhắn Zalo để đặt trước đợt hàng về kế tiếp!</p>
           </div>
         </div>
-        <span id="outOfStockCount" class="text-xs font-bold text-amber-800 bg-amber-50 border border-amber-200 px-3 py-1 rounded-full self-start sm:self-auto">
+        <span id="outOfStockCount" class="text-xs font-bold text-[#fce2cc] bg-[#4d0929] border border-[#f7b77a]/35 px-3 py-1 rounded-full self-start sm:self-auto shadow-xs">
           0 mẫu
         </span>
       </div>
@@ -1124,12 +1146,12 @@
 
     <!-- Empty State -->
     <div id="emptyState" class="hidden text-center py-16 space-y-3">
-      <div class="w-14 h-14 rounded-full bg-m3-surface-container-high mx-auto flex items-center justify-center text-m3-outline">
+      <div class="w-14 h-14 rounded-full bg-[#4d0929] mx-auto flex items-center justify-center text-[#f7b77a] shadow-md">
         <span class="material-symbols-outlined text-2xl">sentiment_dissatisfied</span>
       </div>
-      <h3 class="font-bold text-base text-m3-on-surface">Không tìm thấy mẫu gấu bông nào</h3>
-      <p class="text-xs text-m3-on-surface-variant max-w-sm mx-auto">Thử gõ từ khóa khác hoặc bấm "Tất cả" để xem toàn bộ bộ sưu tập nhé!</p>
-      <button onclick="resetFilters()" class="px-4 py-2 rounded-m3-full bg-m3-primary text-white text-xs font-bold hover:bg-m3-primary-hover shadow-xs">
+      <h3 class="font-bold text-base text-[#fffbf5]">Không tìm thấy mẫu gấu bông nào</h3>
+      <p class="text-xs text-[#f2e2da]/80 max-w-sm mx-auto">Thử gõ từ khóa khác hoặc bấm "Tất cả" để xem toàn bộ bộ sưu tập nhé!</p>
+      <button onclick="resetFilters()" class="px-4 py-2 rounded-m3-full bg-[#f28832] text-[#32001e] text-xs font-bold hover:bg-[#f7b77a] shadow-md">
         Xem toàn bộ mẫu gấu bông
       </button>
     </div>
@@ -1137,17 +1159,17 @@
     <!-- SEO Content Section: Giới thiệu & Câu hỏi thường gặp -->
     <section id="aboutShopSection" class="w-full mt-12 sm:mt-20 rounded-m3-xl p-4 sm:p-8 lg:p-10 border shadow-m3-1 transition-colors duration-300 min-w-0">
       <div class="max-w-4xl mx-auto w-full min-w-0">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-m3-primary-container text-m3-on-primary-container text-xs font-bold mb-4">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#6b1831] text-[#f7b77a] border border-[#f7b77a]/35 text-xs font-bold mb-4">
           <span class="material-symbols-outlined text-sm">verified</span>
           Về Tiệm Gấu Bông Q7
         </div>
-        <h2 class="font-cute text-2xl sm:text-3xl font-bold text-m3-on-surface mb-3">
+        <h2 class="font-cute text-2xl sm:text-3xl font-bold text-[#fce2cc] mb-3">
           Shop Gấu Bông Quận 7 - Thiên Đường Thú Nhồi Bông Đẹp, Cao Cấp & Quà Tặng Ý Nghĩa
         </h2>
         <!-- Hot link tới bài hướng dẫn tìm đường & mua gấu -->
-        <a href="huong-dan-mua-va-tim-duong.html" class="group flex flex-wrap items-center justify-between gap-2 p-3 sm:px-4 sm:py-2.5 mb-4 rounded-m3-lg bg-gradient-to-r from-rose-50 via-pink-50 to-amber-50 border border-rose-200 hover:border-rose-400 hover:shadow-xs transition-all">
-          <div class="flex items-center gap-2 text-xs sm:text-sm font-bold text-rose-800">
-            <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-600 text-white animate-pulse">HOT</span>
+        <a href="huong-dan-mua-va-tim-duong.html" class="group flex flex-wrap items-center justify-between gap-2 p-3 sm:px-4 sm:py-2.5 mb-4 rounded-m3-lg bg-gradient-to-r from-[#6b1831] via-[#4d0929] to-[#32001e] border border-[#f7b77a]/40 hover:border-[#f7b77a] hover:shadow-md transition-all">
+          <div class="flex items-center gap-2 text-xs sm:text-sm font-bold text-[#fce2cc]">
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-[#f28832] text-[#32001e] animate-pulse">HOT</span>
             <span>📍 Tìm Đường Đến Gấu Bông Quận 7 &amp; Cách Cô Chủ Mang Gấu Xuống Tận Nơi (24/7)</span>
           </div>
           <span class="text-xs font-extrabold text-rose-600 group-hover:translate-x-0.5 transition-transform">Xem hướng dẫn chi tiết →</span>
@@ -1216,27 +1238,27 @@
 
   </main>
 
-  <!-- Shop Location & Route Map Section (Trồi lên trên cây đào với z-20 & nền đục dễ đọc) -->
+  <!-- Shop Location & Route Map Section (Costa UK Plum Noel + Deep Shadow) -->
   <section id="cua-hang-thuc-te" class="relative z-20 w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-8 min-w-0 scroll-mt-20">
-    <div class="w-full rounded-m3-xl bg-white/95 backdrop-blur-md border border-rose-200/80 shadow-m3-2 p-4 sm:p-8 space-y-4 sm:space-y-6 min-w-0">
+    <div style="background: linear-gradient(135deg, rgba(77, 9, 41, 0.95) 0%, rgba(50, 0, 30, 0.96) 100%);" class="w-full rounded-m3-xl backdrop-blur-md border border-[#f7b77a]/35 shadow-[0_20px_48px_rgba(0,0,0,0.5)] p-4 sm:p-8 space-y-4 sm:space-y-6 min-w-0 text-[#fffbf5]">
       <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div class="space-y-1">
-          <span class="text-xs font-bold text-m3-primary uppercase tracking-wider">Cửa Hàng Thực Tế</span>
-          <h2 class="text-2xl font-cute font-bold text-m3-on-surface">Ghé Shop Ôm Thử Gấu Tại Quận 7</h2>
-          <p class="text-sm text-m3-on-surface-variant font-medium">90 Đường 77, P. Tân Quy, Quận 7, TP. Hồ Chí Minh (Mốc: Cổng Đồng Kiến Phát &amp; Xe điện Khánh Chương)</p>
+          <span class="text-xs font-bold text-[#f7b77a] uppercase tracking-wider">Cửa Hàng Thực Tế</span>
+          <h2 class="text-2xl font-cute font-bold text-[#fce2cc]">Ghé Shop Ôm Thử Gấu Tại Quận 7</h2>
+          <p class="text-sm text-[#f2e2da]/90 font-medium">90 Đường 77, P. Tân Quy, Quận 7, TP. Hồ Chí Minh (Mốc: Cổng Đồng Kiến Phát &amp; Xe điện Khánh Chương)</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
-          <a href="huong-dan-mua-va-tim-duong.html" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-m3-full bg-rose-50 text-rose-700 border border-rose-300 text-sm font-bold shadow-xs hover:bg-rose-100 transition-all">
-            <span class="material-symbols-outlined text-lg">menu_book</span> Hướng dẫn chi tiết
+          <a href="huong-dan-mua-va-tim-duong.html" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-m3-full bg-[#6b1831] text-[#fce2cc] border border-[#f7b77a]/40 text-sm font-bold shadow-md hover:bg-[#8c3447] transition-all">
+            <span class="material-symbols-outlined text-lg text-[#f7b77a]">menu_book</span> Hướng dẫn chi tiết
           </a>
-          <a href="https://www.google.com/maps/dir/?api=1&destination=10.7413342,106.7056507&travelmode=driving" target="_blank" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-m3-full bg-m3-primary text-white text-sm font-bold shadow-m3-1 hover:shadow-m3-2 hover:bg-m3-primary-hover transition-all">
+          <a href="https://www.google.com/maps/dir/?api=1&destination=10.7413342,106.7056507&travelmode=driving" target="_blank" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-m3-full bg-[#f28832] text-[#32001e] text-sm font-bold shadow-md hover:bg-[#f7b77a] transition-all">
             <span class="material-symbols-outlined text-lg">near_me</span> Chỉ Đường Từ Vị Trí Của Bạn
           </a>
         </div>
       </div>
 
       <!-- Bản đồ rộng toàn khung: Chỉ đủ 2 tuyến Xe máy & Ô tô với mũi tên hồng nhạt 50% -->
-      <a href="huong-dan-mua-va-tim-duong.html" title="Bấm để xem hướng dẫn tìm đường & mốc nhận biết chi tiết" class="group relative block w-full rounded-m3-lg overflow-hidden border-2 border-rose-200 shadow-sm bg-slate-100">
+      <a href="huong-dan-mua-va-tim-duong.html" title="Bấm để xem hướng dẫn tìm đường & mốc nhận biết chi tiết" class="group relative block w-full rounded-m3-lg overflow-hidden border-2 border-[#f7b77a]/40 shadow-lg bg-[#32001e]">
         <img src="images/guide/map-route-q7.jpg" alt="Sơ đồ 2 tuyến đường vào 90 Đường 77 Gấu Bông Q7: Xe máy từ Lê Văn Lương và Ô tô từ Nguyễn Thị Thập" data-no-wm="1" class="w-full h-auto block select-none">
         <svg viewBox="0 0 1024 469" class="absolute inset-0 w-full h-full pointer-events-none" preserveAspectRatio="none">
           <defs>
@@ -1273,31 +1295,31 @@
 
       <!-- Local Landmarks & Delivery Coverage (Local SEO) -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
-        <div class="bg-m3-surface-container-low rounded-m3-lg p-4 border border-m3-outline-variant/25 space-y-1.5">
-          <h3 class="text-sm font-bold text-m3-on-surface flex items-center gap-1.5">
-            <span class="material-symbols-outlined text-m3-primary text-base">signpost</span>
+        <div class="bg-[#32001e]/75 rounded-m3-lg p-4 border border-[#f7b77a]/25 space-y-1.5 shadow-md">
+          <h3 class="text-sm font-bold text-[#fce2cc] flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-[#f7b77a] text-base">signpost</span>
             Trục Đường & Phường Sát Bên
           </h3>
-          <p class="text-xs text-m3-on-surface-variant leading-relaxed">
-            Shop nằm ngay <strong>90 Đường 77, P. Tân Quy, Quận 7</strong> — sát trục <strong>Nguyễn Thị Thập</strong>, <strong>Lâm Văn Bền</strong>, thuận tiện ghé từ <strong>Lê Văn Lương</strong>, <strong>Trần Xuân Soạn</strong>, <strong>Huỳnh Tấn Phát</strong>, <strong>Tân Phong</strong>, <strong>Tân Kiểng</strong>, <strong>Tân Hưng</strong>.
+          <p class="text-xs text-[#f2e2da]/90 leading-relaxed">
+            Shop nằm ngay <strong class="text-[#f7b77a]">90 Đường 77, P. Tân Quy, Quận 7</strong> — sát trục <strong class="text-[#f7b77a]">Nguyễn Thị Thập</strong>, <strong class="text-[#f7b77a]">Lâm Văn Bền</strong>, thuận tiện ghé từ <strong class="text-[#f7b77a]">Lê Văn Lương</strong>, <strong class="text-[#f7b77a]">Trần Xuân Soạn</strong>, <strong class="text-[#f7b77a]">Huỳnh Tấn Phát</strong>, <strong class="text-[#f7b77a]">Tân Phong</strong>, <strong class="text-[#f7b77a]">Tân Kiểng</strong>, <strong class="text-[#f7b77a]">Tân Hưng</strong>.
           </p>
         </div>
-        <div class="bg-m3-surface-container-low rounded-m3-lg p-4 border border-m3-outline-variant/25 space-y-1.5">
-          <h3 class="text-sm font-bold text-m3-on-surface flex items-center gap-1.5">
-            <span class="material-symbols-outlined text-m3-primary text-base">school</span>
+        <div class="bg-[#32001e]/75 rounded-m3-lg p-4 border border-[#f7b77a]/25 space-y-1.5 shadow-md">
+          <h3 class="text-sm font-bold text-[#fce2cc] flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-[#f7b77a] text-base">school</span>
             Gần Trường ĐH & TTTM Quận 7
           </h3>
-          <p class="text-xs text-m3-on-surface-variant leading-relaxed">
-            Cách <strong>Lotte Mart Quận 7</strong> &amp; <strong>ĐH Tôn Đức Thắng (TDTU)</strong> chỉ 5 phút; gần <strong>ĐH Tài chính - Marketing (UFM)</strong>, <strong>RMIT Nam Sài Gòn</strong>, <strong>SC VivoCity</strong>, <strong>Crescent Mall</strong> và khu <strong>Phú Mỹ Hưng</strong>.
+          <p class="text-xs text-[#f2e2da]/90 leading-relaxed">
+            Cách <strong class="text-[#f7b77a]">Lotte Mart Quận 7</strong> &amp; <strong class="text-[#f7b77a]">ĐH Tôn Đức Thắng (TDTU)</strong> chỉ 5 phút; gần <strong class="text-[#f7b77a]">ĐH Tài chính - Marketing (UFM)</strong>, <strong class="text-[#f7b77a]">RMIT Nam Sài Gòn</strong>, <strong class="text-[#f7b77a]">SC VivoCity</strong>, <strong class="text-[#f7b77a]">Crescent Mall</strong> và khu <strong class="text-[#f7b77a]">Phú Mỹ Hưng</strong>.
           </p>
         </div>
-        <div class="bg-m3-surface-container-low rounded-m3-lg p-4 border border-m3-outline-variant/25 space-y-1.5">
-          <h3 class="text-sm font-bold text-m3-on-surface flex items-center gap-1.5">
-            <span class="material-symbols-outlined text-m3-primary text-base">local_shipping</span>
+        <div class="bg-[#32001e]/75 rounded-m3-lg p-4 border border-[#f7b77a]/25 space-y-1.5 shadow-md">
+          <h3 class="text-sm font-bold text-[#fce2cc] flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-[#f7b77a] text-base">local_shipping</span>
             Ship Hỏa Tốc & Gói Quà Lấy Liền
           </h3>
-          <p class="text-xs text-m3-on-surface-variant leading-relaxed">
-            Giao nhanh 15–30 phút nội khu Quận 7 và 1–2h đi <strong>Nhà Bè</strong>, <strong>Quận 4</strong>, <strong>Quận 8</strong>. Hỗ trợ hút chân không, gói túi quà &amp; viết thiệp tay miễn phí.
+          <p class="text-xs text-[#f2e2da]/90 leading-relaxed">
+            Giao nhanh 15–30 phút nội khu Quận 7 và 1–2h đi <strong class="text-[#f7b77a]">Nhà Bè</strong>, <strong class="text-[#f7b77a]">Quận 4</strong>, <strong class="text-[#f7b77a]">Quận 8</strong>. Hỗ trợ hút chân không, gói túi quà &amp; viết thiệp tay miễn phí.
           </p>
         </div>
       </div>
@@ -1310,55 +1332,55 @@
     <canvas id="auroraCanvas"></canvas>
   </div>
   <!-- Footer -->
-  <footer class="relative z-10 w-full bg-m3-surface-container-high border-t border-m3-outline-variant/40 py-8 sm:py-10 mt-auto min-w-0">
+  <footer class="relative z-10 w-full bg-[#240015] border-t border-[#f7b77a]/25 py-8 sm:py-10 mt-auto min-w-0 shadow-[0_-12px_36px_rgba(0,0,0,0.45)] text-[#f2e2da]">
     <div class="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 space-y-6 text-center sm:text-left min-w-0">
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
         <div class="space-y-2">
           <div class="flex items-center justify-center sm:justify-start gap-2">
-            <span class="font-cute font-bold text-lg text-m3-primary">Gấu Bông Q7</span>
+            <span class="font-cute font-bold text-lg text-[#f7b77a]">Gấu Bông Q7</span>
           </div>
-          <p class="text-xs text-m3-on-surface-variant font-medium leading-relaxed">
+          <p class="text-xs text-[#f2e2da]/85 font-medium leading-relaxed">
             Chuyên các dòng gấu bông cao cấp, gối ôm dáng dài và quà tặng sinh nhật, kỷ niệm tinh tế. Luôn online 24/7 để tư vấn báo giá theo size và ship hỏa tốc cho quý khách!
           </p>
         </div>
         <div class="space-y-2">
-          <h4 class="text-xs font-bold uppercase tracking-wider text-m3-on-surface">Liên Hệ Nhanh</h4>
-          <p class="text-xs text-m3-on-surface-variant font-medium">📍 90 Đường 77, P. Tân Quy, Quận 7, TP.HCM</p>
-          <p class="text-xs text-m3-on-surface-variant font-medium">📲 Hotline/Zalo: <strong>0333.870.846</strong></p>
-          <p class="text-xs text-m3-on-surface-variant font-medium">🌐 Fanpage: <a href="https://www.facebook.com/gaubongq7" target="_blank" rel="noopener noreferrer" class="text-m3-primary hover:underline font-semibold">fb.com/gaubongq7</a></p>
-          <p class="text-xs text-m3-on-surface-variant font-medium">🌍 Website: <a href="https://gaubongquan7.com" class="text-m3-primary hover:underline font-semibold">gaubongquan7.com</a></p>
-          <p class="text-xs text-m3-on-surface-variant font-medium">📝 Nhật ký mẫu mới: <a href="blog.html" class="text-m3-primary hover:underline font-semibold">Blog Gấu Bông Q7</a></p>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-[#fce2cc]">Liên Hệ Nhanh</h4>
+          <p class="text-xs text-[#f2e2da]/85 font-medium">📍 90 Đường 77, P. Tân Quy, Quận 7, TP.HCM</p>
+          <p class="text-xs text-[#f2e2da]/85 font-medium">📲 Hotline/Zalo: <strong class="text-[#f7b77a]">0333.870.846</strong></p>
+          <p class="text-xs text-[#f2e2da]/85 font-medium">🌐 Fanpage: <a href="https://www.facebook.com/gaubongq7" target="_blank" rel="noopener noreferrer" class="text-[#f7b77a] hover:underline font-semibold">fb.com/gaubongq7</a></p>
+          <p class="text-xs text-[#f2e2da]/85 font-medium">🌍 Website: <a href="https://gaubongquan7.com" class="text-[#f7b77a] hover:underline font-semibold">gaubongquan7.com</a></p>
+          <p class="text-xs text-[#f2e2da]/85 font-medium">📝 Nhật ký mẫu mới: <a href="blog.html" class="text-[#f7b77a] hover:underline font-semibold">Blog Gấu Bông Q7</a></p>
         </div>
         <div class="space-y-2">
-          <h4 class="text-xs font-bold uppercase tracking-wider text-m3-on-surface">Chính Sách Cửa Hàng</h4>
-          <p class="text-xs text-m3-on-surface-variant font-medium">✨ Miễn phí thiệp viết tay & túi quà xinh xắn</p>
-          <p class="text-xs text-m3-on-surface-variant font-medium">🛵 Giao hỏa tốc 1-2h nội thành TP.HCM</p>
-          <p class="text-xs text-m3-on-surface-variant font-medium">🔄 Đổi trả nếu sản phẩm có lỗi đường may/gòn</p>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-[#fce2cc]">Chính Sách Cửa Hàng</h4>
+          <p class="text-xs text-[#f2e2da]/85 font-medium">✨ Miễn phí thiệp viết tay & túi quà xinh xắn</p>
+          <p class="text-xs text-[#f2e2da]/85 font-medium">🛵 Giao hỏa tốc 1-2h nội thành TP.HCM</p>
+          <p class="text-xs text-[#f2e2da]/85 font-medium">🔄 Đổi trả nếu sản phẩm có lỗi đường may/gòn</p>
         </div>
       </div>
-      <div class="pt-6 border-t border-m3-outline-variant/30 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-m3-outline">
+      <div class="pt-6 border-t border-[#f7b77a]/20 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#f2e2da]/70">
         <span>© 2026 Gấu Bông Q7 (gaubongquan7.com). Thiết kế chuẩn Google Material 3. Báo giá trực tiếp qua Zalo / Fanpage.</span>
-        <span id="siteVersionBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-m3-surface-container text-[11px] font-mono font-bold text-m3-on-surface-variant border border-m3-outline-variant/40">v2026.12.03-04</span>
+        <span id="siteVersionBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#4d0929] text-[11px] font-mono font-bold text-[#f7b77a] border border-[#f7b77a]/30">v2026.11.30-02</span>
       </div>
     </div>
   </footer>
 
-  <!-- Product Details Dialog Modal (Material 3 Full Dialog) -->
-  <div id="productModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="relative w-full max-w-2xl glass-pastel-modal rounded-m3-xl shadow-m3-3 overflow-hidden border border-m3-outline-variant/40 modal-spring">
+  <!-- Product Details Dialog Modal (Costa UK Plum Noel) -->
+  <div id="productModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
+    <div style="background: linear-gradient(145deg, #4d0929 0%, #32001e 100%);" class="relative w-full max-w-2xl rounded-m3-xl shadow-[0_24px_60px_rgba(0,0,0,0.6)] overflow-hidden border border-[#f7b77a]/40 modal-spring text-[#fffbf5]">
       <!-- 🔮 FX 4: Ambient Caustic Glow Orbs (Showcase 4) -->
-      <div class="caustic-orb w-64 h-64 -top-20 -left-20 bg-rose-300/40"></div>
-      <div class="caustic-orb w-64 h-64 -bottom-20 -right-20 bg-pink-200/50" style="animation-delay: -3s;"></div>
+      <div class="caustic-orb w-64 h-64 -top-20 -left-20 bg-[#f28832]/25"></div>
+      <div class="caustic-orb w-64 h-64 -bottom-20 -right-20 bg-[#f7b77a]/20" style="animation-delay: -3s;"></div>
       
       <!-- Close Button -->
-      <button onclick="closeModal()" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-white/90 text-m3-on-surface flex items-center justify-center hover:bg-white shadow-xs transition-colors">
+      <button onclick="closeModal()" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-[#6b1831] text-[#fce2cc] border border-[#f7b77a]/35 flex items-center justify-center hover:bg-[#8c3447] shadow-md transition-colors cursor-pointer">
         <span class="material-symbols-outlined text-xl">close</span>
       </button>
 
       <div class="grid grid-cols-1 sm:grid-cols-2">
         <!-- Image Area with Gallery -->
-        <div class="bg-m3-surface-container p-4 flex flex-col items-center justify-center space-y-3">
-          <div class="relative w-full aspect-square rounded-m3-lg overflow-hidden bg-m3-surface-container-low shadow-xs">
+        <div class="bg-[#32001e]/75 p-4 flex flex-col items-center justify-center space-y-3 border-b sm:border-b-0 sm:border-r border-[#f7b77a]/20">
+          <div class="relative w-full aspect-square rounded-m3-lg overflow-hidden bg-[#4d0929] shadow-md border border-[#f7b77a]/25">
             <img id="modalMainImg" src="" alt="" class="w-full h-full object-cover">
           </div>
           <div id="modalGallery" class="flex gap-2 overflow-x-auto w-full no-scrollbar pb-1">
@@ -1370,19 +1392,19 @@
         <div class="p-6 flex flex-col justify-between space-y-4">
           <div class="space-y-3">
             <div class="flex items-center gap-2">
-              <span id="modalBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-m3-primary-container text-m3-on-primary-container"></span>
-              <span id="modalCategory" class="text-xs text-m3-on-surface-variant font-semibold"></span>
+              <span id="modalBadge" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#f28832] text-[#32001e]"></span>
+              <span id="modalCategory" class="text-xs text-[#f7b77a] font-semibold"></span>
             </div>
-            <h3 id="modalTitle" class="text-xl font-cute font-bold text-m3-on-surface leading-snug"></h3>
+            <h3 id="modalTitle" class="text-xl font-cute font-bold text-[#fce2cc] leading-snug"></h3>
             
             <!-- Description -->
-            <p id="modalDesc" class="text-xs text-m3-on-surface-variant font-medium leading-relaxed"></p>
+            <p id="modalDesc" class="text-xs text-[#f2e2da]/90 font-medium leading-relaxed"></p>
 
             <!-- Interactive Size Selection & Stock Status -->
-            <div id="modalSizeSection" class="space-y-2 pt-2 border-t border-m3-outline-variant/30 hidden">
+            <div id="modalSizeSection" class="space-y-2 pt-2 border-t border-[#f7b77a]/20 hidden">
               <div class="flex items-center justify-between text-xs">
-                <span class="font-bold text-m3-on-surface uppercase tracking-wider flex items-center gap-1">
-                  <span class="material-symbols-outlined text-sm text-m3-primary">straighten</span> Chọn Kích Thước:
+                <span class="font-bold text-[#fce2cc] uppercase tracking-wider flex items-center gap-1">
+                  <span class="material-symbols-outlined text-sm text-[#f7b77a]">straighten</span> Chọn Kích Thước:
                 </span>
                 <span id="modalStockStatus" class="font-bold text-xs"></span>
               </div>
@@ -1394,9 +1416,8 @@
           </div>
 
           <!-- Modal Action CTA -->
-          <!-- Action Button Zalo -->
-          <div class="pt-2 border-t border-m3-outline-variant/30">
-            <a id="modalZaloBtn" href="#" target="_blank" class="marshmallow-btn w-full inline-flex items-center justify-center py-3.5 rounded-m3-full bg-m3-primary text-white font-bold text-sm sm:text-base hover:bg-m3-primary-hover shadow-m3-2 transition-all text-center">
+          <div class="pt-2 border-t border-[#f7b77a]/20">
+            <a id="modalZaloBtn" href="#" target="_blank" class="marshmallow-btn w-full inline-flex items-center justify-center py-3.5 rounded-m3-full bg-[#f28832] text-[#32001e] font-extrabold text-sm sm:text-base hover:bg-[#f7b77a] shadow-lg transition-all text-center">
               Nhắn Zalo Tư Vấn & Báo Giá Ưu Đãi
             </a>
           </div>
@@ -1410,14 +1431,14 @@
   <!-- Full Photo Preview Modal -->
   <div id="photoPreviewModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-black/85 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="relative max-w-3xl w-full flex flex-col items-center space-y-4">
-      <button onclick="closePhotoPreview()" class="absolute -top-12 right-0 text-white hover:text-rose-300">
+      <button onclick="closePhotoPreview()" class="absolute -top-12 right-0 text-[#fce2cc] hover:text-[#f7b77a] cursor-pointer">
         <span class="material-symbols-outlined text-3xl">close</span>
       </button>
-      <div class="relative inline-flex items-center justify-center max-w-full rounded-m3-lg overflow-hidden shadow-2xl">
+      <div class="relative inline-flex items-center justify-center max-w-full rounded-m3-lg overflow-hidden shadow-2xl border border-[#f7b77a]/35">
         <img id="previewImgSrc" src="" alt="" class="max-h-[80vh] w-auto rounded-m3-lg object-contain">
       </div>
       <div class="flex items-center gap-3">
-        <a id="previewZaloBtn" href="#" target="_blank" class="px-5 py-2.5 rounded-m3-full bg-m3-primary text-white text-xs sm:text-sm font-bold shadow-lg hover:bg-m3-primary-hover flex items-center gap-2">
+        <a id="previewZaloBtn" href="#" target="_blank" class="px-5 py-2.5 rounded-m3-full bg-[#f28832] text-[#32001e] text-xs sm:text-sm font-extrabold shadow-lg hover:bg-[#f7b77a] flex items-center gap-2">
           <span class="material-symbols-outlined text-base">chat</span> Hỏi Giá Bé Này Qua Zalo
         </a>
       </div>
@@ -1456,78 +1477,9 @@
   <script>
     let allProducts = [];
     let currentCategory = 'all';
-    let currentQuickFilter = 'all'; // 'all' | 'ready' | 'preorder' | 'bigsize'
-    let currentSort = 'default';    // 'default' | 'price-desc' | 'price-asc'
     let searchQuery = '';
     let selectedSize = '';
     let currentView = 'models'; // 'models' or 'photos'
-
-    function getProductSizeMaxCm(p) {
-      let maxCm = 0;
-      const texts = [
-        ...(p.sizesData || []).map(s => s.name || ''),
-        ...(p.sizes || []),
-        p.name || '',
-        p.badge || ''
-      ];
-      texts.forEach(txt => {
-        const s = String(txt).toLowerCase();
-        const mMatches = s.matchAll(/(\d+(?:[.,]\d+)?)\s*m(?:\s*(\d+))?(?![a-zA-ZÀ-ỹ])/g);
-        for (const m of mMatches) {
-          const wholeM = parseFloat(m[1].replace(',', '.'));
-          let cmVal = Math.round(wholeM * 100);
-          if (m[2]) {
-            const extra = parseInt(m[2], 10);
-            cmVal += (m[2].length === 1 ? extra * 10 : extra);
-          }
-          if (cmVal > maxCm && cmVal <= 250) maxCm = cmVal;
-        }
-        const cmMatches = s.matchAll(/(\d+)\s*cm/g);
-        for (const c of cmMatches) {
-          const val = parseInt(c[1], 10);
-          if (val > maxCm && val <= 250) maxCm = val;
-        }
-      });
-      return maxCm;
-    }
-
-    function isProductBigSize(p) {
-      if (!p) return false;
-      const cats = Array.isArray(p.categories) && p.categories.length ? p.categories : [String(p.category || '').toLowerCase()];
-      if (cats.includes('big-size') || cats.includes('bigsize')) return true;
-      if (getProductSizeMaxCm(p) >= 90) return true;
-      const badgeMeta = `${p.badge || ''} ${p.featuredBadge || ''}`.toLowerCase();
-      return badgeMeta.includes('big size') || badgeMeta.includes('bigsize');
-    }
-
-    function getProductSortPrices(p) {
-      if (!p || !p.show_price) return null;
-      const vals = (p.sizesData || []).map(s => {
-        if (!s.price) return null;
-        const num = parseInt(String(s.price).replace(/[^0-9]/g, ''), 10);
-        return (!isNaN(num) && num > 0) ? num : null;
-      }).filter(v => v !== null);
-      if (vals.length === 0 && p.price) {
-        const num = parseInt(String(p.price).replace(/[^0-9]/g, ''), 10);
-        if (!isNaN(num) && num > 0) vals.push(num);
-      }
-      if (vals.length === 0) return null;
-      return { min: Math.min(...vals), max: Math.max(...vals) };
-    }
-
-    function sortProductList(list) {
-      if (currentSort === 'default') return list;
-      return [...list].sort((a, b) => {
-        const pa = getProductSortPrices(a);
-        const pb = getProductSortPrices(b);
-        if (!pa && !pb) return 0;
-        if (!pa) return 1;
-        if (!pb) return -1;
-        if (currentSort === 'price-asc') return pa.min - pb.min;
-        if (currentSort === 'price-desc') return pb.max - pa.max;
-        return 0;
-      });
-    }
 
     // Extract all 50 photos list from products
     let allPhotosList = [];
@@ -1627,9 +1579,7 @@
       return rows.map((row, idx) => {
                 const id = row['Mã Sản Phẩm (ID)'] || row['Mã SP'] || row['ID'] || `SP-${idx+1}`;
                 const name = row['Tên Sản Phẩm'] || row['Tên SP'] || row['Name'] || '';
-                const categoryRaw = (row['Mã Danh Mục (bobova / om-ngu / sanrio / jellycat / thu-cung)'] || row['Mã Danh Mục'] || row['Danh Mục'] || 'thu-cung').trim().toLowerCase();
-                const categories = categoryRaw.split(',').map(c => c.trim()).filter(Boolean);
-                const category = categories[0] || 'thu-cung';
+                const category = (row['Mã Danh Mục (bobova / om-ngu / sanrio / jellycat / thu-cung)'] || row['Mã Danh Mục'] || row['Danh Mục'] || 'thu-cung').trim().toLowerCase();
                 const category_name = row['Tên Danh Mục Hiển Thị'] || row['Tên Danh Mục'] || 'Thú Bông';
                 const status = (row['Tình Trạng Kho (Còn Hàng / Hết Hàng)'] || row['Tình Trạng Kho'] || row['Tình Trạng'] || 'Còn Hàng').trim();
                 const show_price = (row['Hiện Giá Trên Web? (Yes / No)'] || row['Hiện Giá Trên Web? (Có / Không)'] || row['Hiện Giá'] || row['Show Price'] || 'no').trim().toLowerCase();
@@ -1684,15 +1634,6 @@
                 }
 
                 const badge = row['Nhãn / Badge (HOT, NEW, SALE...)'] || row['Nhãn / Badge'] || row['Badge'] || (isOutOfStock ? 'TẠM HẾT HÀNG' : 'MẪU MỚI');
-                const isPreOrder = categories.includes('pre-order') || categories.includes('preorder')
-                  || status.toLowerCase().includes('pre')
-                  || status.toLowerCase().includes('đặt trước')
-                  || status.toLowerCase().includes('dat truoc')
-                  || String(badge).toLowerCase().includes('pre-order')
-                  || String(badge).toLowerCase().includes('preorder');
-                if (isPreOrder && !status.toLowerCase().includes('hết') && !status.toLowerCase().includes('het')) {
-                  isOutOfStock = false;
-                }
                 const rawImage = (row['Ảnh Đại Diện (Đường dẫn hoặc link)'] || row['Ảnh Đại Diện'] || '').trim();
                 const image = formatImageUrl(rawImage);
                 
@@ -1705,18 +1646,16 @@
                   id,
                   name,
                   category,
-                  categories,
                   category_name,
-                  status: isPreOrder ? 'Pre-Order' : status,
+                  status,
                   tong_ton,
                   sizesData,
                   isOutOfStock,
-                  isPreOrder,
                   show_price: (show_price === 'có' || show_price === 'co' || show_price === 'yes' || show_price === 'true'),
                   price,
                   original_price,
                   sizes,
-                  badge: isPreOrder && badge === 'MẪU MỚI' ? 'PRE-ORDER' : badge,
+                  badge,
                   image,
                   gallery: gallery.length > 0 ? gallery : [image],
                   description
@@ -1803,7 +1742,7 @@
       const hTitle1 = (storeCfg.hero && storeCfg.hero.title1) || 'Gấu Bông Quận 7';
       const hTitle2 = (storeCfg.hero && storeCfg.hero.title2) || 'Quà Tặng Người Yêu & Tốt Nghiệp';
       renderProximityWords(document.getElementById('heroTitleLine1'), hTitle1);
-      renderProximityWords(document.getElementById('heroTitleLine2'), hTitle2, 'text-m3-primary');
+      renderProximityWords(document.getElementById('heroTitleLine2'), hTitle2, 'text-[#f7b77a]');
       if (storeCfg.hero && storeCfg.hero.desc) {
         const descEl = document.getElementById('heroDescText');
         if (descEl) descEl.textContent = storeCfg.hero.desc;
@@ -1812,32 +1751,16 @@
         window.setGaubongWatermarkConfig(storeCfg.watermark);
       }
 
-      if (storeCfg) {
+      if (storeCfg && storeCfg.badges) {
         allProducts.forEach((p, idx) => {
           p._origIdx = idx;
-          if (storeCfg.badges && storeCfg.badges[p.id]) {
+          if (storeCfg.badges[p.id]) {
             p.featuredBadge = storeCfg.badges[p.id];
             p.badge = storeCfg.badges[p.id];
-            if (String(p.badge).toUpperCase().includes('PRE-ORDER') || String(p.badge).toUpperCase().includes('PREORDER')) {
-              p.isPreOrder = true;
-            }
           }
           if (storeCfg.stockOverrides && storeCfg.stockOverrides[p.id]) {
-            const ov = storeCfg.stockOverrides[p.id];
-            if (ov === 'preorder') {
-              p.isPreOrder = true;
-              p.isOutOfStock = false;
-              p.status = 'Pre-Order';
-            } else if (ov === 'out') {
-              p.isOutOfStock = true;
-              p.isPreOrder = false;
-              p.status = 'Hết Hàng';
-            } else if (ov === 'in') {
-              p.isOutOfStock = false;
-              const cats = Array.isArray(p.categories) && p.categories.length ? p.categories : [p.category];
-              if (!cats.includes('pre-order') && !cats.includes('preorder')) p.isPreOrder = false;
-              p.status = p.isPreOrder ? 'Pre-Order' : 'Còn Hàng';
-            }
+            p.isOutOfStock = (storeCfg.stockOverrides[p.id] === 'out');
+            p.status = p.isOutOfStock ? 'Hết Hàng' : 'Còn Hàng';
           }
         });
       }
@@ -1850,28 +1773,8 @@
         });
       }
 
-      // Cập nhật số lượng mẫu & đếm số mẫu cho các nút lọc nhanh
+      // Cập nhật số lượng mẫu
       document.getElementById('modelCount').innerText = allProducts.length;
-      const preTotal = allProducts.filter(p => p.isPreOrder && !p.isOutOfStock).length;
-      const readyTotal = allProducts.filter(p => !p.isOutOfStock && !p.isPreOrder).length;
-      const bigTotal = allProducts.filter(p => !p.isOutOfStock && isProductBigSize(p)).length;
-
-      const preChipCountEl = document.getElementById('preOrderChipCount');
-      if (preChipCountEl) {
-        preChipCountEl.innerText = preTotal;
-        preChipCountEl.classList.toggle('hidden', preTotal === 0);
-      }
-      const bigChipCountEl = document.getElementById('bigSizeChipCount');
-      if (bigChipCountEl) {
-        bigChipCountEl.innerText = bigTotal;
-        bigChipCountEl.classList.toggle('hidden', bigTotal === 0);
-      }
-      const qfReadyEl = document.getElementById('qfReadyCount');
-      if (qfReadyEl) qfReadyEl.innerText = `(${readyTotal})`;
-      const qfPreEl = document.getElementById('qfPreOrderCount');
-      if (qfPreEl) qfPreEl.innerText = `(${preTotal})`;
-      const qfBigEl = document.getElementById('qfBigSizeCount');
-      if (qfBigEl) qfBigEl.innerText = `(${bigTotal})`;
 
       // Xây dựng danh sách ảnh thực tế tự động từ toàn bộ sản phẩm
       allPhotosList = [];
@@ -1916,7 +1819,6 @@
       const productGrid = document.getElementById('productGrid');
       const photosGrid = document.getElementById('photosGrid');
       const categoryChipsBar = document.getElementById('categoryChipsBar');
-      const sortFilterBar = document.getElementById('sortFilterBar');
 
           if (view === 'models') {
       tabModels.className = "tab-active marshmallow-btn px-3.5 sm:px-5 py-2 rounded-m3-full text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer";
@@ -1927,241 +1829,146 @@
       productGrid.classList.add('animate-m3-fade');
       photosGrid.classList.add('hidden');
       categoryChipsBar.classList.remove('hidden');
-      if (sortFilterBar) sortFilterBar.classList.remove('hidden');
       renderProducts();
     } else {
       tabAllPhotos.className = "tab-active marshmallow-btn px-3.5 sm:px-5 py-2 rounded-m3-full text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer";
       tabModels.className = "tab-inactive marshmallow-btn px-3.5 sm:px-5 py-2 rounded-m3-full text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer";
       productGrid.classList.add('hidden');
-      const preSec = document.getElementById('preOrderSection'); if(preSec) preSec.classList.add('hidden');
-      const bigSec = document.getElementById('bigSizeSection'); if(bigSec) bigSec.classList.add('hidden');
       const oos = document.getElementById('outOfStockSection'); if(oos) oos.classList.add('hidden');
       photosGrid.classList.remove('hidden');
       photosGrid.classList.remove('animate-m3-fade');
       void photosGrid.offsetWidth;
       photosGrid.classList.add('animate-m3-fade');
       categoryChipsBar.classList.add('hidden');
-      if (sortFilterBar) sortFilterBar.classList.add('hidden');
       renderPhotosGrid();
     }
     }
 
-    function createProductCardElement(p) {
-      const card = document.createElement('div');
-      const isPre = !!p.isPreOrder;
-      card.className = `group relative rounded-m3-xl bg-m3-surface-container-lowest border ${isPre ? 'border-violet-200/80' : 'border-m3-outline-variant/40'} shadow-xs card-tactile card-popout-sakura wind-tilt-item flex flex-col justify-between pt-2.5 sm:pt-3`;
-
-      const zaloPrefix = isPre
-        ? 'Chào shop Gấu Bông Q7, mình muốn đặt Pre-Order mẫu: '
-        : 'Chào shop Gấu Bông Q7, mình muốn hỏi giá và kích thước mẫu: ';
-      const zaloDirectLink = `https://zalo.me/0333870846?text=${encodeURIComponent(zaloPrefix + p.name)}`;
-
-      const badgeClass = p.featuredBadge === 'BEST SELLER'
-        ? 'badge-effect-bestseller'
-        : p.featuredBadge === 'NEW'
-          ? 'badge-effect-new'
-          : p.featuredBadge === 'HOT TREND'
-            ? 'badge-effect-hottrend'
-            : isPre
-              ? 'bg-violet-600 text-white'
-              : 'bg-white/90 text-m3-primary';
-
-      const badgePrefix = p.featuredBadge === 'BEST SELLER'
-        ? '🔥 '
-        : p.featuredBadge === 'NEW'
-          ? '✨ '
-          : p.featuredBadge === 'HOT TREND'
-            ? '💖 '
-            : isPre
-              ? '📦 '
-              : '';
-
-      card.innerHTML = `
-        <div>
-          <!-- Image Area -->
-          <div class="img-frame relative aspect-square px-2.5 sm:px-3 overflow-visible cursor-pointer" onclick="openModal('${p.id}')">
-            <img src="${p.image}" alt="${p.name} - Shop Gấu Bông Quận 7 Tân Quy" loading="lazy" class="plushie-img w-full h-full object-cover rounded-m3-lg">
-            <span class="absolute top-2 left-4 px-2 py-0.5 rounded-m3-full text-[10px] font-bold shadow-xs ${badgeClass}">
-              ${badgePrefix}${p.badge || (isPre ? 'PRE-ORDER' : 'MẪU MỚI')}
-            </span>
-            <span class="absolute bottom-2 right-4 px-2 py-0.5 rounded-m3-full text-[10px] font-medium bg-black/65 text-white flex items-center gap-1">
-              <span class="material-symbols-outlined text-xs">photo_camera</span> ${p.gallery.length} ảnh
-            </span>
-          </div>
-
-          <!-- Content Area -->
-          <div class="p-2.5 sm:p-3.5 space-y-1.5 sm:space-y-2">
-            <span class="text-[11px] font-semibold ${isPre ? 'text-violet-700' : 'text-m3-outline'} uppercase tracking-wider">${(() => {
-              const label = String(p.category_name || '').split(',').map(s => s.trim()).filter(Boolean).join(' · ');
-              return (isPre && !label.toLowerCase().includes('pre-order')) ? `${label} · Pre-Order` : label;
-            })()}</span>
-            <h3 class="font-cute font-bold text-sm text-m3-on-surface line-clamp-2 hover:text-m3-primary transition-colors cursor-pointer" onclick="openModal('${p.id}')">
-              ${p.name}
-            </h3>
-            
-            <!-- Sizes summary if available -->
-            ${p.sizesData && p.sizesData.length > 0 ? `
-              <div class="flex items-center gap-1 text-[11px] text-m3-on-surface-variant font-medium pt-0.5">
-                <span class="material-symbols-outlined text-[13px] ${isPre ? 'text-violet-600' : 'text-m3-primary'}">straighten</span>
-                <span class="truncate">${p.sizesData.map(s => s.name.replace(/size\s*/i, '')).join(' · ')}</span>
-              </div>
-            ` : ''}
-
-            <!-- Price / Status Badge -->
-            <div class="pt-0.5">
-              ${(() => {
-                if (!p.show_price) {
-                  if (isPre) {
-                    return `
-                      <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-violet-50 text-violet-700 border border-violet-200">
-                        <span class="material-symbols-outlined text-xs text-violet-600">local_shipping</span> Nhận đặt trước (Pre-Order)
-                      </span>
-                    `;
-                  }
-                  return `
-                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-m3-surface-container-high text-m3-on-surface-variant">
-                      <span class="material-symbols-outlined text-xs text-m3-primary">favorite</span> ${p.status === 'Hết Hàng' ? 'Tạm Hết Hàng' : 'Thú bông cao cấp'}
-                    </span>
-                  `;
-                }
-                const validPrices = (p.sizesData || []).map(s => {
-                  if (!s.price) return null;
-                  const num = parseInt(String(s.price).replace(/[^0-9]/g, ''));
-                  return isNaN(num) ? null : num;
-                }).filter(v => v !== null);
-
-                let priceStr = '';
-                if (validPrices.length > 0) {
-                  const minP = Math.min(...validPrices);
-                  const maxP = Math.max(...validPrices);
-                  priceStr = (minP < maxP) ? `${formatVND(minP)} - ${formatVND(maxP)}` : formatVND(minP);
-                } else if (p.price) {
-                  priceStr = formatVND(p.price);
-                }
-
-                if (priceStr) {
-                  return `
-                    <div class="flex items-baseline gap-2 flex-wrap">
-                      <span class="text-sm font-bold ${isPre ? 'text-violet-700' : 'text-m3-primary'}">${priceStr}</span>
-                      ${p.original_price ? `<span class="text-xs text-m3-outline line-through">${formatVND(p.original_price)}</span>` : ''}
-                      ${isPre ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-violet-100 text-violet-700">Pre-Order</span>` : ''}
-                    </div>
-                  `;
-                }
-                return `
-                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${isPre ? 'bg-violet-50 text-violet-700 border border-violet-200' : 'bg-m3-surface-container-high text-m3-on-surface-variant'}">
-                    <span class="material-symbols-outlined text-xs ${isPre ? 'text-violet-600' : 'text-m3-primary'}">${isPre ? 'local_shipping' : 'favorite'}</span> ${isPre ? 'Nhận đặt trước' : 'Còn hàng'}
-                  </span>
-                `;
-              })()}
-            </div>
-          </div>
-        </div>
-
-        <!-- Action Buttons (Responsive padding and labels for mobile 2-col cards) -->
-        <div class="p-2.5 sm:p-3.5 pt-1 flex items-center gap-1.5 sm:gap-2">
-          <button onclick="openModal('${p.id}')" class="btn-tactile flex-1 py-1.5 sm:py-2 rounded-m3-full text-[11px] sm:text-xs font-semibold bg-m3-surface-container text-m3-on-surface hover:bg-m3-surface-container-high transition-colors truncate">
-            <span class="hidden sm:inline">Xem ảnh chi tiết</span>
-            <span class="sm:hidden">Chi tiết</span>
-          </button>
-          <a href="${zaloDirectLink}" target="_blank" class="btn-tactile flex-1 py-1.5 sm:py-2 rounded-m3-full text-[11px] sm:text-xs font-bold ${isPre ? 'bg-violet-600 hover:bg-violet-700' : 'bg-m3-primary hover:bg-m3-primary-hover'} text-white transition-colors text-center shadow-xs flex items-center justify-center gap-1 truncate">
-            <span class="material-symbols-outlined text-[13px] sm:text-xs">chat</span>
-            <span class="hidden sm:inline">${isPre ? 'Đặt trước Zalo' : 'Tư vấn Zalo'}</span>
-            <span class="sm:hidden">${isPre ? 'Đặt trước' : 'Zalo'}</span>
-          </a>
-        </div>
-      `;
-      return card;
-    }
-
-    function matchesProductCategory(p, cat) {
-      if (cat === 'all') return true;
-      if (cat === 'pre-order') return !!p.isPreOrder;
-      if (cat === 'big-size') return isProductBigSize(p);
-      const cats = Array.isArray(p.categories) && p.categories.length ? p.categories : [String(p.category || '').toLowerCase()];
-      return cats.includes(cat);
-    }
-
     function renderProducts() {
       const grid = document.getElementById('productGrid');
-      const preOrderSection = document.getElementById('preOrderSection');
-      const preOrderGrid = document.getElementById('preOrderGrid');
-      const preOrderCount = document.getElementById('preOrderCount');
-      const bigSizeSection = document.getElementById('bigSizeSection');
-      const bigSizeGrid = document.getElementById('bigSizeGrid');
-      const bigSizeCount = document.getElementById('bigSizeCount');
       const outOfStockSection = document.getElementById('outOfStockSection');
       const outOfStockGrid = document.getElementById('outOfStockGrid');
       const outOfStockCount = document.getElementById('outOfStockCount');
       const emptyState = document.getElementById('emptyState');
       
       grid.innerHTML = '';
-      if (preOrderGrid) preOrderGrid.innerHTML = '';
-      if (bigSizeGrid) bigSizeGrid.innerHTML = '';
       if (outOfStockGrid) outOfStockGrid.innerHTML = '';
 
       const filtered = allProducts.filter(p => {
-        const matchCategory = matchesProductCategory(p, currentCategory);
+        const matchCategory = (currentCategory === 'all') || (p.category === currentCategory);
         const matchSearch = p.name.toLowerCase().includes(searchQuery.toLowerCase()) || 
                             p.description.toLowerCase().includes(searchQuery.toLowerCase());
-        let matchQuick = true;
-        if (currentQuickFilter === 'ready') matchQuick = !p.isOutOfStock && !p.isPreOrder;
-        else if (currentQuickFilter === 'preorder') matchQuick = !!p.isPreOrder && !p.isOutOfStock;
-        else if (currentQuickFilter === 'bigsize') matchQuick = !p.isOutOfStock && isProductBigSize(p);
-        return matchCategory && matchSearch && matchQuick;
+        return matchCategory && matchSearch;
       });
 
       if (filtered.length === 0) {
         emptyState.classList.remove('hidden');
-        if (preOrderSection) preOrderSection.classList.add('hidden');
-        if (bigSizeSection) bigSizeSection.classList.add('hidden');
         if (outOfStockSection) outOfStockSection.classList.add('hidden');
         return;
       } else {
         emptyState.classList.add('hidden');
       }
 
-      // Tách sản phẩm Có sẵn, Pre-Order, Big Size (>= 90cm) và Tạm hết hàng, sau đó áp dụng Sắp xếp (Sort)
-      const isDirectGridMode = (currentCategory === 'pre-order') || (currentCategory === 'big-size') || (currentQuickFilter === 'preorder') || (currentQuickFilter === 'bigsize');
-      const preOrderList = sortProductList(filtered.filter(p => p.isPreOrder && !p.isOutOfStock));
-      const bigSizeList = sortProductList(filtered.filter(p => !p.isOutOfStock && isProductBigSize(p)));
-      const outOfStockList = sortProductList(filtered.filter(p => p.isOutOfStock));
-      const inStockList = isDirectGridMode
-        ? sortProductList(filtered.filter(p => !p.isOutOfStock))
-        : sortProductList(filtered.filter(p => !p.isOutOfStock && !p.isPreOrder));
+      // Tách sản phẩm Còn Hàng và Hết Hàng (Hiển thị đầy đủ kho sản phẩm Production)
+      const inStockList = filtered.filter(p => !p.isOutOfStock);
+      const outOfStockList = filtered.filter(p => p.isOutOfStock);
 
-      // 1. Render lưới chính (#productGrid)
+      // 1. Render các sản phẩm CÒN HÀNG lên lưới chính (2.5D Popout Plushie & Snowflake Burst — Costa UK Plum)
       inStockList.forEach(p => {
-        grid.appendChild(createProductCardElement(p));
+        const card = document.createElement('div');
+        card.className = "group relative rounded-m3-xl bg-gradient-to-br from-[#4d0929]/95 via-[#5d1131]/95 to-[#3a0720]/95 border border-[#f7b77a]/35 shadow-[0_16px_38px_rgba(0,0,0,0.5)] card-tactile card-popout-sakura wind-tilt-item flex flex-col justify-between pt-2.5 sm:pt-3 text-[#fffbf5]";
+        
+        const zaloDirectLink = `https://zalo.me/0333870846?text=${encodeURIComponent('Chào shop Gấu Bông Q7, mình muốn hỏi giá và kích thước mẫu: ' + p.name)}`;
+
+        card.innerHTML = `
+          <div>
+            <!-- Image Area -->
+            <div class="img-frame relative aspect-square px-2.5 sm:px-3 overflow-visible cursor-pointer" onclick="openModal('${p.id}')">
+              <img src="${p.image}" alt="${p.name} - Shop Gấu Bông Quận 7 Tân Quy" loading="lazy" class="plushie-img w-full h-full object-cover rounded-m3-lg">
+              <span class="absolute top-2 left-4 px-2 py-0.5 rounded-m3-full text-[10px] font-bold shadow-xs ${p.featuredBadge === 'BEST SELLER' ? 'badge-effect-bestseller' : p.featuredBadge === 'NEW' ? 'badge-effect-new' : p.featuredBadge === 'HOT TREND' ? 'badge-effect-hottrend' : 'bg-[#32001e]/90 text-[#f7b77a] border border-[#f7b77a]/40'}">
+                ${p.featuredBadge === 'BEST SELLER' ? '🔥 ' : p.featuredBadge === 'NEW' ? '✨ ' : p.featuredBadge === 'HOT TREND' ? '💖 ' : ''}${p.badge}
+              </span>
+              <span class="absolute bottom-2 right-4 px-2 py-0.5 rounded-m3-full text-[10px] font-medium bg-black/65 text-white flex items-center gap-1">
+                <span class="material-symbols-outlined text-xs">photo_camera</span> ${p.gallery.length} ảnh
+              </span>
+            </div>
+
+            <!-- Content Area -->
+            <div class="p-2.5 sm:p-3.5 space-y-1.5 sm:space-y-2">
+              <span class="text-[11px] font-semibold text-[#f7b77a] uppercase tracking-wider">${p.category_name}</span>
+              <h3 class="font-cute font-bold text-sm text-[#fffbf5] line-clamp-2 hover:text-[#f7b77a] transition-colors cursor-pointer" onclick="openModal('${p.id}')">
+                ${p.name}
+              </h3>
+              
+              <!-- Sizes summary if available -->
+              ${p.sizesData && p.sizesData.length > 0 ? `
+                <div class="flex items-center gap-1 text-[11px] text-[#f2e2da]/85 font-medium pt-0.5">
+                  <span class="material-symbols-outlined text-[13px] text-[#f7b77a]">straighten</span>
+                  <span class="truncate">${p.sizesData.map(s => s.name.replace(/size\s*/i, '')).join(' · ')}</span>
+                </div>
+              ` : ''}
+
+              <!-- Price / Status Badge (Hỗ trợ hiển thị khoảng giá và giá theo Google Sheet) -->
+              <div class="pt-0.5">
+                ${(() => {
+                  if (!p.show_price) {
+                    return `
+                      <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#32001e]/80 text-[#fce2cc] border border-[#f7b77a]/25">
+                        <span class="material-symbols-outlined text-xs text-[#f7b77a]">favorite</span> ${p.status === 'Hết Hàng' ? 'Tạm Hết Hàng' : 'Thú bông cao cấp'}
+                      </span>
+                    `;
+                  }
+                  const validPrices = (p.sizesData || []).map(s => {
+                    if (!s.price) return null;
+                    const num = parseInt(String(s.price).replace(/[^0-9]/g, ''));
+                    return isNaN(num) ? null : num;
+                  }).filter(v => v !== null);
+
+                  let priceStr = '';
+                  if (validPrices.length > 0) {
+                    const minP = Math.min(...validPrices);
+                    const maxP = Math.max(...validPrices);
+                    priceStr = (minP < maxP) ? `${formatVND(minP)} - ${formatVND(maxP)}` : formatVND(minP);
+                  } else if (p.price) {
+                    priceStr = formatVND(p.price);
+                  }
+
+                  if (priceStr) {
+                    return `
+                      <div class="flex items-baseline gap-2">
+                        <span class="text-sm font-bold text-[#f7b77a]">${priceStr}</span>
+                        ${p.original_price ? `<span class="text-xs text-[#f2e2da]/60 line-through">${formatVND(p.original_price)}</span>` : ''}
+                      </div>
+                    `;
+                  }
+                  return `
+                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#32001e]/80 text-[#fce2cc] border border-[#f7b77a]/25">
+                      <span class="material-symbols-outlined text-xs text-[#f7b77a]">favorite</span> Còn hàng
+                    </span>
+                  `;
+                })()}
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Buttons (Responsive padding and labels for mobile 2-col cards) -->
+          <div class="p-2.5 sm:p-3.5 pt-1 flex items-center gap-1.5 sm:gap-2">
+            <button onclick="openModal('${p.id}')" class="btn-tactile btn-wiggle-hover flex-1 py-1.5 sm:py-2 rounded-m3-full text-[11px] sm:text-xs font-semibold bg-[#6b1831] text-[#fce2cc] border border-[#f7b77a]/30 hover:bg-[#8c3447] transition-colors truncate cursor-pointer">
+              <span class="hidden sm:inline">Xem ảnh chi tiết</span>
+              <span class="sm:hidden">Chi tiết</span>
+            </button>
+            <a href="${zaloDirectLink}" target="_blank" class="btn-tactile btn-wiggle-hover flex-1 py-1.5 sm:py-2 rounded-m3-full text-[11px] sm:text-xs font-extrabold bg-[#f28832] text-[#32001e] hover:bg-[#f7b77a] transition-colors text-center shadow-md flex items-center justify-center gap-1 truncate">
+              <span class="material-symbols-outlined text-[13px] sm:text-xs">chat</span>
+              <span class="hidden sm:inline">Tư vấn Zalo</span>
+              <span class="sm:hidden">Zalo</span>
+            </a>
+          </div>
+        `;
+
+        grid.appendChild(card);
       });
 
-      // 2. Render mục riêng Pre-Order (ẩn khi đang lọc trực tiếp Pre-Order hoặc Big Size để tránh lặp)
-      if (preOrderSection && preOrderGrid) {
-        if (!isDirectGridMode && preOrderList.length > 0 && currentView === 'models') {
-          preOrderSection.classList.remove('hidden');
-          if (preOrderCount) preOrderCount.innerText = `${preOrderList.length} mẫu`;
-          preOrderList.forEach(p => {
-            preOrderGrid.appendChild(createProductCardElement(p));
-          });
-        } else {
-          preOrderSection.classList.add('hidden');
-        }
-      }
-
-      // 3. Render mục riêng Big Size >= 90cm (hiển thị khi xem Tất cả hoặc không lọc riêng Big Size / Pre-Order / Ready)
-      if (bigSizeSection && bigSizeGrid) {
-        if (!isDirectGridMode && currentQuickFilter === 'all' && bigSizeList.length > 0 && currentView === 'models') {
-          bigSizeSection.classList.remove('hidden');
-          if (bigSizeCount) bigSizeCount.innerText = `${bigSizeList.length} mẫu`;
-          bigSizeList.forEach(p => {
-            bigSizeGrid.appendChild(createProductCardElement(p));
-          });
-        } else {
-          bigSizeSection.classList.add('hidden');
-        }
-      }
-
-      // 3. Render các sản phẩm TẠM HẾT HÀNG xuống Section riêng ở dưới
+      // 2. Render các sản phẩm TẠM HẾT HÀNG xuống Section riêng ở dưới
       if (outOfStockSection && outOfStockGrid) {
         if (outOfStockList.length > 0 && currentView === 'models') {
           outOfStockSection.classList.remove('hidden');
@@ -2169,16 +1976,16 @@
 
           outOfStockList.forEach(p => {
             const card = document.createElement('div');
-            card.className = "group relative rounded-m3-xl bg-m3-surface-container-lowest border border-amber-200/60 overflow-hidden shadow-xs hover:shadow-m3-2 transition-all duration-200 flex flex-col justify-between opacity-80 hover:opacity-100";
+            card.className = "group relative rounded-m3-xl bg-gradient-to-br from-[#4d0929]/90 to-[#32001e]/95 border border-[#f7b77a]/30 overflow-hidden shadow-[0_14px_34px_rgba(0,0,0,0.45)] hover:border-[#fde047] transition-all duration-200 flex flex-col justify-between opacity-90 hover:opacity-100 text-[#fffbf5]";
             
             const zaloOrderLink = `https://zalo.me/0333870846?text=${encodeURIComponent('Chào shop Gấu Bông Q7, mình muốn đặt trước mẫu đang hết hàng: ' + p.name + ' (khi nào có hàng báo mình nhé)')}`;
 
             card.innerHTML = `
               <div>
                 <!-- Image Area with Out of Stock overlay -->
-                <div class="relative w-full aspect-square overflow-hidden bg-m3-surface-container cursor-pointer" onclick="openModal('${p.id}')">
-                  <img src="${p.image}" alt="${p.name}" loading="lazy" class="w-full h-full object-cover grayscale-30 group-hover:scale-105 transition-transform duration-300">
-                  <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-m3-full text-[10px] font-bold bg-amber-600 text-white shadow-xs flex items-center gap-1">
+                <div class="relative w-full aspect-square overflow-hidden bg-[#32001e] cursor-pointer" onclick="openModal('${p.id}')">
+                  <img src="${p.image}" alt="${p.name} - Gấu Bông Quận 7" loading="lazy" class="w-full h-full object-cover grayscale-30 group-hover:scale-105 transition-transform duration-300">
+                  <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-m3-full text-[10px] font-bold bg-[#f28832] text-[#32001e] shadow-xs flex items-center gap-1">
                     <span class="material-symbols-outlined text-[12px]">schedule</span> TẠM HẾT HÀNG
                   </span>
                   <span class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-m3-full text-[10px] font-medium bg-black/60 text-white backdrop-blur-xs flex items-center gap-1">
@@ -2188,14 +1995,14 @@
 
                 <!-- Content Area -->
                 <div class="p-2.5 sm:p-3.5 space-y-1.5 sm:space-y-2">
-                  <span class="text-[11px] font-semibold text-m3-outline uppercase tracking-wider">${p.category_name}</span>
-                  <h3 class="font-cute font-bold text-sm text-m3-on-surface line-clamp-2 hover:text-m3-primary transition-colors cursor-pointer" onclick="openModal('${p.id}')">
+                  <span class="text-[11px] font-semibold text-[#f7b77a] uppercase tracking-wider">${p.category_name}</span>
+                  <h3 class="font-cute font-bold text-sm text-[#fffbf5] line-clamp-2 hover:text-[#f7b77a] transition-colors cursor-pointer" onclick="openModal('${p.id}')">
                     ${p.name}
                   </h3>
                   
                   <div class="pt-0.5">
-                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200">
-                      <span class="material-symbols-outlined text-xs text-amber-600">hourglass_top</span> Đang về thêm hàng
+                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#32001e]/80 text-[#f7b77a] border border-[#f7b77a]/30">
+                      <span class="material-symbols-outlined text-xs text-[#f7b77a]">hourglass_top</span> Đang về thêm hàng
                     </span>
                   </div>
                 </div>
@@ -2203,10 +2010,10 @@
 
               <!-- Action Buttons -->
               <div class="p-2.5 sm:p-3.5 pt-1 flex items-center gap-1.5 sm:gap-2">
-                <button onclick="openModal('${p.id}')" class="btn-tactile flex-1 py-1.5 sm:py-2 rounded-m3-full text-[11px] sm:text-xs font-semibold bg-m3-surface-container text-m3-on-surface hover:bg-m3-surface-container-high transition-colors">
+                <button onclick="openModal('${p.id}')" class="btn-tactile btn-wiggle-hover flex-1 py-1.5 sm:py-2 rounded-m3-full text-[11px] sm:text-xs font-semibold bg-[#6b1831] text-[#fce2cc] border border-[#f7b77a]/30 hover:bg-[#8c3447] transition-colors cursor-pointer">
                   Xem ảnh
                 </button>
-                <a href="${zaloOrderLink}" target="_blank" class="flex-1 py-1.5 sm:py-2 rounded-m3-full text-[11px] sm:text-xs font-bold bg-amber-700 text-white hover:bg-amber-800 transition-colors text-center shadow-xs flex items-center justify-center gap-1 truncate">
+                <a href="${zaloOrderLink}" target="_blank" class="btn-wiggle-hover flex-1 py-1.5 sm:py-2 rounded-m3-full text-[11px] sm:text-xs font-extrabold bg-[#f28832] text-[#32001e] hover:bg-[#f7b77a] transition-colors text-center shadow-md flex items-center justify-center gap-1 truncate">
                   <span class="material-symbols-outlined text-[13px] sm:text-xs">chat</span>
                   <span class="hidden sm:inline">Đặt trước Zalo</span>
                   <span class="sm:hidden">Đặt trước</span>
@@ -2258,81 +2065,10 @@
       document.getElementById('photoPreviewModal').classList.add('hidden');
     }
 
-    function updateQuickFilterUI(activeMode) {
-      document.querySelectorAll('.qfilter-chip').forEach(b => {
-        const mode = b.getAttribute('data-qfilter');
-        const isActive = (mode === activeMode);
-        if (mode === 'all') {
-          b.className = `qfilter-chip shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-m3-full text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${isActive ? 'bg-m3-primary text-white shadow-xs' : 'bg-m3-surface-container text-m3-on-surface border border-m3-outline-variant/50 hover:bg-m3-surface-container-high'}`;
-        } else if (mode === 'ready') {
-          b.className = `qfilter-chip shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-m3-full text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${isActive ? 'bg-emerald-600 text-white shadow-xs border border-emerald-600' : 'bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100'}`;
-        } else if (mode === 'preorder') {
-          b.className = `qfilter-chip shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-m3-full text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${isActive ? 'bg-violet-600 text-white shadow-xs border border-violet-600' : 'bg-violet-50 text-violet-800 border border-violet-200 hover:bg-violet-100'}`;
-        } else if (mode === 'bigsize') {
-          b.className = `qfilter-chip shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-m3-full text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${isActive ? 'bg-rose-600 text-white shadow-xs border border-rose-600' : 'bg-rose-50 text-rose-800 border border-rose-200 hover:bg-rose-100'}`;
-        }
-      });
-    }
-
-    function setQuickFilter(mode, btn) {
-      if (mode !== 'all' && currentQuickFilter === mode) {
-        currentQuickFilter = 'all';
-      } else {
-        currentQuickFilter = mode;
-      }
-      if (currentQuickFilter === 'preorder' && currentCategory !== 'all' && currentCategory !== 'pre-order') {
-        const hasPreInCat = allProducts.some(p => matchesProductCategory(p, currentCategory) && p.isPreOrder);
-        if (!hasPreInCat) {
-          currentCategory = 'all';
-          document.querySelectorAll('.filter-chip').forEach(b => b.classList.remove('chip-active'));
-          const firstChip = document.querySelector('.filter-chip');
-          if (firstChip) firstChip.classList.add('chip-active');
-        }
-      }
-      if (currentQuickFilter === 'bigsize' && currentCategory !== 'all' && currentCategory !== 'big-size') {
-        const hasBigInCat = allProducts.some(p => matchesProductCategory(p, currentCategory) && isProductBigSize(p) && !p.isOutOfStock);
-        if (!hasBigInCat) {
-          currentCategory = 'all';
-          document.querySelectorAll('.filter-chip').forEach(b => b.classList.remove('chip-active'));
-          const firstChip = document.querySelector('.filter-chip');
-          if (firstChip) firstChip.classList.add('chip-active');
-        }
-      }
-      if (currentQuickFilter === 'ready' && currentCategory === 'pre-order') {
-        currentCategory = 'all';
-        document.querySelectorAll('.filter-chip').forEach(b => b.classList.remove('chip-active'));
-        const firstChip = document.querySelector('.filter-chip');
-        if (firstChip) firstChip.classList.add('chip-active');
-      }
-      updateQuickFilterUI(currentQuickFilter);
-      renderProducts();
-    }
-
-    function setSortOrder(val) {
-      currentSort = val || 'default';
-      renderProducts();
-    }
-
     function filterCategory(cat, btn) {
       currentCategory = cat;
       document.querySelectorAll('.filter-chip').forEach(b => b.classList.remove('chip-active'));
-      if (btn) btn.classList.add('chip-active');
-      if (cat === 'pre-order' && currentQuickFilter === 'ready') {
-        currentQuickFilter = 'all';
-        updateQuickFilterUI('all');
-      } else if (cat !== 'all' && cat !== 'pre-order' && currentQuickFilter === 'preorder') {
-        const hasPreInCat = allProducts.some(p => matchesProductCategory(p, cat) && p.isPreOrder);
-        if (!hasPreInCat) {
-          currentQuickFilter = 'all';
-          updateQuickFilterUI('all');
-        }
-      } else if (cat !== 'all' && cat !== 'big-size' && currentQuickFilter === 'bigsize') {
-        const hasBigInCat = allProducts.some(p => matchesProductCategory(p, cat) && isProductBigSize(p) && !p.isOutOfStock);
-        if (!hasBigInCat) {
-          currentQuickFilter = 'all';
-          updateQuickFilterUI('all');
-        }
-      }
+      btn.classList.add('chip-active');
       renderProducts();
     }
 
@@ -2367,11 +2103,6 @@
 
     function resetFilters() {
       clearSearchInput();
-      currentSort = 'default';
-      const sortEl = document.getElementById('sortSelect');
-      if (sortEl) sortEl.value = 'default';
-      currentQuickFilter = 'all';
-      updateQuickFilterUI('all');
       filterCategory('all', document.querySelector('.filter-chip'));
     }
 
@@ -2419,13 +2150,6 @@
           <div class="inline-flex items-baseline gap-2 px-3 py-1.5 rounded-m3-lg bg-m3-primary-container text-m3-on-primary-container my-1">
             <span class="text-base font-bold text-m3-primary">${formatVND(p.price)}</span>
             ${p.original_price ? `<span class="text-xs text-m3-outline line-through">${formatVND(p.original_price)}</span>` : ''}
-          </div>
-        `;
-      } else if (p.isPreOrder) {
-        priceSection.innerHTML = `
-          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-m3-md bg-violet-50 text-violet-700 border border-violet-200 my-1">
-            <span class="material-symbols-outlined text-sm text-violet-600">local_shipping</span>
-            <span class="text-xs font-bold">Nhận đặt trước (Pre-Order)</span>
           </div>
         `;
       } else {
@@ -2485,13 +2209,6 @@
                   ${p.original_price ? `<span class="text-xs text-m3-outline line-through">${formatVND(p.original_price)}</span>` : ''}
                 </div>
               `;
-            } else if (p.isPreOrder) {
-              priceSection.innerHTML = `
-                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-m3-md bg-violet-50 text-violet-700 border border-violet-200 my-1">
-                  <span class="material-symbols-outlined text-sm text-violet-600">local_shipping</span>
-                  <span class="text-xs font-bold">Nhận đặt trước (Pre-Order)</span>
-                </div>
-              `;
             } else {
               priceSection.innerHTML = `
                 <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-m3-md bg-emerald-50 text-emerald-700 border border-emerald-200 my-1">
@@ -2504,10 +2221,7 @@
 
           // 3. Cập nhật Số lượng tồn kho của Size
           if (stockStatusEl) {
-            if (p.isPreOrder) {
-              stockStatusEl.textContent = '● Nhận đặt trước (Pre-Order)';
-              stockStatusEl.className = 'font-bold text-xs text-violet-600';
-            } else if (s.ton !== null) {
+            if (s.ton !== null) {
               if (s.ton <= 0) {
                 stockStatusEl.textContent = '● Tạm hết size này';
                 stockStatusEl.className = 'font-bold text-xs text-rose-500';
@@ -2525,9 +2239,7 @@
           }
 
           // 4. Cập nhật link Zalo tự động gắn Size và Giá
-          let msg = p.isPreOrder
-            ? `Chào shop Gấu Bông Q7, mình muốn đặt Pre-Order mẫu: ${p.name} - ${s.name}`
-            : `Chào shop Gấu Bông Q7, mình muốn tư vấn đặt mẫu: ${p.name} - ${s.name}`;
+          let msg = `Chào shop Gấu Bông Q7, mình muốn tư vấn đặt mẫu: ${p.name} - ${s.name}`;
           if (p.show_price && s.price) {
             msg += ` (Giá: ${formatVND(s.price)})`;
           }
@@ -2553,9 +2265,7 @@
     }
 
     function updateZaloLink(p) {
-      const msg = p.isPreOrder
-        ? `Chào shop Gấu Bông Q7, mình muốn đặt Pre-Order mẫu: ${p.name}`
-        : `Chào shop Gấu Bông Q7, mình muốn tư vấn và hỏi thông tin mẫu: ${p.name}`;
+      const msg = `Chào shop Gấu Bông Q7, mình muốn tư vấn và hỏi thông tin mẫu: ${p.name}`;
       document.getElementById('modalZaloBtn').href = `https://zalo.me/0333870846?text=${encodeURIComponent(msg)}`;
     }
 
@@ -2605,16 +2315,25 @@
     }, { passive: true });
 
     // ========================================================
-    // 🐧🦆 3D GLB MASCOT MOUSE COMPANION (PENGUIN / DUCK SWITCHER)
+    // 🐧☃️🔮🦆 3D GLB MASCOT MOUSE COMPANION (4-MODEL CHRISTMAS SWITCHER)
     // ========================================================
-    let currentMascotType = localStorage.getItem('gbq7_mascot') || 'penguin';
+    const MASCOT_ORDER = ['penguin', 'snowman', 'snowglobe', 'duck'];
+    const MASCOT_ICONS = { penguin: '🐧', snowman: '☃️', snowglobe: '🔮', duck: '🦆' };
+    const MASCOT_FILES = {
+      penguin: 'models/penguin.glb',
+      snowman: 'models/noel_test/snowman_cute.glb',
+      snowglobe: 'models/noel_test/snowglobe.glb',
+      duck: 'models/duck.glb'
+    };
+    let currentMascotType = MASCOT_ICONS[localStorage.getItem('gbq7_mascot')] ? localStorage.getItem('gbq7_mascot') : 'penguin';
     let switchMascotFn = null;
 
     function toggleMascotModel() {
-      currentMascotType = currentMascotType === 'penguin' ? 'duck' : 'penguin';
+      const idx = MASCOT_ORDER.indexOf(currentMascotType);
+      currentMascotType = MASCOT_ORDER[(idx + 1) % MASCOT_ORDER.length];
       localStorage.setItem('gbq7_mascot', currentMascotType);
       const iconEl = document.getElementById('mascotToggleIcon');
-      if (iconEl) iconEl.textContent = currentMascotType === 'penguin' ? '🐧' : '🦆';
+      if (iconEl) iconEl.textContent = MASCOT_ICONS[currentMascotType] || '🐧';
       if (typeof switchMascotFn === 'function') {
         switchMascotFn(currentMascotType);
       }
@@ -2622,7 +2341,7 @@
 
     function initPenguinMascot() {
       const iconEl = document.getElementById('mascotToggleIcon');
-      if (iconEl) iconEl.textContent = currentMascotType === 'penguin' ? '🐧' : '🦆';
+      if (iconEl) iconEl.textContent = MASCOT_ICONS[currentMascotType] || '🐧';
 
       const penguinEl = document.getElementById('cursorPenguin');
       const innerEl = document.getElementById('penguinInner');
@@ -2645,8 +2364,8 @@
 
       const scene = new THREE.Scene();
       const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 50);
-      camera.position.set(0, 0.45, 3.3);
-      camera.lookAt(0, 0.05, 0);
+      camera.position.set(0, 0.45, 3.85);
+      camera.lookAt(0, 0.14, 0);
 
       // Soft Boutique Studio Lighting
       const hemi = new THREE.HemisphereLight(0xfff5f8, 0xd8b4fe, 1.15);
@@ -2663,6 +2382,11 @@
 
       const loadedModels = {};
       const loader = new THREE.GLTFLoader();
+      if (typeof THREE.DRACOLoader !== 'undefined') {
+        const dracoLoader = new THREE.DRACOLoader();
+        dracoLoader.setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.4.1/');
+        loader.setDRACOLoader(dracoLoader);
+      }
 
       function normalizeAndCache(type, gltf) {
         const wrapper = new THREE.Group();
@@ -2683,38 +2407,95 @@
         model.position.z = -center.z * s;
         model.position.y = -box.min.y * s - 0.52;
 
-        // Chuẩn bị dữ liệu xương chân giả lập (Vertex-level Leg Stride) để 2 chân bước luân phiên thật sự!
-        const modelHeight = size.y || 1;
-        const legRatio = type === 'duck' ? 0.27 : 0.18;
-        const legCutoffY = box.min.y + modelHeight * legRatio;
-        const legBlendHeight = modelHeight * (type === 'duck' ? 0.16 : 0.11);
+        // Chuẩn bị dữ liệu xương chân giả lập (Vertex-level Leg Stride) — bỏ qua với snowglobe
         const legMeshes = [];
+        if (type !== 'snowglobe') {
+          const modelHeight = size.y || 1;
+          const legRatio = type === 'duck' ? 0.27 : (type === 'snowman' ? 0.20 : 0.18);
+          const legCutoffY = box.min.y + modelHeight * legRatio;
+          const legBlendHeight = modelHeight * (type === 'duck' ? 0.16 : 0.11);
 
-        model.traverse((obj) => {
-          if (obj.isMesh && obj.geometry && obj.geometry.attributes && obj.geometry.attributes.position) {
-            const posAttr = obj.geometry.attributes.position;
-            const origPos = Float32Array.from(posAttr.array);
-            const legVerts = [];
-            for (let i = 0; i < posAttr.count; i++) {
-              const vx = origPos[i * 3];
-              const vy = origPos[i * 3 + 1];
-              if (vy < legCutoffY) {
-                const w = Math.min(1, (legCutoffY - vy) / legBlendHeight);
-                const side = vx < center.x ? -1 : 1; // -1 = chân trái, +1 = chân phải
-                legVerts.push({ i, side, w });
+          model.traverse((obj) => {
+            if (obj.isMesh && obj.geometry && obj.geometry.attributes && obj.geometry.attributes.position) {
+              const posAttr = obj.geometry.attributes.position;
+              const origPos = Float32Array.from(posAttr.array);
+              const legVerts = [];
+              for (let i = 0; i < posAttr.count; i++) {
+                const vx = origPos[i * 3];
+                const vy = origPos[i * 3 + 1];
+                if (vy < legCutoffY) {
+                  const w = Math.min(1, (legCutoffY - vy) / legBlendHeight);
+                  const side = vx < center.x ? -1 : 1;
+                  legVerts.push({ i, side, w });
+                }
+              }
+              if (legVerts.length > 0) {
+                legMeshes.push({ posAttr, origPos, legVerts, maxDim });
               }
             }
-            if (legVerts.length > 0) {
-              legMeshes.push({ posAttr, origPos, legVerts, maxDim });
-            }
-          }
-        });
+          });
+        }
 
         wrapper.userData.legMeshes = legMeshes;
         wrapper.add(model);
+
+        // 🎅 Procedural 3D Santa Hat with articulated swaying pom-pom tip (for Penguin & Duck)
+        if (type === 'penguin' || type === 'duck') {
+          const headTopY = (box.max.y - box.min.y) * s - 0.52;
+          const hatGroup = new THREE.Group();
+          if (type === 'duck') {
+            hatGroup.position.set(0, headTopY - 0.03, 0.25);
+            hatGroup.rotation.x = -0.10;
+            hatGroup.scale.setScalar(0.62);
+          } else {
+            hatGroup.position.set(0, headTopY - 0.015, -0.03);
+            hatGroup.rotation.x = -0.18;
+            hatGroup.scale.setScalar(0.72);
+          }
+
+          const whiteFurMat = new THREE.MeshStandardMaterial({ color: 0xfffbf5, roughness: 0.85 });
+          const redVelvetMat = new THREE.MeshStandardMaterial({ color: 0xb91c1c, roughness: 0.65 });
+
+          const brim = new THREE.Mesh(new THREE.TorusGeometry(0.23, 0.055, 10, 24), whiteFurMat);
+          brim.rotation.x = Math.PI / 2;
+          hatGroup.add(brim);
+
+          const coneBase = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.34, 20), redVelvetMat);
+          coneBase.position.y = 0.16;
+          hatGroup.add(coneBase);
+
+          const tipPivot = new THREE.Group();
+          tipPivot.position.set(0, 0.28, -0.02);
+          tipPivot.rotation.x = -0.78;
+
+          const coneTip = new THREE.Mesh(new THREE.ConeGeometry(0.088, 0.24, 16), redVelvetMat);
+          coneTip.position.set(0, 0.10, 0);
+          tipPivot.add(coneTip);
+
+          const pomPom = new THREE.Mesh(new THREE.SphereGeometry(0.075, 14, 14), whiteFurMat);
+          pomPom.position.set(0, 0.22, 0);
+          tipPivot.add(pomPom);
+
+          hatGroup.add(tipPivot);
+          hatGroup.visible = (typeof siteTheme === 'undefined' || siteTheme === 'noel');
+          wrapper.add(hatGroup);
+          wrapper.userData.santaHatGroup = hatGroup;
+          wrapper.userData.santaHatTipPivot = tipPivot;
+          wrapper.userData.hatSwayX = -0.78;
+          wrapper.userData.hatSwayZ = 0;
+        }
+
         loadedModels[type] = wrapper;
         return wrapper;
       }
+
+      window.updateMascotThemeHat = function(isNoel) {
+        Object.values(loadedModels).forEach(m => {
+          if (m && m.userData && m.userData.santaHatGroup) {
+            m.userData.santaHatGroup.visible = isNoel;
+          }
+        });
+      };
 
       function showMascot(type) {
         while (mascotRoot.children.length > 0) {
@@ -2723,7 +2504,7 @@
         if (loadedModels[type]) {
           mascotRoot.add(loadedModels[type]);
         } else {
-          const url = type === 'duck' ? 'models/duck.glb' : 'models/penguin.glb';
+          const url = MASCOT_FILES[type] || 'models/penguin.glb';
           loader.load(url, (gltf) => {
             const w = normalizeAndCache(type, gltf);
             if (currentMascotType === type) {
@@ -2736,10 +2517,10 @@
 
       switchMascotFn = showMascot;
       showMascot(currentMascotType);
-      // Preload mẫu còn lại để chuyển qua lại tức thì
-      const otherType = currentMascotType === 'penguin' ? 'duck' : 'penguin';
-      loader.load(otherType === 'duck' ? 'models/duck.glb' : 'models/penguin.glb', (gltf) => {
-        normalizeAndCache(otherType, gltf);
+      // Preload mẫu kế tiếp để chuyển qua lại tức thì
+      const nextType = MASCOT_ORDER[(MASCOT_ORDER.indexOf(currentMascotType) + 1) % MASCOT_ORDER.length];
+      loader.load(MASCOT_FILES[nextType] || 'models/penguin.glb', (gltf) => {
+        normalizeAndCache(nextType, gltf);
       });
 
       let mouseX = window.innerWidth / 2;
@@ -2757,11 +2538,32 @@
       let facingRight = true;
       let wasRunning = false;
 
+      // 🎄 Autonomous 10s Idle Play: chạy tới trái châu/ngôi sao, chọc cho bung sao tuyết & nhảy múa rồi chạy về!
+      let lastUserActivityTime = performance.now();
+      let autoPlayState = 'none'; // 'none' | 'going_to_poke' | 'dancing' | 'returning'
+      let autoTargetX = 0;
+      let autoTargetY = 0;
+      let savedMouseX = mouseX;
+      let savedMouseY = mouseY;
+      let danceStartTime = 0;
+      let dancePhase = 0;
+
+      function resetUserActivity(fromMouseMove = false) {
+        lastUserActivityTime = performance.now();
+        if (fromMouseMove && autoPlayState !== 'none') {
+          autoPlayState = 'none';
+        }
+      }
+
       window.addEventListener('mousemove', (e) => {
         mouseX = e.clientX;
         mouseY = e.clientY;
         penguinEl.style.opacity = '1';
+        resetUserActivity(true);
       }, { passive: true });
+      window.addEventListener('mousedown', () => resetUserActivity(false), { passive: true });
+      window.addEventListener('keydown', () => resetUserActivity(false), { passive: true });
+      window.addEventListener('scroll', () => resetUserActivity(false), { passive: true });
       window.addEventListener('mouseleave', () => { penguinEl.style.opacity = '0.35'; });
       window.addEventListener('mouseenter', () => { penguinEl.style.opacity = '1'; });
 
@@ -2791,9 +2593,44 @@
         setTimeout(() => puff.remove(), 620);
       }
 
+      window.onHotspotManualClick = function(hx, hy) {
+        if (typeof hx === 'number' && typeof hy === 'number') {
+          savedMouseX = mouseX;
+          savedMouseY = mouseY;
+          autoTargetX = hx;
+          autoTargetY = hy;
+        }
+        autoPlayState = 'dancing';
+        danceStartTime = performance.now();
+        dancePhase = 0;
+        lastUserActivityTime = performance.now();
+      };
+
       function animate() {
-        const targetX = mouseX + (facingRight ? -110 : 18);
-        const targetY = mouseY - 20;
+        const now = performance.now();
+
+        // Check 10s idle -> start autonomous poke & dance if hotspots exist
+        if (autoPlayState === 'none' && now - lastUserActivityTime >= 10000 && typeof activeHotspotCoords !== 'undefined' && activeHotspotCoords.length > 0) {
+          const pick = activeHotspotCoords[Math.floor(Math.random() * activeHotspotCoords.length)];
+          savedMouseX = mouseX;
+          savedMouseY = mouseY;
+          autoTargetX = pick.x + 23;
+          autoTargetY = pick.y + 23;
+          autoPlayState = 'going_to_poke';
+        }
+
+        let goalX = mouseX;
+        let goalY = mouseY;
+        if (autoPlayState === 'going_to_poke' || autoPlayState === 'dancing') {
+          goalX = autoTargetX;
+          goalY = autoTargetY;
+        } else if (autoPlayState === 'returning') {
+          goalX = savedMouseX;
+          goalY = savedMouseY;
+        }
+
+        const targetX = goalX + (facingRight ? -110 : 18);
+        const targetY = goalY - 20;
 
         const dx = targetX - posX;
         const dy = targetY - posY;
@@ -2803,16 +2640,40 @@
         posX += dx * followSpeed;
         posY += dy * followSpeed;
 
-        if (mouseX > posX + 64) facingRight = true;
-        else if (mouseX < posX - 18) facingRight = false;
+        if (goalX > posX + 64) facingRight = true;
+        else if (goalX < posX - 18) facingRight = false;
 
         penguinEl.style.transform = `translate3d(${posX}px, ${posY}px, 0)`;
 
-        const now = performance.now();
+        // Handle arrival at hotspot / return destination
+        if (autoPlayState === 'going_to_poke' && dist < 20) {
+          if (typeof triggerTreeShake === 'function') {
+            triggerTreeShake(autoTargetX, autoTargetY, true);
+          }
+          autoPlayState = 'dancing';
+          danceStartTime = now;
+          dancePhase = 0;
+        } else if (autoPlayState === 'dancing' && now - danceStartTime >= 4200) {
+          autoPlayState = 'returning';
+        } else if (autoPlayState === 'returning' && dist < 20) {
+          autoPlayState = 'none';
+          lastUserActivityTime = now;
+        }
+
         let targetYaw, targetPitch, targetRoll, targetHopY;
         let squashY = 1, squashXZ = 1;
 
-        if (dist > 65) {
+        if (autoPlayState === 'dancing') {
+          // 💃 JOYFUL DANCE (Nhảy múa vui đùa sau khi poke trái châu/ngôi sao)
+          dancePhase += 0.24;
+          const hop = Math.abs(Math.sin(dancePhase));
+          targetYaw = (facingRight ? 0.4 : -0.4) + Math.sin(dancePhase * 0.5) * 2.4;
+          targetPitch = Math.sin(dancePhase * 2) * 0.16;
+          targetRoll = Math.sin(dancePhase) * 0.28;
+          targetHopY = hop * 0.34;
+          squashY = 0.88 + hop * 0.22;
+          squashXZ = 1.08 - hop * 0.10;
+        } else if (dist > 65) {
           // 🏃 RUNNING / CHASING GAIT (Bước chạy năng động)
           wasRunning = true;
           stepPhase += 0.30;
@@ -2868,7 +2729,30 @@
 
         // Animate alternating left/right leg stride on active 3D mesh
         const activeModel = mascotRoot.children[0];
-        if (activeModel && activeModel.userData && activeModel.userData.legMeshes) {
+        if (activeModel && activeModel.userData) {
+          // 🎅 Secondary follow-through sway on Santa Hat pom-pom tip
+          if (activeModel.userData.santaHatTipPivot) {
+            const pivot = activeModel.userData.santaHatTipPivot;
+            let targetHatX = -0.78;
+            let targetHatZ = 0;
+            if (autoPlayState === 'dancing') {
+              targetHatX = -0.75 + Math.sin(dancePhase * 2) * 0.34;
+              targetHatZ = Math.cos(dancePhase) * 0.32;
+            } else if (dist > 7) {
+              const speedFactor = Math.min(0.45, dist * 0.0035);
+              targetHatX = -0.82 - speedFactor + Math.sin(stepPhase * 2) * 0.18;
+              targetHatZ = Math.sin(stepPhase) * 0.22;
+            } else {
+              targetHatX = -0.76 + Math.sin(idlePhase * 1.4) * 0.06;
+              targetHatZ = Math.sin(idlePhase * 0.7) * 0.05;
+            }
+            activeModel.userData.hatSwayX += (targetHatX - activeModel.userData.hatSwayX) * 0.22;
+            activeModel.userData.hatSwayZ += (targetHatZ - activeModel.userData.hatSwayZ) * 0.22;
+            pivot.rotation.x = activeModel.userData.hatSwayX;
+            pivot.rotation.z = activeModel.userData.hatSwayZ;
+          }
+
+          if (activeModel.userData.legMeshes) {
           const isMoving = dist > 7;
           const strideAmp = isMoving ? (dist > 65 ? 0.16 : 0.11) : 0;
           const liftAmp = isMoving ? (dist > 65 ? 0.12 : 0.08) : 0;
@@ -2891,6 +2775,7 @@
             }
             posAttr.needsUpdate = true;
           });
+          }
         }
 
         renderer.render(scene, camera);
@@ -2900,7 +2785,43 @@
       requestAnimationFrame(animate);
     }
 
+    let siteTheme = 'noel';
+    try {
+      siteTheme = localStorage.getItem('gbq7_theme') === 'sakura' ? 'sakura' : 'noel';
+    } catch {}
+
+    function applySiteTheme(theme) {
+      siteTheme = theme === 'sakura' ? 'sakura' : 'noel';
+      try { localStorage.setItem('gbq7_theme', siteTheme); } catch {}
+      const isSakura = siteTheme === 'sakura';
+      document.body.classList.toggle('theme-sakura', isSakura);
+
+      const iconEl = document.getElementById('themeSwitchIcon');
+      const labelEl = document.getElementById('themeSwitchLabel');
+      const sakuraBtn = document.getElementById('toggleSakuraBtn');
+      const treeWrap = document.getElementById('sakuraTreeWrap');
+      if (iconEl) iconEl.textContent = isSakura ? '🌸' : '🎄';
+      if (labelEl) labelEl.textContent = isSakura ? 'Sakura' : 'Noel';
+      if (sakuraBtn) sakuraBtn.textContent = isSakura ? '🌸' : '❄️';
+      if (treeWrap) treeWrap.style.display = isSakura ? 'none' : '';
+
+      if (typeof window.updateMascotThemeHat === 'function') {
+        window.updateMascotThemeHat(!isSakura);
+      }
+      if (typeof buildSakuraSprites === 'function' && sakuraBackCtx) {
+        buildSakuraSprites();
+      }
+      if (typeof positionTreeHotspotSafely === 'function') {
+        positionTreeHotspotSafely();
+      }
+    }
+
+    function toggleSiteTheme() {
+      applySiteTheme(siteTheme === 'noel' ? 'sakura' : 'noel');
+    }
+
     function startAppEngines() {
+      applySiteTheme(siteTheme);
       initAllPastelEffects();
       initPenguinMascot();
     }
@@ -2949,31 +2870,73 @@
     let sakuraSprites = {};
 
     function buildSakuraSprites() {
-      const palette = [
-        'rgba(255, 179, 193, 0.88)',
-        'rgba(255, 204, 213, 0.88)',
-        'rgba(255, 228, 235, 0.92)'
-      ];
       const blurLevels = { 0: 0, 1: 0.9, 2: 1.8, 3: 3.0 };
+      const isSakura = (typeof siteTheme !== 'undefined' && siteTheme === 'sakura');
       Object.keys(blurLevels).forEach(lvl => {
         const blurPx = blurLevels[lvl];
-        sakuraSprites[lvl] = palette.map(color => {
+        sakuraSprites[lvl] = [0, 1, 2].map(variant => {
           const c = document.createElement('canvas');
-          const base = 40;
+          const base = 44;
           c.width = base;
           c.height = base;
           const ctx = c.getContext('2d');
           if (sakuraSettings.dofEnabled && blurPx > 0) {
             ctx.filter = `blur(${blurPx}px)`;
           }
-          ctx.translate(base * 0.32, base * 0.25);
-          const s = 12;
-          ctx.fillStyle = color;
-          ctx.beginPath();
-          ctx.moveTo(0, 0);
-          ctx.bezierCurveTo(s / 2, -s / 2, s, 0, s / 2, s);
-          ctx.bezierCurveTo(0, s / 2, -s / 2, 0, 0, 0);
-          ctx.fill();
+          ctx.translate(base / 2, base / 2);
+
+          if (isSakura) {
+            // 3 Sakura Petal Variants (Classic Pastel Sakura)
+            const colors = ['#ffb7c5', '#ff9ebb', '#ffd1dc'];
+            ctx.fillStyle = colors[variant] || '#ffb7c5';
+            ctx.beginPath();
+            ctx.moveTo(0, -10);
+            ctx.bezierCurveTo(10, -8, 10, 6, 0, 11);
+            ctx.bezierCurveTo(-10, 6, -10, -8, 0, -10);
+            ctx.fill();
+            return c;
+          }
+
+          if (variant === 0) {
+            // 6-pointed crystal snowflake (ice/cream)
+            ctx.strokeStyle = 'rgba(255, 251, 245, 0.94)';
+            ctx.lineWidth = 1.8;
+            ctx.lineCap = 'round';
+            const r = 11;
+            for (let i = 0; i < 6; i++) {
+              ctx.rotate(Math.PI / 3);
+              ctx.beginPath();
+              ctx.moveTo(0, 0);
+              ctx.lineTo(0, r);
+              ctx.moveTo(0, r * 0.55);
+              ctx.lineTo(-r * 0.28, r * 0.78);
+              ctx.moveTo(0, r * 0.55);
+              ctx.lineTo(r * 0.28, r * 0.78);
+              ctx.stroke();
+            }
+          } else if (variant === 1) {
+            // Soft glowing Costa cream/caramel snow orb
+            const g = ctx.createRadialGradient(0, 0, 1, 0, 0, 9);
+            g.addColorStop(0, 'rgba(255, 251, 245, 0.95)');
+            g.addColorStop(0.5, 'rgba(252, 226, 204, 0.72)');
+            g.addColorStop(1, 'rgba(247, 183, 122, 0)');
+            ctx.fillStyle = g;
+            ctx.beginPath();
+            ctx.arc(0, 0, 9, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            // 4-point twinkling Christmas gold star
+            ctx.fillStyle = 'rgba(247, 183, 122, 0.92)';
+            ctx.beginPath();
+            const outer = 10, inner = 2.6;
+            for (let i = 0; i < 4; i++) {
+              const a = (i * Math.PI) / 2;
+              ctx.lineTo(Math.cos(a) * outer, Math.sin(a) * outer);
+              ctx.lineTo(Math.cos(a + Math.PI / 4) * inner, Math.sin(a + Math.PI / 4) * inner);
+            }
+            ctx.closePath();
+            ctx.fill();
+          }
           return c;
         });
       });
@@ -3187,10 +3150,15 @@
         mCtx.clearRect(0, 0, mCanvas.width, mCanvas.height);
         mTime += 0.012;
 
-        const blobs = [
-          { x: mCanvas.width * 0.25 + Math.sin(mTime) * 60, y: mCanvas.height * 0.4 + Math.cos(mTime) * 40, r: 200, color: '#ffd9e2' },
-          { x: mCanvas.width * 0.75 + Math.cos(mTime * 0.8) * 70, y: mCanvas.height * 0.6 + Math.sin(mTime * 0.8) * 50, r: 220, color: '#fef3c7' },
-          { x: mCanvas.width * 0.5 + Math.sin(mTime * 1.2) * 80, y: mCanvas.height * 0.3 + Math.cos(mTime * 1.2) * 50, r: 180, color: '#fce7f3' }
+        const isSakura = (typeof siteTheme !== 'undefined' && siteTheme === 'sakura');
+        const blobs = isSakura ? [
+          { x: mCanvas.width * 0.25 + Math.sin(mTime) * 60, y: mCanvas.height * 0.4 + Math.cos(mTime) * 40, r: 220, color: 'rgba(255, 183, 197, 0.35)' },
+          { x: mCanvas.width * 0.75 + Math.cos(mTime * 0.8) * 70, y: mCanvas.height * 0.6 + Math.sin(mTime * 0.8) * 50, r: 220, color: 'rgba(244, 63, 94, 0.14)' },
+          { x: mCanvas.width * 0.5 + Math.sin(mTime * 1.2) * 80, y: mCanvas.height * 0.3 + Math.cos(mTime * 1.2) * 50, r: 190, color: 'rgba(255, 228, 230, 0.45)' }
+        ] : [
+          { x: mCanvas.width * 0.25 + Math.sin(mTime) * 60, y: mCanvas.height * 0.4 + Math.cos(mTime) * 40, r: 220, color: 'rgba(107, 24, 49, 0.55)' },
+          { x: mCanvas.width * 0.75 + Math.cos(mTime * 0.8) * 70, y: mCanvas.height * 0.6 + Math.sin(mTime * 0.8) * 50, r: 220, color: 'rgba(242, 136, 50, 0.22)' },
+          { x: mCanvas.width * 0.5 + Math.sin(mTime * 1.2) * 80, y: mCanvas.height * 0.3 + Math.cos(mTime * 1.2) * 50, r: 190, color: 'rgba(247, 183, 122, 0.18)' }
         ];
 
         blobs.forEach(b => {
@@ -3260,10 +3228,15 @@
         aCtx.clearRect(0, 0, aCanvas.width, aCanvas.height);
         aTime += 0.02;
 
-        const ribbons = [
-          { color: 'rgba(255, 179, 193, 0.45)', freq: 0.015, amp: 18, offset: 0 },
-          { color: 'rgba(203, 243, 240, 0.55)', freq: 0.012, amp: 22, offset: 2 },
-          { color: 'rgba(226, 217, 243, 0.5)', freq: 0.018, amp: 16, offset: 4 }
+        const isSakuraA = (typeof siteTheme !== 'undefined' && siteTheme === 'sakura');
+        const ribbons = isSakuraA ? [
+          { color: 'rgba(255, 183, 197, 0.30)', freq: 0.015, amp: 18, offset: 0 },
+          { color: 'rgba(244, 63, 94, 0.18)', freq: 0.012, amp: 22, offset: 2 },
+          { color: 'rgba(255, 241, 242, 0.55)', freq: 0.018, amp: 16, offset: 4 }
+        ] : [
+          { color: 'rgba(107, 24, 49, 0.25)', freq: 0.015, amp: 18, offset: 0 },
+          { color: 'rgba(247, 183, 122, 0.38)', freq: 0.012, amp: 22, offset: 2 },
+          { color: 'rgba(242, 226, 218, 0.55)', freq: 0.018, amp: 16, offset: 4 }
         ];
 
         ribbons.forEach(r => {
@@ -3392,34 +3365,42 @@
       });
     }
 
-    // --- 🌳 10. INTERACTIVE SAKURA TREE & MULTIPLE RANDOM NON-OVERLAPPING FLOWER HOTSPOTS ---
+    // --- 🎄 10. INTERACTIVE PINE TREE & CLICKABLE CHRISTMAS ORNAMENTS / STARS ---
     const TREE_HOTSPOT_PALETTES = [
-      { outer: '#f472b6', inner: '#fbcfe8', core: '#be185d', rot: 0 },
-      { outer: '#ec4899', inner: '#f9a8d4', core: '#9d174d', rot: 18 },
-      { outer: '#fb7185', inner: '#fecdd3', core: '#be123c', rot: -15 },
-      { outer: '#f472b6', inner: '#fff1f5', core: '#db2777', rot: 30 }
+      { kind: 'bauble', main: '#a80008', dark: '#6b1831', cap: '#f7b77a', rot: -6 },
+      { kind: 'star',   main: '#f7b77a', dark: '#f28832', cap: '#fffbf5', rot: 8 },
+      { kind: 'bauble', main: '#15803d', dark: '#064e3b', cap: '#fce2cc', rot: 5 },
+      { kind: 'star',   main: '#fce2cc', dark: '#f7b77a', cap: '#6b1831', rot: -10 }
     ];
     let activeHotspotCoords = [];
 
     function renderHotspotFlowerSvg(palette) {
+      if (typeof siteTheme !== 'undefined' && siteTheme === 'sakura') {
+        const petals = [0, 72, 144, 216, 288].map(deg =>
+          `<ellipse cx="0" cy="-12" rx="6.2" ry="11" fill="#ffb7c5" stroke="#e86f93" stroke-width="1" transform="rotate(${deg})"/>`
+        ).join('');
+        return `
+          <svg viewBox="-30 -30 60 60" style="transform:rotate(${palette.rot}deg)" aria-hidden="true">
+            ${petals}
+            <circle cx="0" cy="0" r="4.5" fill="#fff3b0"/>
+          </svg>
+        `;
+      }
+      if (palette.kind === 'star') {
+        return `
+          <svg viewBox="-30 -30 60 60" style="transform:rotate(${palette.rot}deg)" aria-hidden="true">
+            <path d="M0,-22 L6.2,-7.2 L22,-6.5 L9.5,3.8 L14,19.5 L0,10.5 L-14,19.5 L-9.5,3.8 L-22,-6.5 L-6.2,-7.2 Z" fill="${palette.main}" stroke="${palette.dark}" stroke-width="1.8" stroke-linejoin="round"/>
+            <circle cx="0" cy="0" r="4.5" fill="#fffbf5" opacity="0.88"/>
+          </svg>
+        `;
+      }
       return `
         <svg viewBox="-30 -30 60 60" style="transform:rotate(${palette.rot}deg)" aria-hidden="true">
-          <g fill="${palette.outer}">
-            <path d="M0,-3 C-7,-11 -12,-22 -4,-27 L0,-22 L4,-27 C12,-22 7,-11 0,-3 Z" transform="rotate(0)"/>
-            <path d="M0,-3 C-7,-11 -12,-22 -4,-27 L0,-22 L4,-27 C12,-22 7,-11 0,-3 Z" transform="rotate(72)"/>
-            <path d="M0,-3 C-7,-11 -12,-22 -4,-27 L0,-22 L4,-27 C12,-22 7,-11 0,-3 Z" transform="rotate(144)"/>
-            <path d="M0,-3 C-7,-11 -12,-22 -4,-27 L0,-22 L4,-27 C12,-22 7,-11 0,-3 Z" transform="rotate(216)"/>
-            <path d="M0,-3 C-7,-11 -12,-22 -4,-27 L0,-22 L4,-27 C12,-22 7,-11 0,-3 Z" transform="rotate(288)"/>
-          </g>
-          <g fill="${palette.inner}" opacity="0.72" transform="scale(0.62)">
-            <path d="M0,-3 C-6,-10 -11,-20 -4,-25 L0,-21 L4,-25 C11,-20 6,-10 0,-3 Z" transform="rotate(36)"/>
-            <path d="M0,-3 C-6,-10 -11,-20 -4,-25 L0,-21 L4,-25 C11,-20 6,-10 0,-3 Z" transform="rotate(108)"/>
-            <path d="M0,-3 C-6,-10 -11,-20 -4,-25 L0,-21 L4,-25 C11,-20 6,-10 0,-3 Z" transform="rotate(180)"/>
-            <path d="M0,-3 C-6,-10 -11,-20 -4,-25 L0,-21 L4,-25 C11,-20 6,-10 0,-3 Z" transform="rotate(252)"/>
-            <path d="M0,-3 C-6,-10 -11,-20 -4,-25 L0,-21 L4,-25 C11,-20 6,-10 0,-3 Z" transform="rotate(324)"/>
-          </g>
-          <circle cx="0" cy="0" r="4.2" fill="${palette.core}"/>
-          <circle cx="0" cy="0" r="2.1" fill="#fde047"/>
+          <line x1="0" y1="-26" x2="0" y2="-17" stroke="${palette.cap}" stroke-width="2.2" stroke-linecap="round"/>
+          <rect x="-5.5" y="-19" width="11" height="5.5" rx="2" fill="${palette.cap}"/>
+          <circle cx="0" cy="2" r="17.5" fill="${palette.main}" stroke="${palette.dark}" stroke-width="1.4"/>
+          <path d="M-15,0 Q0,7 15,0" fill="none" stroke="${palette.cap}" stroke-width="2" opacity="0.8"/>
+          <circle cx="-6" cy="-4.5" r="4.2" fill="#fffbf5" opacity="0.72"/>
         </svg>
       `;
     }
@@ -3494,13 +3475,16 @@
 
       activeHotspotCoords = placed;
       container.innerHTML = placed.map((pt, i) => `
-        <button class="tree-shake-hotspot" style="left:${pt.x}px; top:${pt.y}px; animation-delay:${(i * 0.45).toFixed(2)}s;" onclick="triggerTreeShake(${pt.x + 23}, ${pt.y + 23})" title="Bấm vào bông hoa để rung cây anh đào 🌸">
+        <button class="tree-shake-hotspot" style="left:${pt.x}px; top:${pt.y}px; animation-delay:${(i * 0.45).toFixed(2)}s;" onclick="triggerTreeShake(${pt.x + 23}, ${pt.y + 23})" title="Bấm vào trái châu / ngôi sao để rung cây thông Noel 🎄❄️">
           ${renderHotspotFlowerSvg(pt.palette)}
         </button>
       `).join('');
     }
 
-    function triggerTreeShake(originX, originY) {
+    function triggerTreeShake(originX, originY, isAutoPoke = false) {
+      if (!isAutoPoke && typeof window.onHotspotManualClick === 'function') {
+        window.onHotspotManualClick(originX, originY);
+      }
       const svg = document.getElementById('sakuraTreeSvg');
       if (svg) {
         svg.classList.remove('tree-shaking');
@@ -3550,10 +3534,85 @@
       }
     }
 
+    function initHeroSnow() {
+      const c = document.getElementById('heroSnowCanvas');
+      if (!c || !c.parentElement) return;
+      const ctx = c.getContext('2d');
+      let flakes = [];
+      const count = window.innerWidth < 640 ? 28 : 48;
+
+      function resize() {
+        const rect = c.parentElement.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        c.width = rect.width * dpr;
+        c.height = rect.height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      function makeFlake(randY = false) {
+        const w = c.parentElement.clientWidth || 600;
+        const h = c.parentElement.clientHeight || 260;
+        return {
+          x: Math.random() * w,
+          y: randY ? Math.random() * h : -10,
+          r: 2 + Math.random() * 3.8,
+          vy: 0.4 + Math.random() * 0.95,
+          phase: Math.random() * Math.PI * 2,
+          freq: 0.012 + Math.random() * 0.018,
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.025,
+          alpha: 0.45 + Math.random() * 0.5,
+          crystal: Math.random() > 0.42
+        };
+      }
+      resize();
+      window.addEventListener('resize', resize);
+      for (let i = 0; i < count; i++) flakes.push(makeFlake(true));
+
+      function tick() {
+        const w = c.parentElement.clientWidth;
+        const h = c.parentElement.clientHeight;
+        ctx.clearRect(0, 0, w, h);
+        for (let i = 0; i < flakes.length; i++) {
+          const f = flakes[i];
+          f.y += f.vy;
+          f.phase += f.freq;
+          f.x += Math.sin(f.phase) * 0.55;
+          f.rot += f.vRot;
+          if (f.y > h + 12) flakes[i] = makeFlake(false);
+          if (f.crystal) {
+            ctx.save();
+            ctx.translate(f.x, f.y);
+            ctx.rotate(f.rot);
+            ctx.strokeStyle = `rgba(255, 251, 245, ${f.alpha})`;
+            ctx.lineWidth = Math.max(1, f.r * 0.25);
+            ctx.lineCap = 'round';
+            const r = f.r * 1.4;
+            for (let k = 0; k < 6; k++) {
+              ctx.rotate(Math.PI / 3);
+              ctx.beginPath();
+              ctx.moveTo(0, 0); ctx.lineTo(0, r);
+              ctx.moveTo(0, r * 0.55); ctx.lineTo(-r * 0.25, r * 0.78);
+              ctx.moveTo(0, r * 0.55); ctx.lineTo(r * 0.25, r * 0.78);
+              ctx.stroke();
+            }
+            ctx.restore();
+          } else {
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.r * 0.65, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(252, 226, 204, ${f.alpha * 0.85})`;
+            ctx.fill();
+          }
+        }
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
+
     // Master initialization for all FX
     function initAllPastelEffects() {
       initSakuraEngine();
       initHeroMesh();
+      initHeroSnow();
       initProximityHeadline();
       initAuroraWaves();
       initHoloAndBentoListeners();
@@ -3627,269 +3686,115 @@
     }
     requestAnimationFrame(updateWindTilt);
 
-    // --- 🌸🌿 12. INTRO TRANSITION: 2 TÁN CÂY SAKURA TỪ TỪ TÁCH RA (3.0s, RESPONSIVE PC/TABLET/PHONE) ---
+    // --- ❄️✨ 12. INTRO TRANSITION: REVEAL #1 FROSTED BLIZZARD WIPE (Matches reveal_samples.html #1) ---
     (function initSakuraPartingIntro() {
-      const overlay = document.getElementById('sakuraPartingIntro');
-      const canvas = document.getElementById('sakuraPartingCanvas');
+      const overlay = document.getElementById("sakuraPartingIntro");
+      const canvas = document.getElementById("sakuraPartingCanvas");
       if (!overlay || !canvas) return;
-      const ctx = canvas.getContext('2d');
+      const ctx = canvas.getContext("2d");
       if (!ctx) return;
 
-      function drawIntroBlossom(c, x, y, r, rot, toneIndex) {
-        const palettes = [
-          ['#fff5f8', '#fbcfe8', '#f472b6'],
-          ['#fff1f5', '#f9a8d4', '#ec4899'],
-          ['#ffffff', '#fce7f3', '#f9a8d4']
-        ];
-        const pal = palettes[toneIndex % palettes.length];
-        c.save();
-        c.translate(x, y);
-        c.rotate(rot);
-        for (let i = 0; i < 5; i++) {
-          c.save();
-          c.rotate((i * Math.PI * 2) / 5);
-          const grad = c.createRadialGradient(0, -r * 0.4, r * 0.08, 0, -r * 0.5, r * 0.72);
-          grad.addColorStop(0, pal[0]);
-          grad.addColorStop(0.55, pal[1]);
-          grad.addColorStop(1, pal[2]);
-          c.fillStyle = grad;
-          c.beginPath();
-          c.moveTo(0, -r * 0.08);
-          c.bezierCurveTo(-r * 0.35, -r * 0.32, -r * 0.45, -r * 0.88, -r * 0.1, -r * 0.98);
-          c.lineTo(0, -r * 0.8);
-          c.lineTo(r * 0.1, -r * 0.98);
-          c.bezierCurveTo(r * 0.45, -r * 0.88, r * 0.35, -r * 0.32, 0, -r * 0.08);
-          c.fill();
-          c.restore();
-        }
-        c.fillStyle = '#9d174d';
-        c.beginPath(); c.arc(0, 0, r * 0.13, 0, Math.PI * 2); c.fill();
-        c.fillStyle = '#fef08a';
-        c.beginPath(); c.arc(0, 0, r * 0.06, 0, Math.PI * 2); c.fill();
-        c.restore();
-      }
+      function runBlizzardReveal() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      function buildCanopySprites(w, h) {
-        const isPhone = w < 640;
-        const isTablet = w >= 640 && w < 1024;
-        const sizeScale = Math.max(0.58, Math.min(1.08, w / 1050));
-        const PAD = Math.round(150 * sizeScale);
+        overlay.style.background = "transparent";
+        overlay.style.backdropFilter = "blur(18px)";
+        overlay.style.webkitBackdropFilter = "blur(18px)";
+        overlay.style.transition = "backdrop-filter 1.55s cubic-bezier(0.4, 0, 0.2, 1), -webkit-backdrop-filter 1.55s cubic-bezier(0.4, 0, 0.2, 1)";
+        overlay.style.opacity = "1";
+        overlay.style.display = "block";
 
-        const makeHalfCanopy = (side) => {
-          const innerW = Math.ceil(w * (isPhone ? 0.68 : (isTablet ? 0.64 : 0.62)));
-          const cw = innerW + PAD * 2;
-          const ch = Math.ceil(h * 1.18) + PAD * 2;
-          const off = document.createElement('canvas');
-          off.width = cw;
-          off.height = ch;
-          const c = off.getContext('2d');
-
-          let seed = side === 'left' ? 313 : 977;
-          const rand = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
-          const blossoms = [];
-
-          // Đường viền tự nhiên nhấp nhô (không bao giờ thành đường thẳng đứng)
-          const edgeWave = (yRatio) => {
-            const phase = side === 'left' ? 0.4 : 2.1;
-            return Math.sin(yRatio * Math.PI * 3.2 + phase) * (innerW * 0.16)
-                 + Math.cos(yRatio * Math.PI * 5.7 - phase) * (innerW * 0.09);
-          };
-
-          const addCluster = (cx, cy, spreadX, spreadY, count, minR, maxR, layerWeights) => {
-            for (let i = 0; i < count; i++) {
-              const r = (minR + rand() * (maxR - minR)) * sizeScale;
-              const ang = rand() * Math.PI * 2;
-              const dist = Math.pow(rand(), 0.72);
-              const bx = cx + Math.cos(ang) * spreadX * dist;
-              const by = cy + Math.sin(ang) * spreadY * dist;
-              // Chỉ giữ an toàn tối thiểu cách mép canvas để không bao giờ bị cắt cụt cánh hoa
-              if (bx < r + 4 || bx > cw - r - 4 || by < r + 4 || by > ch - r - 4) continue;
-              const wRand = rand();
-              let layer = 2;
-              if (wRand < layerWeights[0]) layer = 0;
-              else if (wRand < layerWeights[1]) layer = 1;
-              else if (wRand < layerWeights[2]) layer = 2;
-              else if (wRand < layerWeights[3]) layer = 3;
-              else layer = 4;
-
-              blossoms.push({
-                x: bx, y: by, r,
-                rot: rand() * Math.PI * 2,
-                tone: Math.floor(rand() * 3),
-                layer
-              });
-            }
-          };
-
-          const drawBranch = (x, y, angle, len, width, depth) => {
-            const endX = x + Math.cos(angle) * len;
-            const endY = y + Math.sin(angle) * len;
-            const ctrlX = (x + endX) * 0.5 + (rand() - 0.5) * len * 0.22;
-            const ctrlY = (y + endY) * 0.5 + (rand() - 0.5) * len * 0.16;
-
-            if (depth >= 2 && depth <= 3) {
-              c.save();
-              c.strokeStyle = depth === 3 ? 'rgba(69, 39, 32, 0.48)' : 'rgba(94, 55, 46, 0.22)';
-              c.lineWidth = width * sizeScale;
-              c.lineCap = 'round';
-              c.beginPath();
-              c.moveTo(x, y);
-              c.quadraticCurveTo(ctrlX, ctrlY, endX, endY);
-              c.stroke();
-              c.restore();
-            }
-
-            const baseCount = isPhone ? (depth === 1 ? 18 : (depth === 2 ? 14 : 7)) : (depth === 1 ? 24 : (depth === 2 ? 18 : 9));
-            for (let i = 0; i < baseCount; i++) {
-              const along = 0.15 + rand() * 0.9;
-              const px = x + (endX - x) * along;
-              const py = y + (endY - y) * along;
-              const yNorm = Math.max(0, Math.min(1, py / ch));
-              const wave = edgeWave(yNorm);
-              const r = (10 + rand() * 30) * sizeScale; // Kích thước hoa đa dạng to nhỏ rõ rệt
-              const bx = px + (rand() - 0.5) * len * 1.1 + (side === 'left' ? wave * 0.35 : -wave * 0.35);
-              const by = py + (rand() - 0.5) * len * 0.95;
-              if (bx < r + 4 || bx > cw - r - 4 || by < r + 4 || by > ch - r - 4) continue;
-              const layer = Math.min(4, Math.floor(rand() * 5));
-              blossoms.push({ x: bx, y: by, r, rot: rand() * Math.PI * 2, tone: Math.floor(rand() * 3), layer });
-            }
-
-            if (depth > 1) {
-              const n = depth === 4 ? 3 : 2;
-              for (let i = 0; i < n; i++) {
-                const spread = (i - (n - 1) / 2) * (0.38 + rand() * 0.18);
-                const nextAngle = Math.max(-Math.PI * 0.78, Math.min(-Math.PI * 0.22, angle + spread));
-                drawBranch(endX, endY, nextAngle, len * (0.68 + rand() * 0.14), width * 0.62, depth - 1);
-              }
-            }
-          };
-
-          const baseY = ch - PAD * 0.25;
-          if (side === 'left') {
-            drawBranch(cw * 0.20, baseY, -Math.PI * 0.46, ch * 0.28, 17, 4);
-            drawBranch(cw * 0.42, baseY, -Math.PI * 0.41, ch * 0.26, 15, 4);
-            drawBranch(cw * 0.58, baseY, -Math.PI * 0.49, ch * 0.23, 14, 4);
-          } else {
-            drawBranch(cw * 0.80, baseY, -Math.PI * 0.54, ch * 0.28, 17, 4);
-            drawBranch(cw * 0.58, baseY, -Math.PI * 0.59, ch * 0.26, 15, 4);
-            drawBranch(cw * 0.42, baseY, -Math.PI * 0.51, ch * 0.23, 14, 4);
-          }
-
-          // Thêm các chùm hoa nhô ra / thụt vào bất đối xứng ở rìa trong để phá hoàn toàn đường thẳng
-          const sprigCount = isPhone ? 10 : 14;
-          for (let s = 0; s < sprigCount; s++) {
-            const yNorm = 0.08 + (s / (sprigCount - 1)) * 0.84 + (rand() - 0.5) * 0.06;
-            const cy = yNorm * ch;
-            const wave = edgeWave(yNorm);
-            const poke = (rand() - 0.35) * (innerW * 0.26); // Có cụm nhô hẳn ra, có cụm thụt sâu vào
-            const cx = side === 'left'
-              ? PAD + innerW * 0.76 + wave + poke
-              : PAD + innerW * 0.24 - wave - poke;
-            addCluster(
-              cx, cy,
-              (55 + rand() * 55) * sizeScale,
-              (45 + rand() * 45) * sizeScale,
-              isPhone ? 9 : 13,
-              9, 34,
-              [0.18, 0.38, 0.62, 0.84]
-            );
-          }
-
-          // Vẽ đủ 5 tầng chiều sâu (layer 0 -> 4): nền đậm dịu -> giữa -> nổi khối -> nụ nhỏ rìa ngoài
-          const layerAlphas = [0.68, 0.80, 0.90, 0.97, 0.94];
-          const layerScales = [1.22, 1.12, 1.0, 0.96, 0.72];
-          for (let lyr = 0; lyr < 5; lyr++) {
-            c.save();
-            c.globalAlpha = layerAlphas[lyr];
-            blossoms.filter(b => b.layer === lyr).forEach(b => {
-              drawIntroBlossom(c, b.x, b.y, b.r * layerScales[lyr], b.rot, b.tone);
-            });
-            c.restore();
-          }
-
-          return { canvas: off, pad: PAD };
-        };
-
-        return { left: makeHalfCanopy('left'), right: makeHalfCanopy('right'), sizeScale };
-      }
-
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const w = window.innerWidth;
-      const h = window.innerHeight;
-      canvas.width = w * dpr;
-      canvas.height = h * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      overlay.style.display = 'block';
-
-      const sprites = buildCanopySprites(w, h);
-      const petalCount = w < 640 ? 34 : 50;
-      const petals = Array.from({ length: petalCount }, () => ({
-        x: w * (0.2 + Math.random() * 0.6),
-        y: h * Math.random(),
-        vx: (Math.random() - 0.5) * 1.6,
-        vy: 0.9 + Math.random() * 1.6,
-        size: (5.5 + Math.random() * 7.5) * sprites.sizeScale,
-        rot: Math.random() * Math.PI * 2,
-        vRot: (Math.random() - 0.5) * 0.08,
-        color: Math.random() > 0.4 ? '#f472b6' : '#fbcfe8'
-      }));
-
-      const durationMs = 3000;
-      const startTime = performance.now();
-      const easeInOutCubic = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-
-      function tick(now) {
-        const elapsed = now - startTime;
-        const rawT = Math.min(1, elapsed / durationMs);
-        const ease = easeInOutCubic(rawT);
-
-        ctx.clearRect(0, 0, w, h);
-
-        const canopyAlpha = rawT > 0.84 ? Math.max(0, 1 - (rawT - 0.84) / 0.16) : 1;
-        const slideDist = ease * (w * (w < 640 ? 0.92 : 0.78));
-        const tilt = ease * 0.075;
-        const scale = 1.18 + ease * 0.16;
-
-        ctx.save();
-        ctx.globalAlpha = canopyAlpha;
-        ctx.translate(-slideDist, h * 0.52);
-        ctx.rotate(-tilt);
-        ctx.scale(scale, scale);
-        ctx.drawImage(sprites.left.canvas, -sprites.left.pad * 0.85, -sprites.left.canvas.height * 0.5);
-        ctx.restore();
-
-        ctx.save();
-        ctx.globalAlpha = canopyAlpha;
-        ctx.translate(w + slideDist, h * 0.52);
-        ctx.rotate(tilt);
-        ctx.scale(scale, scale);
-        ctx.drawImage(sprites.right.canvas, -sprites.right.canvas.width + sprites.right.pad * 0.85, -sprites.right.canvas.height * 0.5);
-        ctx.restore();
-
-        const petalFade = rawT > 0.75 ? Math.max(0, 1 - (rawT - 0.75) / 0.25) : 1;
-        petals.forEach(p => {
-          p.x += p.vx + (p.x < w / 2 ? -ease * 1.4 : ease * 1.4);
-          p.y += p.vy;
-          p.rot += p.vRot;
-          ctx.save();
-          ctx.translate(p.x, p.y);
-          ctx.rotate(p.rot);
-          ctx.globalAlpha = 0.85 * petalFade;
-          ctx.fillStyle = p.color;
-          ctx.beginPath();
-          ctx.ellipse(0, 0, p.size, p.size * 0.55, 0, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
+        // Trigger smooth CSS compositor un-blur on next frame
+        requestAnimationFrame(() => {
+          overlay.style.backdropFilter = "blur(0px)";
+          overlay.style.webkitBackdropFilter = "blur(0px)";
         });
 
-        if (elapsed < durationMs) {
-          requestAnimationFrame(tick);
-        } else {
-          overlay.style.display = 'none';
+        const snowCount = w < 640 ? 32 : 48;
+        const particles = Array.from({ length: snowCount }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 3,
+          vy: 0.8 + Math.random() * 2.2,
+          r: 2 + Math.random() * 4.5,
+          ang: Math.random() * Math.PI * 2,
+          vAng: (Math.random() - 0.5) * 0.08
+        }));
+
+        function drawSnowflake(x, y, r, rot, alpha) {
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.rotate(rot);
+          ctx.strokeStyle = "rgba(255, 251, 245, " + alpha + ")";
+          ctx.lineWidth = Math.max(1, r * 0.22);
+          ctx.lineCap = "round";
+          for (let i = 0; i < 6; i++) {
+            ctx.rotate(Math.PI / 3);
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.lineTo(0, r);
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+
+        const durationMs = 1600;
+        const startTime = performance.now();
+        const easeInOut = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        let done = false;
+
+        function finishReveal() {
+          if (done) return;
+          done = true;
+          overlay.style.display = "none";
+          overlay.style.backdropFilter = "";
+          overlay.style.webkitBackdropFilter = "";
+          overlay.style.transition = "";
           ctx.clearRect(0, 0, w, h);
         }
+
+        setTimeout(finishReveal, durationMs + 350);
+
+        function tick(now) {
+          if (done) return;
+          const t = Math.min(1, (now - startTime) / durationMs);
+          const e = easeInOut(t);
+          ctx.clearRect(0, 0, w, h);
+
+          const maxR = Math.max(w, h);
+          const grad = ctx.createRadialGradient(w / 2, h / 2, e * maxR * 0.75, w / 2, h / 2, maxR);
+          grad.addColorStop(0, "rgba(50, 0, 30, 0)");
+          grad.addColorStop(1, "rgba(50, 0, 30, " + ((1 - e) * 0.92).toFixed(3) + ")");
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, w, h);
+
+          particles.forEach(p => {
+            const dx = p.x - w / 2, dy = p.y - h / 2;
+            p.x += dx * 0.03 * e + p.vx;
+            p.y += dy * 0.03 * e + p.vy;
+            p.ang += p.vAng;
+            drawSnowflake(p.x, p.y, p.r * 1.8, p.ang, Math.max(0, (1 - t) * 0.9));
+          });
+
+          if (t < 1) {
+            requestAnimationFrame(tick);
+          } else {
+            finishReveal();
+          }
+        }
+        requestAnimationFrame(tick);
       }
-      requestAnimationFrame(tick);
+
+      if (document.readyState === "complete") {
+        requestAnimationFrame(runBlizzardReveal);
+      } else {
+        window.addEventListener("load", () => requestAnimationFrame(runBlizzardReveal), { once: true });
+      }
     })();
 
     // Watermark tự động (co giãn theo % cạnh nhỏ của ảnh dọc/ngang) + Chặn lưu ảnh
