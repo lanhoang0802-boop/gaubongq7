@@ -1,14 +1,10 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <meta http-equiv="Pragma" content="no-cache" />
-  <meta http-equiv="Expires" content="0" />
-  <meta name="gbq7-ver" content="v2026.12.03-04" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Quản Lý Cửa Hàng Trực Tuyến - Gấu Bông Q7</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%238c1d40'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle'%3E🐾%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2332001e'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle'%3E🎄%3C/text%3E%3C/svg%3E" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js"></script>
@@ -17,34 +13,47 @@
   <style>
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background: linear-gradient(135deg, #fff5f8 0%, #fffafb 55%, #fdf2f8 100%);
-      color: #1f1a1b;
+      background: linear-gradient(135deg, #32001e 0%, #450625 55%, #581227 100%);
+      color: #fce2cc;
     }
     .glass-card {
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(77, 9, 41, 0.94);
       backdrop-filter: blur(12px);
-      border: 1px solid rgba(251, 113, 133, 0.22);
-      box-shadow: 0 10px 30px -10px rgba(140, 29, 64, 0.08);
+      border: 1px solid rgba(247, 183, 122, 0.25);
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.35);
+      color: #fce2cc;
+    }
+    header {
+      background: rgba(50, 0, 30, 0.92) !important;
+      border-color: rgba(247, 183, 122, 0.22) !important;
+    }
+    header h1, .glass-card h2, .glass-card h3 {
+      color: #fffbf5 !important;
+    }
+    .glass-card input, .glass-card textarea, .glass-card select {
+      background-color: #32001e !important;
+      color: #fffbf5 !important;
+      border-color: rgba(247, 183, 122, 0.35) !important;
     }
   </style>
 </head>
 <body class="min-h-screen pb-16">
   <!-- 🔒 Màn hình khoá mật khẩu Admin (080219) -->
-  <div id="adminLockOverlay" class="fixed inset-0 z-[100] bg-rose-50/95 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-sm w-full p-6 sm:p-7 shadow-2xl border border-rose-100 text-center space-y-4">
-      <div class="w-14 h-14 mx-auto rounded-full bg-rose-100 text-rose-600 flex items-center justify-center text-2xl shadow-xs">🐾</div>
+  <div id="adminLockOverlay" class="fixed inset-0 z-[100] bg-[#32001e]/95 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="bg-[#4d0929] rounded-3xl max-w-sm w-full p-6 sm:p-7 shadow-2xl border border-[#f7b77a]/35 text-center space-y-4">
+      <div class="w-14 h-14 mx-auto rounded-full bg-[#32001e] text-[#f7b77a] border border-[#f7b77a]/30 flex items-center justify-center text-2xl shadow-xs">🎄</div>
       <div>
-        <h2 class="text-lg font-extrabold text-slate-900">Quản Lý Gấu Bông Q7</h2>
-        <p class="text-xs text-slate-500 mt-1">Nhập mật khẩu quản trị viên để chỉnh sửa cửa hàng</p>
+        <h2 class="text-lg font-extrabold text-[#fffbf5]">Quản Lý Gấu Bông Q7</h2>
+        <p class="text-xs text-[#fce2cc]/80 mt-1">Nhập mật khẩu quản trị viên để chỉnh sửa cửa hàng</p>
       </div>
       <form onsubmit="unlockAdmin(event)" class="space-y-3">
-        <input id="adminPassInput" type="password" inputmode="numeric" autofocus placeholder="Nhập mật khẩu..." class="w-full px-4 py-2.5 rounded-full border border-rose-200 text-center text-sm font-bold tracking-widest focus:outline-none focus:ring-2 focus:ring-rose-400">
-        <p id="adminPassErr" class="text-xs font-bold text-rose-600 hidden">Mật khẩu chưa đúng, vui lòng thử lại!</p>
-        <button type="submit" class="w-full py-2.5 rounded-full text-sm font-bold bg-rose-600 text-white hover:bg-rose-700 transition-colors shadow-sm cursor-pointer">
+        <input id="adminPassInput" type="password" inputmode="numeric" autofocus placeholder="Nhập mật khẩu..." class="w-full px-4 py-2.5 rounded-full border border-[#f7b77a]/40 bg-[#32001e] text-[#fffbf5] text-center text-sm font-bold tracking-widest focus:outline-none focus:ring-2 focus:ring-[#f28832]">
+        <p id="adminPassErr" class="text-xs font-bold text-[#f7b77a] hidden">Mật khẩu chưa đúng, vui lòng thử lại!</p>
+        <button type="submit" class="w-full py-2.5 rounded-full text-sm font-bold bg-[#f28832] text-[#32001e] hover:bg-[#f7b77a] transition-colors shadow-sm cursor-pointer">
           🔓 Mở Khoá Quản Lý
         </button>
       </form>
-      <a href="index.html" class="inline-block text-xs font-semibold text-slate-500 hover:text-rose-600">← Quay lại Cửa Hàng</a>
+      <a href="index.html" class="inline-block text-xs font-semibold text-[#fce2cc]/80 hover:text-[#f7b77a]">← Quay lại Cửa Hàng</a>
     </div>
   </div>
 
@@ -70,9 +79,6 @@
         </button>
         <button onclick="openProductEditor()" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-rose-600 text-white hover:bg-rose-700 transition-colors shadow-xs cursor-pointer">
           ➕ Thêm Mẫu Mới
-        </button>
-        <button onclick="openProductEditor(null, true)" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-violet-600 text-white hover:bg-violet-700 transition-colors shadow-xs cursor-pointer">
-          📦 + Thêm Pre-Order
         </button>
         <button onclick="resetAllOverrides()" class="px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors cursor-pointer">
           ↺ Mặc định
@@ -251,19 +257,10 @@
       </div>
     </div>
 
-    <!-- Search Filter & Status Quick Filters -->
-    <div class="flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3 flex-1 min-w-[240px]">
-        <input type="text" id="filterInput" oninput="renderList()" placeholder="Tìm nhanh tên hoặc mã gấu bông..." class="w-full max-w-md px-4 py-2.5 rounded-full bg-white border border-rose-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-rose-400">
-        <span id="totalBadge" class="text-xs font-bold text-rose-700 bg-rose-100 px-3 py-1.5 rounded-full whitespace-nowrap">Đang tải...</span>
-      </div>
-      <div id="statusFilterBar" class="flex flex-wrap items-center gap-1.5 text-xs font-bold">
-        <button type="button" onclick="setListFilter('all', this)" class="status-filter-btn px-3 py-1.5 rounded-full bg-rose-600 text-white shadow-xs cursor-pointer">Tất cả</button>
-        <button type="button" onclick="setListFilter('in', this)" class="status-filter-btn px-3 py-1.5 rounded-full bg-white text-slate-700 border border-slate-200 hover:bg-emerald-50 cursor-pointer">🟢 Có sẵn (<span id="cntIn">0</span>)</button>
-        <button type="button" onclick="setListFilter('preorder', this)" class="status-filter-btn px-3 py-1.5 rounded-full bg-white text-violet-700 border border-violet-200 hover:bg-violet-50 cursor-pointer">📦 Pre-Order (<span id="cntPre">0</span>)</button>
-        <button type="button" onclick="setListFilter('bigsize', this)" class="status-filter-btn px-3 py-1.5 rounded-full bg-white text-rose-700 border border-rose-200 hover:bg-rose-50 cursor-pointer">🧸 Big Size 90cm+ (<span id="cntBig">0</span>)</button>
-        <button type="button" onclick="setListFilter('out', this)" class="status-filter-btn px-3 py-1.5 rounded-full bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 cursor-pointer">🔴 Hết hàng (<span id="cntOut">0</span>)</button>
-      </div>
+    <!-- Search Filter -->
+    <div class="flex items-center gap-3">
+      <input type="text" id="filterInput" oninput="renderList()" placeholder="Tìm nhanh tên hoặc mã gấu bông..." class="w-full max-w-md px-4 py-2.5 rounded-full bg-white border border-rose-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-rose-400">
+      <span id="totalBadge" class="text-xs font-bold text-rose-700 bg-rose-100 px-3 py-1.5 rounded-full">Đang tải...</span>
     </div>
 
     <!-- Products List -->
@@ -286,50 +283,24 @@
           <input id="edId" type="text" placeholder="VD: THU-CAPYBARA" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:ring-2 focus:ring-rose-300 focus:outline-none">
         </div>
         <div>
-          <label class="font-bold text-slate-700 block mb-1">Nhãn (Badge)</label>
-          <input id="edBadge" type="text" placeholder="BEST SELLER, NEW, MẪU MỚI..." class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:ring-2 focus:ring-rose-300 focus:outline-none">
+          <label class="font-bold text-slate-700 block mb-1">Danh Mục</label>
+          <select id="edCategory" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:ring-2 focus:ring-rose-300 focus:outline-none">
+            <option value="bobova|Bobova Cao Cấp">Bobova Cao Cấp</option>
+            <option value="om-ngu|Gấu Ôm Ngủ">Gấu Ôm Ngủ</option>
+            <option value="sanrio|Sanrio Dễ Thương">Sanrio Dễ Thương</option>
+            <option value="jellycat|Jellycat Style">Jellycat Style</option>
+            <option value="thu-cung|Thú Ngộ Nghĩnh">Thú Ngộ Nghĩnh</option>
+          </select>
         </div>
         <div class="sm:col-span-2">
           <label class="font-bold text-slate-700 block mb-1">Tên Sản Phẩm</label>
           <input id="edName" type="text" placeholder="Nhập tên mẫu gấu..." class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:ring-2 focus:ring-rose-300 focus:outline-none">
         </div>
-        <div class="sm:col-span-2">
-          <div class="flex items-center justify-between mb-1.5">
-            <label class="font-bold text-slate-700">Danh Mục <span class="text-[11px] font-semibold text-rose-600">(Có thể chọn nhiều mục cùng lúc)</span></label>
-            <span id="edCatSelectedCount" class="text-[11px] font-bold text-slate-500">Đã chọn: 1</span>
-          </div>
-          <div id="edCategoryGroup" class="flex flex-wrap gap-2 p-2.5 rounded-2xl bg-rose-50/40 border border-rose-100">
-            <label class="cursor-pointer inline-flex items-center">
-              <input type="checkbox" class="ed-cat-cb sr-only peer" value="bobova|Bobova Cao Cấp" onchange="updateCatSelectedCount()">
-              <span class="px-3 py-1.5 rounded-full text-[11px] font-bold border border-slate-200 bg-white text-slate-700 peer-checked:bg-rose-600 peer-checked:text-white peer-checked:border-rose-600 peer-checked:shadow-xs transition-all">🐘 Bobova Cao Cấp</span>
-            </label>
-            <label class="cursor-pointer inline-flex items-center">
-              <input type="checkbox" class="ed-cat-cb sr-only peer" value="om-ngu|Gấu Ôm Ngủ" onchange="updateCatSelectedCount()">
-              <span class="px-3 py-1.5 rounded-full text-[11px] font-bold border border-slate-200 bg-white text-slate-700 peer-checked:bg-rose-600 peer-checked:text-white peer-checked:border-rose-600 peer-checked:shadow-xs transition-all">🛌 Gấu Ôm Ngủ</span>
-            </label>
-            <label class="cursor-pointer inline-flex items-center">
-              <input type="checkbox" class="ed-cat-cb sr-only peer" value="sanrio|Sanrio Dễ Thương" onchange="updateCatSelectedCount()">
-              <span class="px-3 py-1.5 rounded-full text-[11px] font-bold border border-slate-200 bg-white text-slate-700 peer-checked:bg-rose-600 peer-checked:text-white peer-checked:border-rose-600 peer-checked:shadow-xs transition-all">🎀 Sanrio Dễ Thương</span>
-            </label>
-            <label class="cursor-pointer inline-flex items-center">
-              <input type="checkbox" class="ed-cat-cb sr-only peer" value="jellycat|Jellycat Style" onchange="updateCatSelectedCount()">
-              <span class="px-3 py-1.5 rounded-full text-[11px] font-bold border border-slate-200 bg-white text-slate-700 peer-checked:bg-rose-600 peer-checked:text-white peer-checked:border-rose-600 peer-checked:shadow-xs transition-all">🦁 Jellycat Style</span>
-            </label>
-            <label class="cursor-pointer inline-flex items-center">
-              <input type="checkbox" class="ed-cat-cb sr-only peer" value="thu-cung|Thú Ngộ Nghĩnh" onchange="updateCatSelectedCount()">
-              <span class="px-3 py-1.5 rounded-full text-[11px] font-bold border border-slate-200 bg-white text-slate-700 peer-checked:bg-rose-600 peer-checked:text-white peer-checked:border-rose-600 peer-checked:shadow-xs transition-all">🐼 Thú Ngộ Nghĩnh</span>
-            </label>
-            <label class="cursor-pointer inline-flex items-center">
-              <input type="checkbox" class="ed-cat-cb sr-only peer" value="big-size|Gấu Big Size (90cm+)" onchange="updateCatSelectedCount()">
-              <span class="px-3 py-1.5 rounded-full text-[11px] font-bold border border-rose-200 bg-rose-50 text-rose-800 peer-checked:bg-rose-600 peer-checked:text-white peer-checked:border-rose-600 peer-checked:shadow-xs transition-all">🧸 Gấu Big Size (90cm+)</span>
-            </label>
-            <label class="cursor-pointer inline-flex items-center">
-              <input type="checkbox" class="ed-cat-cb sr-only peer" value="pre-order|Gấu Pre-Order" onchange="updateCatSelectedCount()">
-              <span class="px-3 py-1.5 rounded-full text-[11px] font-bold border border-violet-200 bg-violet-50 text-violet-800 peer-checked:bg-violet-600 peer-checked:text-white peer-checked:border-violet-600 peer-checked:shadow-xs transition-all">📦 Gấu Pre-Order</span>
-            </label>
-          </div>
+        <div>
+          <label class="font-bold text-slate-700 block mb-1">Nhãn (Badge)</label>
+          <input id="edBadge" type="text" placeholder="BEST SELLER, NEW, MẪU MỚI..." class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:ring-2 focus:ring-rose-300 focus:outline-none">
         </div>
-        <div class="sm:col-span-2">
+        <div>
           <label class="font-bold text-slate-700 block mb-1">Hiện Giá Trên Web?</label>
           <select id="edShowPrice" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:ring-2 focus:ring-rose-300 focus:outline-none">
             <option value="No">No (Ẩn giá — Nhắn Zalo)</option>
@@ -536,22 +507,14 @@
       const loaded = (parsed.data || []).map((row, idx) => {
         const id = (row['Mã Sản Phẩm (ID)'] || row['Mã SP'] || row['ID'] || `SP-${idx+1}`).trim();
         const name = (row['Tên Sản Phẩm'] || row['Tên SP'] || row['Name'] || '').trim();
-        const catRaw = (row['Mã Danh Mục (bobova / om-ngu / sanrio / jellycat / thu-cung)'] || row['Mã Danh Mục'] || row['Danh Mục'] || 'thu-cung').trim().toLowerCase();
-        const catIds = catRaw.split(',').map(s => s.trim()).filter(Boolean);
-        const catId = catIds[0] || 'thu-cung';
+        const catId = (row['Mã Danh Mục (bobova / om-ngu / sanrio / jellycat / thu-cung)'] || row['Mã Danh Mục'] || row['Danh Mục'] || 'thu-cung').trim().toLowerCase();
         const cat = (row['Tên Danh Mục Hiển Thị'] || row['Tên Danh Mục'] || 'Thú Bông').trim();
         const showPrice = (row['Hiện Giá Trên Web? (Yes / No)'] || row['Hiện Giá'] || 'No').trim();
         const status = (row['Tình Trạng Kho (Còn Hàng / Hết Hàng)'] || row['Tình Trạng Kho'] || row['Tình Trạng'] || 'Còn Hàng').trim();
         const rawTon = row['Tổng Tồn Kho (Nhập 0 = Tự nhảy xuống mục Hết Hàng)'] || row['Tổng Tồn Kho'] || '';
         const tonNum = String(rawTon).replace(/[^0-9]/g, '');
+        const sheetOut = status.toLowerCase().includes('hết') || (tonNum !== '' && parseInt(tonNum, 10) <= 0);
         const badge = (row['Nhãn / Badge (HOT, NEW, SALE...)'] || row['Nhãn / Badge'] || row['Badge'] || 'MẪU MỚI').trim();
-        const sheetPreOrder = catIds.includes('pre-order') || catIds.includes('preorder')
-          || status.toLowerCase().includes('pre')
-          || status.toLowerCase().includes('đặt trước')
-          || status.toLowerCase().includes('dat truoc')
-          || badge.toLowerCase().includes('pre-order')
-          || badge.toLowerCase().includes('preorder');
-        const sheetOut = !sheetPreOrder && (status.toLowerCase().includes('hết') || (tonNum !== '' && parseInt(tonNum, 10) <= 0));
         const rawImg = (row['Ảnh Đại Diện (Đường dẫn hoặc link)'] || row['Ảnh Đại Diện'] || '').trim();
         const gallery = (row['Album Ảnh Chi Tiết (Cách nhau dấu phẩy)'] || row['Album Ảnh Chi Tiết'] || '').trim();
         const desc = (row['Mô Tả Sản Phẩm'] || '').trim();
@@ -560,7 +523,7 @@
           price: (row[`Size ${i} - Giá Bán (VNĐ)`] || '').trim(),
           ton: (row[`Size ${i} - Tồn Kho (Số lượng)`] || '').trim()
         }));
-        return { id, name, catId, catIds, category: cat, showPrice, sheetOut, sheetPreOrder, sheetBadge: badge, rawImg, image: formatImageUrl(rawImg), gallery, desc, sizes, origIdx: idx };
+        return { id, name, catId, category: cat, showPrice, sheetOut, sheetBadge: badge, rawImg, image: formatImageUrl(rawImg), gallery, desc, sizes, origIdx: idx };
       }).filter(p => p.name);
 
       const orderMap = new Map(config.order.map((id, idx) => [id, idx]));
@@ -646,75 +609,11 @@
       renderList();
     }
 
-    function isProductBigSize(p) {
-      if (!p) return false;
-      const cats = Array.isArray(p.catIds) && p.catIds.length ? p.catIds : [String(p.catId || '').toLowerCase()];
-      if (cats.includes('big-size') || cats.includes('bigsize')) return true;
-      let maxCm = 0;
-      const texts = [...(p.sizes || []).map(s => s.name || ''), p.name || '', p.sheetBadge || '', config.badges[p.id] || ''];
-      texts.forEach(txt => {
-        const s = String(txt).toLowerCase();
-        for (const m of s.matchAll(/(\d+(?:[.,]\d+)?)\s*m(?:\s*(\d+))?(?![a-zA-ZÀ-ỹ])/g)) {
-          let cmVal = Math.round(parseFloat(m[1].replace(',', '.')) * 100);
-          if (m[2]) cmVal += (m[2].length === 1 ? parseInt(m[2], 10) * 10 : parseInt(m[2], 10));
-          if (cmVal > maxCm && cmVal <= 250) maxCm = cmVal;
-        }
-        for (const c of s.matchAll(/(\d+)\s*cm/g)) {
-          const val = parseInt(c[1], 10);
-          if (val > maxCm && val <= 250) maxCm = val;
-        }
-      });
-      if (maxCm >= 90) return true;
-      const badgeStr = `${p.sheetBadge || ''} ${config.badges[p.id] || ''}`.toLowerCase();
-      return badgeStr.includes('big size') || badgeStr.includes('bigsize');
-    }
-
-    function getProductState(p) {
-      const ov = config.stockOverrides[p.id];
-      if (ov === 'out') return { isOut: true, isPreOrder: false };
-      if (ov === 'preorder') return { isOut: false, isPreOrder: true };
-      if (ov === 'in') {
-        const cats = Array.isArray(p.catIds) && p.catIds.length ? p.catIds : [String(p.catId || '').toLowerCase()];
-        const isCatPre = cats.includes('pre-order') || cats.includes('preorder');
-        return { isOut: false, isPreOrder: isCatPre };
-      }
-      const badgePre = String(config.badges[p.id] || '').toUpperCase().includes('PRE-ORDER');
-      return { isOut: !!p.sheetOut, isPreOrder: !!(p.sheetPreOrder || badgePre) };
-    }
-
-    let listFilterMode = 'all';
-    function setListFilter(mode, btnEl) {
-      listFilterMode = mode;
-      document.querySelectorAll('.status-filter-btn').forEach(b => {
-        b.className = 'status-filter-btn px-3 py-1.5 rounded-full bg-white text-slate-700 border border-slate-200 hover:bg-rose-50 cursor-pointer';
-      });
-      if (btnEl) {
-        const activeColor = mode === 'preorder'
-          ? 'bg-violet-600 text-white shadow-xs'
-          : mode === 'out'
-            ? 'bg-rose-600 text-white shadow-xs'
-            : mode === 'in'
-              ? 'bg-emerald-600 text-white shadow-xs'
-              : 'bg-rose-600 text-white shadow-xs';
-        btnEl.className = `status-filter-btn px-3 py-1.5 rounded-full ${activeColor} cursor-pointer`;
-      }
-      renderList();
-    }
-
     function toggleStockStatus(id) {
       const p = products.find(x => x.id === id);
       if (!p) return;
-      const { isOut } = getProductState(p);
-      config.stockOverrides[id] = isOut ? 'in' : 'out';
-      saveConfig();
-      renderList();
-    }
-
-    function togglePreOrderStatus(id) {
-      const p = products.find(x => x.id === id);
-      if (!p) return;
-      const { isPreOrder } = getProductState(p);
-      config.stockOverrides[id] = isPreOrder ? 'in' : 'preorder';
+      const currentOut = config.stockOverrides[id] ? (config.stockOverrides[id] === 'out') : p.sheetOut;
+      config.stockOverrides[id] = currentOut ? 'in' : 'out';
       saveConfig();
       renderList();
     }
@@ -1025,63 +924,20 @@
       input.value = '';
     }
 
-    function updateCatSelectedCount() {
-      const checked = Array.from(document.querySelectorAll('.ed-cat-cb:checked'));
-      const el = document.getElementById('edCatSelectedCount');
-      if (el) el.textContent = `Đã chọn: ${checked.length} mục`;
-    }
-
-    function setSelectedCategories(catIds) {
-      const targets = (Array.isArray(catIds) ? catIds : []).map(s => String(s).trim().toLowerCase()).filter(Boolean);
-      const boxes = Array.from(document.querySelectorAll('.ed-cat-cb'));
-      let matched = 0;
-      boxes.forEach(cb => {
-        const slug = cb.value.split('|')[0].toLowerCase();
-        const isHit = targets.includes(slug);
-        cb.checked = isHit;
-        if (isHit) matched++;
-      });
-      if (matched === 0 && boxes.length > 0) {
-        const defBox = boxes.find(cb => cb.value.startsWith('thu-cung|')) || boxes[0];
-        if (defBox) defBox.checked = true;
-      }
-      updateCatSelectedCount();
-    }
-
-    function getSelectedCategories() {
-      const checked = Array.from(document.querySelectorAll('.ed-cat-cb:checked')).map(cb => {
-        const [id, name] = cb.value.split('|');
-        return { id, name };
-      });
-      if (checked.length === 0) return [{ id: 'thu-cung', name: 'Thú Ngộ Nghĩnh' }];
-      return checked;
-    }
-
-    function openProductEditor(id = null, isPreOrderPreset = false) {
+    function openProductEditor(id = null) {
       editingId = id;
       renderGhAuthBar();
       const modal = document.getElementById('editorModal');
       const p = id ? products.find(x => x.id === id) : null;
-      document.getElementById('editorTitle').textContent = p
-        ? `✏️ Chỉnh sửa: ${p.name}`
-        : (isPreOrderPreset ? '📦 Thêm mẫu Gấu Pre-Order mới' : '➕ Thêm mẫu gấu bông mới');
+      document.getElementById('editorTitle').textContent = p ? `✏️ Chỉnh sửa: ${p.name}` : '➕ Thêm mẫu gấu bông mới';
       document.getElementById('edDeleteBtn').style.display = p ? 'inline-flex' : 'none';
       document.getElementById('coverUploadStatus').textContent = '';
 
-      document.getElementById('edId').value = p
-        ? p.id
-        : `${isPreOrderPreset ? 'PRE-MOI' : 'THU-MOI'}-${Math.floor(100 + Math.random()*900)}`;
+      document.getElementById('edId').value = p ? p.id : `THU-MOI-${Math.floor(100 + Math.random()*900)}`;
       document.getElementById('edId').disabled = !!p;
       document.getElementById('edName').value = p ? p.name : '';
-
-      const initialCats = p
-        ? (Array.isArray(p.catIds) && p.catIds.length ? p.catIds : [p.catId])
-        : (isPreOrderPreset ? ['pre-order'] : ['thu-cung']);
-      setSelectedCategories(initialCats);
-
-      document.getElementById('edBadge').value = p
-        ? (config.badges[p.id] || p.sheetBadge)
-        : (isPreOrderPreset ? 'PRE-ORDER' : 'MẪU MỚI');
+      document.getElementById('edCategory').value = p ? `${p.catId}|${p.category}` : 'thu-cung|Thú Ngộ Nghĩnh';
+      document.getElementById('edBadge').value = p ? (config.badges[p.id] || p.sheetBadge) : 'MẪU MỚI';
       document.getElementById('edShowPrice').value = p && p.showPrice.toLowerCase() === 'yes' ? 'Yes' : 'No';
       document.getElementById('edCover').value = p ? p.rawImg : '';
       currentGalleryList = p && p.gallery ? p.gallery.split(',').map(s => s.trim()).filter(Boolean) : [];
@@ -1102,9 +958,7 @@
     }
 
     async function saveProductToSheet() {
-      const selectedCats = getSelectedCategories();
-      const catId = selectedCats.map(c => c.id).join(', ');
-      const catName = selectedCats.map(c => c.name).join(', ');
+      const [catId, catName] = document.getElementById('edCategory').value.split('|');
       const s1t = parseInt(document.getElementById('edS1Ton').value || '0', 10) || 0;
       const s2t = parseInt(document.getElementById('edS2Ton').value || '0', 10) || 0;
       const s3t = parseInt(document.getElementById('edS3Ton').value || '0', 10) || 0;
@@ -1169,47 +1023,21 @@
     function renderList() {
       const q = (document.getElementById('filterInput').value || '').toLowerCase().trim();
       const container = document.getElementById('productSettingsList');
-
-      let cntIn = 0, cntPre = 0, cntBig = 0, cntOut = 0;
-      products.forEach(p => {
-        const st = getProductState(p);
-        if (!st.isOut && isProductBigSize(p)) cntBig++;
-        if (st.isOut) cntOut++;
-        else if (st.isPreOrder) cntPre++;
-        else cntIn++;
-      });
-      const elIn = document.getElementById('cntIn'); if (elIn) elIn.textContent = cntIn;
-      const elPre = document.getElementById('cntPre'); if (elPre) elPre.textContent = cntPre;
-      const elBig = document.getElementById('cntBig'); if (elBig) elBig.textContent = cntBig;
-      const elOut = document.getElementById('cntOut'); if (elOut) elOut.textContent = cntOut;
-
-      const filtered = products.map((p, idx) => ({ p, idx })).filter(({ p }) => {
-        const matchQ = !q || p.name.toLowerCase().includes(q) || p.id.toLowerCase().includes(q);
-        if (!matchQ) return false;
-        const st = getProductState(p);
-        if (listFilterMode === 'preorder') return st.isPreOrder && !st.isOut;
-        if (listFilterMode === 'bigsize') return !st.isOut && isProductBigSize(p);
-        if (listFilterMode === 'out') return st.isOut;
-        if (listFilterMode === 'in') return !st.isOut && !st.isPreOrder;
-        return true;
-      });
+      const filtered = products.map((p, idx) => ({ p, idx })).filter(({ p }) => !q || p.name.toLowerCase().includes(q) || p.id.toLowerCase().includes(q));
 
       container.innerHTML = filtered.map(({ p, idx }) => {
         const activeBadge = config.badges[p.id] || '';
-        const { isOut, isPreOrder } = getProductState(p);
-        const isBig = isProductBigSize(p);
+        const isOut = config.stockOverrides[p.id] ? (config.stockOverrides[p.id] === 'out') : p.sheetOut;
         return `
-          <div data-id="${p.id}" class="drag-row glass-card rounded-2xl p-3 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 select-none ${isPreOrder ? 'ring-2 ring-violet-300/80 bg-violet-50/30' : activeBadge ? 'ring-2 ring-rose-300/80 bg-rose-50/30' : ''} ${isOut ? 'opacity-70 bg-slate-50/90' : ''}">
+          <div data-id="${p.id}" class="drag-row glass-card rounded-2xl p-3 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 select-none ${activeBadge ? 'ring-2 ring-rose-300/80 bg-rose-50/30' : ''} ${isOut ? 'opacity-70 bg-slate-50/90' : ''}">
             <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
               <span class="drag-handle cursor-grab active:cursor-grabbing text-slate-400 hover:text-rose-600 px-1 text-base font-bold flex-shrink-0" title="Nhấn giữ và kéo để đổi thứ tự">⋮⋮</span>
-              <span class="rank-num w-7 h-7 rounded-full ${isPreOrder ? 'bg-violet-100 text-violet-700' : 'bg-rose-100 text-rose-700'} font-extrabold text-xs flex items-center justify-center flex-shrink-0">#${idx + 1}</span>
+              <span class="rank-num w-7 h-7 rounded-full bg-rose-100 text-rose-700 font-extrabold text-xs flex items-center justify-center flex-shrink-0">#${idx + 1}</span>
               <img src="${p.image}" alt="${p.name}" class="w-12 h-12 rounded-xl object-cover bg-rose-50 flex-shrink-0 border border-rose-100 ${isOut ? 'grayscale' : ''}" onerror="this.style.display='none'">
               <div class="min-w-0">
                 <div class="font-bold text-xs sm:text-sm text-slate-900 truncate">${p.name}</div>
                 <div class="text-[11px] text-slate-500 flex items-center gap-2 flex-wrap">
                   <span>${p.id}</span> · <span>${p.category}</span>
-                  ${isPreOrder ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-violet-600 text-white">📦 PRE-ORDER</span>` : ''}
-                  ${isBig ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-100 text-rose-700 border border-rose-200">🧸 BIG SIZE 90cm+</span>` : ''}
                   ${activeBadge ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-600 text-white">${activeBadge}</span>` : ''}
                 </div>
               </div>
@@ -1218,9 +1046,6 @@
             <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 flex-shrink-0">
               <button onclick="openProductEditor('${p.id}')" title="Chỉnh sửa tên, size, giá, ảnh" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 cursor-pointer">
                 ✏️ Sửa
-              </button>
-              <button onclick="togglePreOrderStatus('${p.id}')" title="Chuyển mẫu này vào/ra mục Pre-Order" class="px-2.5 py-1 rounded-full text-[11px] font-bold border transition-all cursor-pointer ${isPreOrder ? 'bg-violet-600 text-white border-transparent shadow-sm' : 'bg-white text-violet-700 border-violet-200 hover:bg-violet-50'}">
-                📦 Pre-Order
               </button>
               <button onclick="toggleStockStatus('${p.id}')" title="Bấm để chuyển nhanh giữa Còn Hàng và Tạm Hết Hàng" class="px-2.5 py-1 rounded-full text-[11px] font-bold border transition-all cursor-pointer ${isOut ? 'bg-rose-100 text-rose-800 border-rose-300 hover:bg-rose-200' : 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100'}">
                 ${isOut ? '🔴 Hết Hàng' : '🟢 Còn Hàng'}
@@ -1352,39 +1177,6 @@
     window.addEventListener('resize', renderWmPreview);
 
     init();
-
-    // Tự động làm mới trang quản lý khi có bản cập nhật mới (chỉ reload khi không đang mở popup chỉnh sửa)
-    (function initManagerAutoRefresh() {
-      const localVerMeta = document.querySelector('meta[name="gbq7-ver"]');
-      const localVer = localVerMeta ? localVerMeta.getAttribute('content') : '';
-      let lastCheck = 0;
-
-      async function checkMgrUpdate() {
-        const editorModal = document.getElementById('editorModal');
-        if (editorModal && !editorModal.classList.contains('hidden')) return;
-        const now = Date.now();
-        if (now - lastCheck < 5000) return;
-        lastCheck = now;
-        try {
-          const res = await fetch(window.location.pathname + '?_chk=' + now, { method: 'GET', cache: 'no-store' });
-          if (!res.ok) return;
-          const headText = (await res.text()).slice(0, 1500);
-          const m = headText.match(/<meta\s+name=["']gbq7-ver["']\s+content=["']([^"']+)["']/i);
-          const remoteVer = m ? m[1] : '';
-          if (remoteVer && localVer && remoteVer !== localVer) {
-            if (sessionStorage.getItem('gbq7_mgr_reloaded_ver') !== remoteVer) {
-              sessionStorage.setItem('gbq7_mgr_reloaded_ver', remoteVer);
-              window.location.reload();
-            }
-          }
-        } catch {}
-      }
-
-      document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'visible') checkMgrUpdate();
-      });
-      window.addEventListener('focus', checkMgrUpdate);
-    })();
   </script>
 </body>
 </html>
