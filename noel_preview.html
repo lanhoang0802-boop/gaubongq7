@@ -21,22 +21,34 @@
     /* Uiverse Lissy2019/fat-wasp-24 adapted SVG stroke-dash animation */
     .noel-svg-text {
       font-family: 'Quicksand', 'Plus Jakarta Sans', sans-serif;
-      font-weight: 800;
+      font-weight: 700;
       font-size: 56px;
-      letter-spacing: 0.5px;
+      letter-spacing: 1px;
+    }
+
+    .noel-ghost-base {
+      fill: rgba(255, 255, 255, 0.05);
+      stroke: rgba(255, 255, 255, 0.14);
+      stroke-width: 1.5;
+    }
+
+    .theme-pastel .noel-ghost-base,
+    .theme-noel-warm .noel-ghost-base {
+      fill: rgba(185, 29, 87, 0.05);
+      stroke: rgba(185, 29, 87, 0.14);
     }
 
     .noel-dash {
-      fill: rgba(255, 255, 255, 0.12);
-      stroke-width: 2.2;
+      fill: none;
+      stroke-width: 3.4;
       stroke-linecap: round;
       stroke-linejoin: round;
-      animation: noelDashArray 2.6s ease-in-out infinite, noelDashOffset 2.6s linear infinite;
+      filter: drop-shadow(0 0 8px rgba(253, 224, 71, 0.45));
+      animation: noelDashArray 2.2s ease-in-out infinite, noelDashOffset 2.2s linear infinite;
     }
 
-    .noel-fill-base {
-      opacity: 0.92;
-      filter: drop-shadow(0 2px 10px rgba(220, 38, 38, 0.28));
+    .noel-dash-word2 {
+      animation-delay: -0.7s;
     }
 
     .noel-spin-ring {
@@ -170,11 +182,11 @@
 
           <!-- Main SVG Text with Uiverse dashArray + dashOffset -->
           <div class="w-full sm:w-auto flex-1 min-w-[260px]">
-            <svg viewBox="0 0 620 82" class="w-full max-w-[620px] h-auto overflow-visible" role="img" aria-label="Gấu Bông Quận 7">
-              <!-- Soft filled base for high readability -->
-              <text x="4" y="60" class="noel-svg-text noel-fill-base" fill="url(#noelGradText)">Gấu Bông Quận 7</text>
+            <svg viewBox="0 0 640 84" class="w-full max-w-[640px] h-auto overflow-visible" role="img" aria-label="Gấu Bông Quận 7">
+              <!-- Faint ghost outline so text stays legible when dash contracts -->
+              <text x="4" y="62" class="noel-svg-text noel-ghost-base">Gấu Bông Quận 7</text>
               <!-- Uiverse animated glowing dash stroke -->
-              <text x="4" y="60" class="noel-svg-text noel-dash" pathLength="360" stroke="url(#noelGradText)">Gấu Bông Quận 7</text>
+              <text x="4" y="62" class="noel-svg-text noel-dash" pathLength="360" stroke="url(#noelGradText)">Gấu Bông Quận 7</text>
             </svg>
           </div>
         </div>
