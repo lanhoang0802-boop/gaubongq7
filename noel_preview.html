@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preview Hiệu Ứng Noel — Gấu Bông Quận 7</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Quicksand:wght@700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: #fff8f8;
+      color: #21191b;
+    }
+    .font-cute {
+      font-family: 'Quicksand', sans-serif;
+    }
+
+    /* Uiverse Lissy2019/fat-wasp-24 adapted SVG stroke-dash animation */
+    .noel-svg-text {
+      font-family: 'Quicksand', 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 56px;
+      letter-spacing: 0.5px;
+    }
+
+    .noel-dash {
+      fill: rgba(255, 255, 255, 0.12);
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      animation: noelDashArray 2.6s ease-in-out infinite, noelDashOffset 2.6s linear infinite;
+    }
+
+    .noel-fill-base {
+      opacity: 0.92;
+      filter: drop-shadow(0 2px 10px rgba(220, 38, 38, 0.28));
+    }
+
+    .noel-spin-ring {
+      transform-origin: center;
+      animation: spinDashArray 2.2s ease-in-out infinite, spin 8s ease-in-out infinite, noelDashOffset 2.2s linear infinite;
+    }
+
+    @keyframes noelDashArray {
+      0% {
+        stroke-dasharray: 0 1 359 0;
+      }
+      50% {
+        stroke-dasharray: 0 359 1 0;
+      }
+      100% {
+        stroke-dasharray: 359 1 0 0;
+      }
+    }
+
+    @keyframes spinDashArray {
+      0% { stroke-dasharray: 270 90; }
+      50% { stroke-dasharray: 0 360; }
+      100% { stroke-dasharray: 250 90; }
+    }
+
+    @keyframes noelDashOffset {
+      0% {
+        stroke-dashoffset: 385;
+      }
+      100% {
+        stroke-dashoffset: 5;
+      }
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      12.5%, 25% { transform: rotate(270deg); }
+      37.5%, 50% { transform: rotate(540deg); }
+      62.5%, 75% { transform: rotate(810deg); }
+      87.5%, 100% { transform: rotate(1080deg); }
+    }
+
+    /* Theme variants */
+    .hero-card {
+      transition: background 0.4s ease, border-color 0.4s ease;
+    }
+    .theme-pastel {
+      background: linear-gradient(135deg, #ffd9e2 0%, #fbebee 52%, #fffbeb 100%);
+      border-color: rgba(185, 29, 87, 0.25);
+    }
+    .theme-noel-dark {
+      background: radial-gradient(circle at top right, #1e3a2f 0%, #172030 55%, #2b121b 100%);
+      border-color: rgba(250, 204, 21, 0.35);
+      color: #fff;
+    }
+    .theme-noel-warm {
+      background: linear-gradient(135deg, #fff1f2 0%, #fef2f2 45%, #ecfdf5 100%);
+      border-color: rgba(220, 38, 38, 0.25);
+    }
+  </style>
+</head>
+<body class="min-h-screen p-4 sm:p-8">
+  <div class="max-w-5xl mx-auto space-y-6">
+    <!-- Header -->
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <span class="inline-block px-3 py-1 rounded-full bg-rose-100 text-rose-700 text-xs font-bold mb-1">🎄 Bản Xem Thử (Sample Preview)</span>
+        <h1 class="font-cute text-xl sm:text-2xl font-bold text-[#21191b]">Hiệu Ứng Chữ Noel (Uiverse) + Bông Tuyết Particle</h1>
+      </div>
+      <a href="index.html" class="px-4 py-2 rounded-full bg-white border border-rose-200 text-xs font-bold text-rose-700 hover:bg-rose-50 shadow-xs">← Về trang chính</a>
+    </div>
+
+    <!-- Controls -->
+    <div class="bg-white rounded-2xl border border-rose-100 p-4 shadow-xs flex flex-wrap items-center gap-4 text-xs">
+      <div class="flex items-center gap-2">
+        <span class="font-bold text-gray-700">Nền Hero:</span>
+        <button onclick="setBg('theme-noel-dark')" class="px-3 py-1.5 rounded-full bg-slate-800 text-white font-semibold hover:opacity-90 cursor-pointer">Đêm Noel (Nổi nhất)</button>
+        <button onclick="setBg('theme-noel-warm')" class="px-3 py-1.5 rounded-full bg-red-100 text-red-800 font-semibold hover:bg-red-200 cursor-pointer">Noel Sáng (Đỏ - Xanh)</button>
+        <button onclick="setBg('theme-pastel')" class="px-3 py-1.5 rounded-full bg-pink-100 text-pink-800 font-semibold hover:bg-pink-200 cursor-pointer">Pastel Hiện Tại</button>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="font-bold text-gray-700">Màu nét chữ:</span>
+        <button onclick="setStroke('christmas')" class="px-3 py-1.5 rounded-full bg-gradient-to-r from-red-600 via-amber-400 to-green-600 text-white font-semibold cursor-pointer">Đỏ · Vàng · Xanh</button>
+        <button onclick="setStroke('icy')" class="px-3 py-1.5 rounded-full bg-gradient-to-r from-sky-600 to-cyan-300 text-white font-semibold cursor-pointer">Băng Tuyết (Gốc Uiverse)</button>
+        <button onclick="setStroke('gold')" class="px-3 py-1.5 rounded-full bg-gradient-to-r from-amber-500 to-rose-500 text-white font-semibold cursor-pointer">Vàng Gold · Hồng</button>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="font-bold text-gray-700">Tuyết rơi:</span>
+        <input id="snowRange" type="range" min="15" max="120" value="55" class="accent-rose-600 cursor-pointer">
+        <span id="snowCountLabel" class="font-bold text-rose-700">55</span>
+      </div>
+    </div>
+
+    <!-- Hero Banner Sample -->
+    <section id="heroCard" class="hero-card theme-noel-dark relative w-full overflow-hidden rounded-3xl p-6 sm:p-10 border shadow-lg">
+      <!-- Snowflake Particle Canvas -->
+      <canvas id="snowCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-20"></canvas>
+
+      <div class="relative z-10 space-y-4">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-xs text-xs font-bold text-amber-200 border border-white/20">
+          <span>🎅</span> <span>Giáng Sinh An Lành · Gấu Bông Quà Tặng Q.7</span> <span>❄️</span>
+        </div>
+
+        <!-- Animated SVG Title (Uiverse fat-wasp-24 style) -->
+        <div class="flex flex-wrap items-center gap-3">
+          <!-- Spinning Noel Ring Icon (from Uiverse 'O' spin) -->
+          <svg width="54" height="54" viewBox="0 0 100 100" fill="none" class="shrink-0">
+            <defs>
+              <linearGradient id="noelGradMain" gradientUnits="userSpaceOnUse" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop id="stop1" offset="0%" stop-color="#ef4444" />
+                <stop id="stop2" offset="50%" stop-color="#fde047" />
+                <stop id="stop3" offset="100%" stop-color="#22c55e" />
+                <animateTransform attributeName="gradientTransform" type="rotate"
+                  values="0 50 50; -270 50 50; -270 50 50; -540 50 50; -540 50 50; -810 50 50; -810 50 50; -1080 50 50"
+                  keyTimes="0; 0.14; 0.28; 0.42; 0.56; 0.70; 0.85; 1"
+                  dur="8s" repeatCount="indefinite" />
+              </linearGradient>
+              <linearGradient id="noelGradText" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="720" y2="90">
+                <stop id="tstop1" offset="0%" stop-color="#ff4d6d" />
+                <stop id="tstop2" offset="35%" stop-color="#fde047" />
+                <stop id="tstop3" offset="70%" stop-color="#4ade80" />
+                <stop id="tstop4" offset="100%" stop-color="#38bdf8" />
+                <animate attributeName="x1" values="0; -200; 0" dur="5s" repeatCount="indefinite" />
+                <animate attributeName="x2" values="720; 920; 720" dur="5s" repeatCount="indefinite" />
+              </linearGradient>
+            </defs>
+            <path class="noel-spin-ring" pathLength="360" stroke="url(#noelGradMain)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"
+              d="M 50,15 A 35,35 0 0 1 85,50 A 35,35 0 0 1 50,85 A 35,35 0 0 1 15,50 A 35,35 0 0 1 50,15 Z" />
+            <text x="50" y="59" text-anchor="middle" font-size="30">🎄</text>
+          </svg>
+
+          <!-- Main SVG Text with Uiverse dashArray + dashOffset -->
+          <div class="w-full sm:w-auto flex-1 min-w-[260px]">
+            <svg viewBox="0 0 620 82" class="w-full max-w-[620px] h-auto overflow-visible" role="img" aria-label="Gấu Bông Quận 7">
+              <!-- Soft filled base for high readability -->
+              <text x="4" y="60" class="noel-svg-text noel-fill-base" fill="url(#noelGradText)">Gấu Bông Quận 7</text>
+              <!-- Uiverse animated glowing dash stroke -->
+              <text x="4" y="60" class="noel-svg-text noel-dash" pathLength="360" stroke="url(#noelGradText)">Gấu Bông Quận 7</text>
+            </svg>
+          </div>
+        </div>
+
+        <h2 class="font-cute text-xl sm:text-2xl font-bold text-amber-300" id="subHeading">
+          Quà Tặng Giáng Sinh, Người Yêu &amp; Tốt Nghiệp 🎁
+        </h2>
+        <p class="text-sm sm:text-base max-w-2xl leading-relaxed opacity-90" id="descText">
+          Gửi gắm yêu thương qua từng bé gấu lông mềm mịn chuẩn xịn — món quà Noel ngọt ngào, miễn phí túi quà &amp; thiệp viết tay. Giao hỏa tốc 1–2h tại Quận 7!
+        </p>
+
+        <div class="flex flex-wrap gap-2 pt-2">
+          <span class="px-3 py-1.5 rounded-xl bg-white/15 backdrop-blur-xs text-xs font-semibold border border-white/20">❄️ Tuyết rơi 60fps mượt mà</span>
+          <span class="px-3 py-1.5 rounded-xl bg-white/15 backdrop-blur-xs text-xs font-semibold border border-white/20">✨ Nét chữ phát sáng chạy vòng</span>
+          <span class="px-3 py-1.5 rounded-xl bg-white/15 backdrop-blur-xs text-xs font-semibold border border-white/20">🎁 Đổi màu theo ý muốn</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // Theme & Color Switchers
+    function setBg(cls) {
+      const card = document.getElementById('heroCard');
+      card.classList.remove('theme-noel-dark', 'theme-noel-warm', 'theme-pastel');
+      card.classList.add(cls);
+      const sub = document.getElementById('subHeading');
+      const desc = document.getElementById('descText');
+      if (cls === 'theme-noel-dark') {
+        sub.className = 'font-cute text-xl sm:text-2xl font-bold text-amber-300';
+        desc.className = 'text-sm sm:text-base max-w-2xl leading-relaxed text-rose-50/90';
+      } else {
+        sub.className = 'font-cute text-xl sm:text-2xl font-bold text-[#b91d57]';
+        desc.className = 'text-sm sm:text-base max-w-2xl leading-relaxed text-[#514347]';
+      }
+    }
+
+    function setStroke(palette) {
+      const stops = {
+        christmas: ['#ef4444', '#fde047', '#22c55e', '#38bdf8'],
+        icy: ['#0369a1', '#38bdf8', '#22d3ee', '#67e8f9'],
+        gold: ['#f59e0b', '#fde047', '#fb7185', '#b91d57']
+      }[palette];
+      document.getElementById('tstop1').setAttribute('stop-color', stops[0]);
+      document.getElementById('tstop2').setAttribute('stop-color', stops[1]);
+      document.getElementById('tstop3').setAttribute('stop-color', stops[2]);
+      document.getElementById('tstop4').setAttribute('stop-color', stops[3]);
+      document.getElementById('stop1').setAttribute('stop-color', stops[0]);
+      document.getElementById('stop2').setAttribute('stop-color', stops[1]);
+      document.getElementById('stop3').setAttribute('stop-color', stops[2]);
+    }
+
+    // Snowflake Particle Engine (Canvas 2D)
+    const canvas = document.getElementById('snowCanvas');
+    const ctx = canvas.getContext('2d');
+    let flakes = [];
+    let targetCount = 55;
+
+    function resize() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function createFlake(randomY = false) {
+      const w = canvas.parentElement.clientWidth;
+      const h = canvas.parentElement.clientHeight;
+      return {
+        x: Math.random() * w,
+        y: randomY ? Math.random() * h : -12,
+        r: 2 + Math.random() * 4.5,
+        speedY: 0.45 + Math.random() * 1.15,
+        swayAmp: 0.3 + Math.random() * 0.8,
+        swayFreq: 0.01 + Math.random() * 0.02,
+        phase: Math.random() * Math.PI * 2,
+        rot: Math.random() * Math.PI * 2,
+        rotSpeed: (Math.random() - 0.5) * 0.025,
+        alpha: 0.45 + Math.random() * 0.5,
+        isCrystal: Math.random() > 0.45
+      };
+    }
+
+    function syncFlakes() {
+      while (flakes.length < targetCount) flakes.push(createFlake(true));
+      if (flakes.length > targetCount) flakes.length = targetCount;
+    }
+
+    function drawCrystal(x, y, r, rot, alpha) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(rot);
+      ctx.strokeStyle = `rgba(255, 255, 255, ${alpha})`;
+      ctx.lineWidth = Math.max(1, r * 0.22);
+      ctx.lineCap = 'round';
+      for (let i = 0; i < 6; i++) {
+        ctx.rotate(Math.PI / 3);
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(0, r);
+        ctx.stroke();
+        // Tiny side branches
+        ctx.beginPath();
+        ctx.moveTo(0, r * 0.55);
+        ctx.lineTo(-r * 0.25, r * 0.78);
+        ctx.moveTo(0, r * 0.55);
+        ctx.lineTo(r * 0.25, r * 0.78);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function tick() {
+      const w = canvas.parentElement.clientWidth;
+      const h = canvas.parentElement.clientHeight;
+      ctx.clearRect(0, 0, w, h);
+
+      for (let i = 0; i < flakes.length; i++) {
+        const f = flakes[i];
+        f.y += f.speedY;
+        f.phase += f.swayFreq;
+        f.x += Math.sin(f.phase) * f.swayAmp;
+        f.rot += f.rotSpeed;
+
+        if (f.y > h + 15) {
+          flakes[i] = createFlake(false);
+        }
+
+        if (f.isCrystal) {
+          drawCrystal(f.x, f.y, f.r * 1.45, f.rot, f.alpha);
+        } else {
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r * 0.7, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 255, 255, ${f.alpha * 0.85})`;
+          ctx.shadowColor = 'rgba(186, 230, 253, 0.8)';
+          ctx.shadowBlur = 6;
+          ctx.fill();
+          ctx.shadowBlur = 0;
+        }
+      }
+      requestAnimationFrame(tick);
+    }
+
+    document.getElementById('snowRange').addEventListener('input', (e) => {
+      targetCount = parseInt(e.target.value, 10);
+      document.getElementById('snowCountLabel').textContent = targetCount;
+      syncFlakes();
+    });
+
+    window.addEventListener('resize', resize);
+    resize();
+    syncFlakes();
+    tick();
+  </script>
+</body>
+</html>
