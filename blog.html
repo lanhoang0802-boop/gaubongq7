@@ -18,7 +18,7 @@
   <meta property="og:image" content="https://gaubongquan7.com/images/fb/THU-BOHOA_1.jpg" />
   <meta property="og:type" content="blog" />
 
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%238c1d40'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle'%3E🧸%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2332001e'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle'%3E🎄%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
@@ -41,27 +41,82 @@
     }
     @keyframes sakuraCardGlow {
       0% {
-        background-color: #ffe3ee;
-        box-shadow: 0 0 0 4px rgba(244, 114, 182, 0.35), 0 14px 36px -8px rgba(244, 63, 94, 0.24);
+        background-color: #6b1831;
+        box-shadow: 0 0 0 4px rgba(247, 183, 122, 0.55), 0 14px 36px -8px rgba(242, 136, 50, 0.45);
       }
       22% {
-        background-color: #ffeaf2;
-        box-shadow: 0 0 0 4px rgba(244, 114, 182, 0.28), 0 14px 36px -8px rgba(244, 63, 94, 0.18);
+        background-color: #581227;
+        box-shadow: 0 0 0 4px rgba(247, 183, 122, 0.4), 0 14px 36px -8px rgba(242, 136, 50, 0.3);
       }
       100% {
-        background-color: #ffffff;
-        box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+        background-color: #4d0929;
+        box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.25);
       }
     }
     @keyframes sakuraSectionGlow {
       0% {
-        background-color: rgba(255, 227, 238, 0.85);
-        box-shadow: 0 0 0 6px rgba(255, 227, 238, 0.65);
+        background-color: rgba(107, 24, 49, 0.85);
+        box-shadow: 0 0 0 6px rgba(247, 183, 122, 0.35);
       }
       100% {
         background-color: transparent;
-        box-shadow: 0 0 0 0 rgba(255, 227, 238, 0);
+        box-shadow: 0 0 0 0 rgba(247, 183, 122, 0);
       }
+    }
+    /* Costa UK Plum Noel Skin for Blog Cards & Badges */
+    body.theme-noel-blog {
+      background: linear-gradient(180deg, #32001e 0%, #450625 55%, #581227 100%);
+      color: #fce2cc;
+    }
+    body.theme-noel-blog header {
+      background: rgba(50, 0, 30, 0.92) !important;
+      border-color: rgba(247, 183, 122, 0.22) !important;
+    }
+    body.theme-noel-blog .blog-item,
+    body.theme-noel-blog main > section.bg-white\/95,
+    body.theme-noel-blog #seo-keywords-footer {
+      background-color: rgba(77, 9, 41, 0.94) !important;
+      border-color: rgba(247, 183, 122, 0.24) !important;
+      color: #fce2cc !important;
+    }
+    body.theme-noel-blog .blog-item h2,
+    body.theme-noel-blog .blog-item h3,
+    body.theme-noel-blog .blog-item strong {
+      color: #fffbf5 !important;
+    }
+    body.theme-noel-blog .blog-item p,
+    body.theme-noel-blog .blog-item li,
+    body.theme-noel-blog #seo-keywords-footer summary {
+      color: #fce2cc !important;
+    }
+    body.theme-noel-blog .blog-item .bg-rose-50,
+    body.theme-noel-blog .blog-item .bg-pink-50,
+    body.theme-noel-blog .blog-item .bg-amber-50,
+    body.theme-noel-blog .blog-item .bg-slate-50 {
+      background-color: rgba(50, 0, 30, 0.65) !important;
+      border-color: rgba(247, 183, 122, 0.25) !important;
+      color: #fce2cc !important;
+    }
+    body.theme-noel-blog .blog-item .bg-rose-100,
+    body.theme-noel-blog .blog-item .text-rose-700,
+    body.theme-noel-blog .blog-item .text-rose-600 {
+      color: #f7b77a !important;
+    }
+    body.theme-noel-blog .blog-item .bg-rose-100 {
+      background-color: rgba(50, 0, 30, 0.85) !important;
+      border: 1px solid rgba(247, 183, 122, 0.3);
+    }
+    body.theme-noel-blog .blog-item a.bg-rose-600 {
+      background-color: #f28832 !important;
+      color: #32001e !important;
+    }
+    body.theme-noel-blog .blog-item a.bg-rose-600:hover {
+      background-color: #f7b77a !important;
+    }
+    body.theme-noel-blog #blogSortSelect {
+      background-color: #32001e !important;
+      color: #f7b77a !important;
+      border-color: rgba(247, 183, 122, 0.35) !important;
     }
     article.sakura-jump-glow {
       animation: sakuraCardGlow 2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
@@ -111,18 +166,18 @@
   }
   </script>
 </head>
-<body class="bg-[#fff8fa] text-slate-800 min-h-screen flex flex-col">
+<body class="theme-noel-blog min-h-screen flex flex-col">
 
   <!-- Header -->
-  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-rose-100 shadow-xs">
+  <header class="sticky top-0 z-40 bg-[#32001e]/92 backdrop-blur-md border-b border-[#f7b77a]/25 shadow-md">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
-      <a href="index.html" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-rose-50 text-rose-700 hover:bg-rose-100 transition-colors">
+      <a href="index.html" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#4d0929] text-[#fce2cc] border border-[#f7b77a]/30 hover:bg-[#6b1831] transition-colors">
         ← Xem Toàn Bộ Mẫu Gấu
       </a>
-      <div class="font-cute font-bold text-base sm:text-lg text-rose-700 truncate">
-        📝 Nhật Ký & Cẩm Nang Gấu Bông Q7
+      <div class="font-cute font-bold text-base sm:text-lg text-[#f7b77a] truncate">
+        🎄 Nhật Ký & Cẩm Nang Gấu Bông Q7
       </div>
-      <a href="https://zalo.me/0333870846" target="_blank" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-rose-600 text-white hover:bg-rose-700 transition-colors shadow-xs">
+      <a href="https://zalo.me/0333870846" target="_blank" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#f28832] text-[#32001e] hover:bg-[#f7b77a] transition-colors shadow-sm">
         Chat Zalo 0333.870.846
       </a>
     </div>
@@ -131,22 +186,22 @@
   <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-10 flex-grow">
 
     <!-- Hero SEO Intro + Mục lục nhanh -->
-    <section class="rounded-3xl bg-gradient-to-br from-rose-100/80 via-pink-50 to-amber-50 p-6 sm:p-9 border border-rose-200/60 shadow-sm">
-      <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold bg-white text-rose-700 shadow-xs mb-3">
+    <section class="rounded-3xl bg-gradient-to-br from-[#6b1831]/90 via-[#4d0929] to-[#32001e] p-6 sm:p-9 border border-[#f7b77a]/30 shadow-xl">
+      <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold bg-[#32001e]/85 text-[#f7b77a] border border-[#f7b77a]/30 shadow-xs mb-3">
         📍 90 Đường 77, P. Tân Quy, Quận 7 · Gần Lotte Nam Sài Gòn, TDTU & RMIT
       </span>
-      <h1 class="text-2xl sm:text-4xl font-cute font-bold text-slate-900 leading-tight">
+      <h1 class="text-2xl sm:text-4xl font-cute font-bold text-[#fffbf5] leading-tight">
         Blog Gấu Bông Quận 7: Quà Tặng Tốt Nghiệp TDTU, RMIT & Mẫu Mới Từ Fanpage
       </h1>
-      <p class="text-sm sm:text-base text-slate-600 mt-3 max-w-3xl leading-relaxed">
-        Tổng hợp các bài chia sẻ thực tế từ Fanpage <strong>Gấu Bông Quận 7 TPHCM</strong> cùng cẩm nang chọn gấu bông, bó hoa gấu bông tặng lễ tốt nghiệp tại <strong>Đại học Tôn Đức Thắng (TDTU)</strong>, <strong>ĐH RMIT Nam Sài Gòn</strong>, khu vực <strong>Tân Hưng – Tân Quy – Lotte Mart Quận 7</strong>.
+      <p class="text-sm sm:text-base text-[#fce2cc]/90 mt-3 max-w-3xl leading-relaxed">
+        Tổng hợp các bài chia sẻ thực tế từ Fanpage <strong class="text-[#f7b77a]">Gấu Bông Quận 7 TPHCM</strong> cùng cẩm nang chọn gấu bông, bó hoa gấu bông tặng lễ tốt nghiệp tại <strong class="text-[#fffbf5]">Đại học Tôn Đức Thắng (TDTU)</strong>, <strong class="text-[#fffbf5]">ĐH RMIT Nam Sài Gòn</strong>, khu vực <strong class="text-[#fffbf5]">Tân Hưng – Tân Quy – Lotte Mart Quận 7</strong>.
       </p>
       <div class="flex flex-wrap gap-2 mt-5 text-xs font-bold">
-        <a href="#tim-shop-gaubongquan7" class="px-3.5 py-2 rounded-full bg-rose-600 text-white shadow-xs hover:bg-rose-700">🆕 Ra Mắt gaubongquan7.com & fb.com/gaubongq7</a>
-        <a href="#tot-nghiep-tdtu-rmit" class="px-3.5 py-2 rounded-full bg-white text-rose-700 border border-rose-200 hover:bg-rose-50">🎓 Quà Tốt Nghiệp TDTU & RMIT</a>
-        <a href="#tan-hung-lotte-q7" class="px-3.5 py-2 rounded-full bg-white text-rose-700 border border-rose-200 hover:bg-rose-50">📍 Gấu Bông Tân Hưng & Lotte Q7</a>
-        <a href="#fanpage-posts" class="px-3.5 py-2 rounded-full bg-white text-rose-700 border border-rose-200 hover:bg-rose-50">📸 Bài Đăng Mới Từ Fanpage</a>
-        <a href="#chon-size-gau" class="px-3.5 py-2 rounded-full bg-white text-rose-700 border border-rose-200 hover:bg-rose-50">📏 Bí Quyết Chọn Size Gấu</a>
+        <a href="#tim-shop-gaubongquan7" class="px-3.5 py-2 rounded-full bg-[#f28832] text-[#32001e] shadow-xs hover:bg-[#f7b77a]">🆕 Ra Mắt gaubongquan7.com & fb.com/gaubongq7</a>
+        <a href="#tot-nghiep-tdtu-rmit" class="px-3.5 py-2 rounded-full bg-[#32001e]/80 text-[#fce2cc] border border-[#f7b77a]/30 hover:bg-[#6b1831]">🎓 Quà Tốt Nghiệp TDTU & RMIT</a>
+        <a href="#tan-hung-lotte-q7" class="px-3.5 py-2 rounded-full bg-[#32001e]/80 text-[#fce2cc] border border-[#f7b77a]/30 hover:bg-[#6b1831]">📍 Gấu Bông Tân Hưng & Lotte Q7</a>
+        <a href="#fanpage-posts" class="px-3.5 py-2 rounded-full bg-[#32001e]/80 text-[#fce2cc] border border-[#f7b77a]/30 hover:bg-[#6b1831]">📸 Bài Đăng Mới Từ Fanpage</a>
+        <a href="#chon-size-gau" class="px-3.5 py-2 rounded-full bg-[#32001e]/80 text-[#fce2cc] border border-[#f7b77a]/30 hover:bg-[#6b1831]">📏 Bí Quyết Chọn Size Gấu</a>
       </div>
     </section>
 
@@ -473,9 +528,9 @@
 
   </main>
 
-  <footer class="bg-white border-t border-rose-100 py-6 text-center text-xs text-slate-500">
-    <p><strong>Gấu Bông Q7</strong> — Toà Đồng Kiến Phát, 90 Đường 77, P. Tân Quy, Quận 7, TP.HCM · Hotline/Zalo: <a href="https://zalo.me/0333870846" class="text-rose-600 font-bold">0333.870.846</a></p>
-    <p class="mt-1"><a href="index.html" class="underline hover:text-rose-600">Trang chủ danh mục 50+ mẫu gấu</a> · <a href="https://maps.app.goo.gl/eLYNVKUNGd8gYN2K9" target="_blank" class="underline hover:text-rose-600">Chỉ đường Google Maps</a></p>
+  <footer class="bg-[#32001e] border-t border-[#f7b77a]/20 py-6 text-center text-xs text-[#fce2cc]/75">
+    <p><strong class="text-[#fffbf5]">Gấu Bông Q7</strong> — Toà Đồng Kiến Phát, 90 Đường 77, P. Tân Quy, Quận 7, TP.HCM · Hotline/Zalo: <a href="https://zalo.me/0333870846" class="text-[#f7b77a] font-bold">0333.870.846</a></p>
+    <p class="mt-1"><a href="index.html" class="underline hover:text-[#f7b77a]">Trang chủ danh mục 60+ mẫu gấu</a> · <a href="https://maps.app.goo.gl/eLYNVKUNGd8gYN2K9" target="_blank" class="underline hover:text-[#f7b77a]">Chỉ đường Google Maps</a></p>
   </footer>
 
   <script>
