@@ -3022,11 +3022,13 @@
       if (typeof window.updateMascotThemeHat === 'function') {
         window.updateMascotThemeHat(!isSakura);
       }
-      if (typeof buildSakuraSprites === 'function' && sakuraBackCtx) {
-        buildSakuraSprites();
-      }
-      if (typeof positionTreeHotspotSafely === 'function') {
-        positionTreeHotspotSafely();
+      if (window._pastelEnginesReady) {
+        if (typeof buildSakuraSprites === 'function') {
+          buildSakuraSprites();
+        }
+        if (typeof positionTreeHotspotSafely === 'function') {
+          positionTreeHotspotSafely();
+        }
       }
     }
 
@@ -3037,6 +3039,7 @@
     function startAppEngines() {
       applySiteTheme(siteTheme);
       initAllPastelEffects();
+      window._pastelEnginesReady = true;
       // Hoãn tải mô hình 3D mascot 1.1s để ưu tiên render Hero & 3 hàng sản phẩm đầu tiên mượt mà
       setTimeout(() => {
         initPenguinMascot();
@@ -3046,7 +3049,7 @@
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', startAppEngines);
     } else {
-      startAppEngines();
+      setTimeout(startAppEngines, 0);
     }
   
     // =========================================================
