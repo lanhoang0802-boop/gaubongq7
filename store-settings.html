@@ -257,7 +257,8 @@
         <button type="button" onclick="setListFilter('all', this)" class="status-filter-btn px-3 py-1.5 rounded-full bg-rose-600 text-white shadow-xs cursor-pointer">Tất cả</button>
         <button type="button" onclick="setListFilter('in', this)" class="status-filter-btn px-3 py-1.5 rounded-full bg-white text-slate-700 border border-slate-200 hover:bg-emerald-50 cursor-pointer">🟢 Có sẵn (<span id="cntIn">0</span>)</button>
         <button type="button" onclick="setListFilter('preorder', this)" class="status-filter-btn px-3 py-1.5 rounded-full bg-white text-violet-700 border border-violet-200 hover:bg-violet-50 cursor-pointer">📦 Pre-Order (<span id="cntPre">0</span>)</button>
-        <button type="button" onclick="setListFilter('out', this)" class="status-filter-btn px-3 py-1.5 rounded-full bg-white text-rose-700 border border-rose-200 hover:bg-rose-50 cursor-pointer">🔴 Hết hàng (<span id="cntOut">0</span>)</button>
+        <button type="button" onclick="setListFilter('bigsize', this)" class="status-filter-btn px-3 py-1.5 rounded-full bg-white text-rose-700 border border-rose-200 hover:bg-rose-50 cursor-pointer">🧸 Big Size 90cm+ (<span id="cntBig">0</span>)</button>
+        <button type="button" onclick="setListFilter('out', this)" class="status-filter-btn px-3 py-1.5 rounded-full bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 cursor-pointer">🔴 Hết hàng (<span id="cntOut">0</span>)</button>
       </div>
     </div>
 
@@ -288,6 +289,7 @@
             <option value="sanrio|Sanrio Dễ Thương">Sanrio Dễ Thương</option>
             <option value="jellycat|Jellycat Style">Jellycat Style</option>
             <option value="thu-cung|Thú Ngộ Nghĩnh">Thú Ngộ Nghĩnh</option>
+            <option value="big-size|Gấu Big Size (90cm+)">🧸 Gấu Big Size (90cm+)</option>
             <option value="pre-order|Gấu Pre-Order">📦 Gấu Pre-Order (Đặt trước)</option>
           </select>
         </div>
@@ -612,6 +614,29 @@
       products.sort((a, b) => score(a.id) - score(b.id));
       saveConfig();
       renderList();
+    }
+
+    function isProductBigSize(p) {
+      if (!p) return false;
+      const cat = String(p.catId || '').toLowerCase();
+      if (cat === 'big-size' || cat === 'bigsize') return true;
+      let maxCm = 0;
+      const texts = [...(p.sizes || []).map(s => s.name || ''), p.name || '', p.sheetBadge || '', config.badges[p.id] || ''];
+      texts.forEach(txt => {
+        const s = String(txt).toLowerCase();
+        for (const m of s.matchAll(/(\d+(?:[.,]\d+)?)\s*m(?:\s*(\d+))?(?![a-zA-ZÀ-ỹ])/g)) {
+          let cmVal = Math.round(parseFloat(m[1].replace(',', '.')) * 100);
+          if (m[2]) cmVal += (m[2].length === 1 ? parseInt(m[2], 10) * 10 : parseInt(m[2], 10));
+          if (cmVal > maxCm && cmVal <= 250) maxCm = cmVal;
+        }
+        for (const c of s.matchAll(/(\d+)\s*cm/g)) {
+          const val = parseInt(c[1], 10);
+          if (val > maxCm && val <= 250) maxCm = val;
+        }
+      });
+      if (maxCm >= 90) return true;
+      const badgeStr = `${p.sheetBadge || ''} ${config.badges[p.id] || ''}`.toLowerCase();
+      return badgeStr.includes('big size') || badgeStr.includes('bigsize');
     }
 
     function getProductState(p) {
@@ -1086,15 +1111,17 @@
       const q = (document.getElementById('filterInput').value || '').toLowerCase().trim();
       const container = document.getElementById('productSettingsList');
 
-      let cntIn = 0, cntPre = 0, cntOut = 0;
+      let cntIn = 0, cntPre = 0, cntBig = 0, cntOut = 0;
       products.forEach(p => {
         const st = getProductState(p);
+        if (!st.isOut && isProductBigSize(p)) cntBig++;
         if (st.isOut) cntOut++;
         else if (st.isPreOrder) cntPre++;
         else cntIn++;
       });
       const elIn = document.getElementById('cntIn'); if (elIn) elIn.textContent = cntIn;
       const elPre = document.getElementById('cntPre'); if (elPre) elPre.textContent = cntPre;
+      const elBig = document.getElementById('cntBig'); if (elBig) elBig.textContent = cntBig;
       const elOut = document.getElementById('cntOut'); if (elOut) elOut.textContent = cntOut;
 
       const filtered = products.map((p, idx) => ({ p, idx })).filter(({ p }) => {
@@ -1102,6 +1129,7 @@
         if (!matchQ) return false;
         const st = getProductState(p);
         if (listFilterMode === 'preorder') return st.isPreOrder && !st.isOut;
+        if (listFilterMode === 'bigsize') return !st.isOut && isProductBigSize(p);
         if (listFilterMode === 'out') return st.isOut;
         if (listFilterMode === 'in') return !st.isOut && !st.isPreOrder;
         return true;
@@ -1110,6 +1138,7 @@
       container.innerHTML = filtered.map(({ p, idx }) => {
         const activeBadge = config.badges[p.id] || '';
         const { isOut, isPreOrder } = getProductState(p);
+        const isBig = isProductBigSize(p);
         return `
           <div data-id="${p.id}" class="drag-row glass-card rounded-2xl p-3 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 select-none ${isPreOrder ? 'ring-2 ring-violet-300/80 bg-violet-50/30' : activeBadge ? 'ring-2 ring-rose-300/80 bg-rose-50/30' : ''} ${isOut ? 'opacity-70 bg-slate-50/90' : ''}">
             <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
@@ -1121,6 +1150,7 @@
                 <div class="text-[11px] text-slate-500 flex items-center gap-2 flex-wrap">
                   <span>${p.id}</span> · <span>${p.category}</span>
                   ${isPreOrder ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-violet-600 text-white">📦 PRE-ORDER</span>` : ''}
+                  ${isBig ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-100 text-rose-700 border border-rose-200">🧸 BIG SIZE 90cm+</span>` : ''}
                   ${activeBadge ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-600 text-white">${activeBadge}</span>` : ''}
                 </div>
               </div>

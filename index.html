@@ -6,7 +6,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <meta name="gbq7-ver" content="v2026.12.03-02" />
+  <meta name="gbq7-ver" content="v2026.12.03-03" />
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -994,6 +994,9 @@
         <button id="chipPreOrder" onclick="filterCategory('pre-order', this)" class="filter-chip neu-pastel-pill marshmallow-btn shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-m3-lg text-xs font-semibold bg-violet-50 text-violet-800 border border-violet-200 hover:bg-violet-100 transition-colors whitespace-nowrap">
           📦 Pre-Order <span id="preOrderChipCount" class="hidden px-1.5 py-0.5 rounded-full text-[10px] font-extrabold bg-violet-600 text-white leading-none">0</span>
         </button>
+        <button id="chipBigSize" onclick="filterCategory('big-size', this)" class="filter-chip neu-pastel-pill marshmallow-btn shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-m3-lg text-xs font-semibold bg-rose-50 text-rose-800 border border-rose-200 hover:bg-rose-100 transition-colors whitespace-nowrap">
+          🧸 Big Size 90cm+ <span id="bigSizeChipCount" class="hidden px-1.5 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-600 text-white leading-none">0</span>
+        </button>
       </div>
     </div>
 
@@ -1011,7 +1014,7 @@
             📦 Mẫu Pre-Order <span id="qfPreOrderCount" class="text-[10px] opacity-80"></span>
           </button>
           <button type="button" data-qfilter="bigsize" onclick="setQuickFilter('bigsize', this)" class="qfilter-chip shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-m3-full text-xs font-semibold bg-rose-50 text-rose-800 border border-rose-200 hover:bg-rose-100 transition-all cursor-pointer whitespace-nowrap">
-            🧸 Mẫu Big Size <span id="qfBigSizeCount" class="text-[10px] opacity-80"></span>
+            🧸 Big Size 90cm+ <span id="qfBigSizeCount" class="text-[10px] opacity-80"></span>
           </button>
         </div>
       </div>
@@ -1065,6 +1068,31 @@
 
       <!-- Pre-Order Grid -->
       <div id="preOrderGrid" class="w-full grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6 min-w-0">
+        <!-- Rendered dynamically via JavaScript -->
+      </div>
+    </section>
+
+    <!-- Big Size Section: Tự động tổng hợp tất cả mẫu >= 90cm vào mục Big Size -->
+    <section id="bigSizeSection" class="hidden mt-10 sm:mt-14 pt-8 sm:pt-10 border-t border-rose-200/70 min-w-0">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-rose-100 text-rose-700 flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-xl">straighten</span>
+          </div>
+          <div>
+            <h2 class="font-cute text-xl font-bold text-m3-on-surface flex items-center gap-2 flex-wrap">
+              Mẫu Gấu Bông Big Size <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 border border-rose-200">Từ 90cm trở lên</span>
+            </h2>
+            <p class="text-xs text-m3-on-surface-variant font-medium">Các bé gấu bông cỡ đại từ 90cm – 1m2+ ôm cực đã, tự động tổng hợp từ toàn bộ danh mục (kể cả hàng có sẵn &amp; Pre-Order).</p>
+          </div>
+        </div>
+        <span id="bigSizeCount" class="text-xs font-bold text-rose-800 bg-rose-50 border border-rose-200 px-3 py-1 rounded-full self-start sm:self-auto">
+          0 mẫu
+        </span>
+      </div>
+
+      <!-- Big Size Grid -->
+      <div id="bigSizeGrid" class="w-full grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6 min-w-0">
         <!-- Rendered dynamically via JavaScript -->
       </div>
     </section>
@@ -1310,7 +1338,7 @@
       </div>
       <div class="pt-6 border-t border-m3-outline-variant/30 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-m3-outline">
         <span>© 2026 Gấu Bông Q7 (gaubongquan7.com). Thiết kế chuẩn Google Material 3. Báo giá trực tiếp qua Zalo / Fanpage.</span>
-        <span id="siteVersionBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-m3-surface-container text-[11px] font-mono font-bold text-m3-on-surface-variant border border-m3-outline-variant/40">v2026.12.03-02</span>
+        <span id="siteVersionBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-m3-surface-container text-[11px] font-mono font-bold text-m3-on-surface-variant border border-m3-outline-variant/40">v2026.12.03-03</span>
       </div>
     </div>
   </footer>
@@ -1464,9 +1492,12 @@
     }
 
     function isProductBigSize(p) {
-      if (getProductSizeMaxCm(p) >= 60) return true;
-      const meta = `${p.name || ''} ${p.badge || ''} ${p.featuredBadge || ''}`.toLowerCase();
-      return meta.includes('siêu to') || meta.includes('big size') || meta.includes('bigsize') || meta.includes('khổng lồ');
+      if (!p) return false;
+      const cat = String(p.category || '').toLowerCase();
+      if (cat === 'big-size' || cat === 'bigsize') return true;
+      if (getProductSizeMaxCm(p) >= 90) return true;
+      const badgeMeta = `${p.badge || ''} ${p.featuredBadge || ''}`.toLowerCase();
+      return badgeMeta.includes('big size') || badgeMeta.includes('bigsize');
     }
 
     function getProductSortPrices(p) {
@@ -1826,6 +1857,11 @@
         preChipCountEl.innerText = preTotal;
         preChipCountEl.classList.toggle('hidden', preTotal === 0);
       }
+      const bigChipCountEl = document.getElementById('bigSizeChipCount');
+      if (bigChipCountEl) {
+        bigChipCountEl.innerText = bigTotal;
+        bigChipCountEl.classList.toggle('hidden', bigTotal === 0);
+      }
       const qfReadyEl = document.getElementById('qfReadyCount');
       if (qfReadyEl) qfReadyEl.innerText = `(${readyTotal})`;
       const qfPreEl = document.getElementById('qfPreOrderCount');
@@ -1894,6 +1930,7 @@
       tabModels.className = "tab-inactive marshmallow-btn px-3.5 sm:px-5 py-2 rounded-m3-full text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer";
       productGrid.classList.add('hidden');
       const preSec = document.getElementById('preOrderSection'); if(preSec) preSec.classList.add('hidden');
+      const bigSec = document.getElementById('bigSizeSection'); if(bigSec) bigSec.classList.add('hidden');
       const oos = document.getElementById('outOfStockSection'); if(oos) oos.classList.add('hidden');
       photosGrid.classList.remove('hidden');
       photosGrid.classList.remove('animate-m3-fade');
@@ -2035,6 +2072,9 @@
       const preOrderSection = document.getElementById('preOrderSection');
       const preOrderGrid = document.getElementById('preOrderGrid');
       const preOrderCount = document.getElementById('preOrderCount');
+      const bigSizeSection = document.getElementById('bigSizeSection');
+      const bigSizeGrid = document.getElementById('bigSizeGrid');
+      const bigSizeCount = document.getElementById('bigSizeCount');
       const outOfStockSection = document.getElementById('outOfStockSection');
       const outOfStockGrid = document.getElementById('outOfStockGrid');
       const outOfStockCount = document.getElementById('outOfStockCount');
@@ -2042,11 +2082,16 @@
       
       grid.innerHTML = '';
       if (preOrderGrid) preOrderGrid.innerHTML = '';
+      if (bigSizeGrid) bigSizeGrid.innerHTML = '';
       if (outOfStockGrid) outOfStockGrid.innerHTML = '';
 
       const filtered = allProducts.filter(p => {
         const matchCategory = (currentCategory === 'all')
-          || (currentCategory === 'pre-order' ? p.isPreOrder : (p.category === currentCategory));
+          || (currentCategory === 'pre-order'
+            ? p.isPreOrder
+            : currentCategory === 'big-size'
+              ? isProductBigSize(p)
+              : (p.category === currentCategory));
         const matchSearch = p.name.toLowerCase().includes(searchQuery.toLowerCase()) || 
                             p.description.toLowerCase().includes(searchQuery.toLowerCase());
         let matchQuick = true;
@@ -2059,15 +2104,17 @@
       if (filtered.length === 0) {
         emptyState.classList.remove('hidden');
         if (preOrderSection) preOrderSection.classList.add('hidden');
+        if (bigSizeSection) bigSizeSection.classList.add('hidden');
         if (outOfStockSection) outOfStockSection.classList.add('hidden');
         return;
       } else {
         emptyState.classList.add('hidden');
       }
 
-      // Tách sản phẩm Có sẵn, Pre-Order và Tạm hết hàng, sau đó áp dụng Sắp xếp (Sort)
-      const isDirectGridMode = (currentCategory === 'pre-order') || (currentQuickFilter === 'preorder') || (currentQuickFilter === 'bigsize');
+      // Tách sản phẩm Có sẵn, Pre-Order, Big Size (>= 90cm) và Tạm hết hàng, sau đó áp dụng Sắp xếp (Sort)
+      const isDirectGridMode = (currentCategory === 'pre-order') || (currentCategory === 'big-size') || (currentQuickFilter === 'preorder') || (currentQuickFilter === 'bigsize');
       const preOrderList = sortProductList(filtered.filter(p => p.isPreOrder && !p.isOutOfStock));
+      const bigSizeList = sortProductList(filtered.filter(p => !p.isOutOfStock && isProductBigSize(p)));
       const outOfStockList = sortProductList(filtered.filter(p => p.isOutOfStock));
       const inStockList = isDirectGridMode
         ? sortProductList(filtered.filter(p => !p.isOutOfStock))
@@ -2088,6 +2135,19 @@
           });
         } else {
           preOrderSection.classList.add('hidden');
+        }
+      }
+
+      // 3. Render mục riêng Big Size >= 90cm (hiển thị khi xem Tất cả hoặc không lọc riêng Big Size / Pre-Order / Ready)
+      if (bigSizeSection && bigSizeGrid) {
+        if (!isDirectGridMode && currentQuickFilter === 'all' && bigSizeList.length > 0 && currentView === 'models') {
+          bigSizeSection.classList.remove('hidden');
+          if (bigSizeCount) bigSizeCount.innerText = `${bigSizeList.length} mẫu`;
+          bigSizeList.forEach(p => {
+            bigSizeGrid.appendChild(createProductCardElement(p));
+          });
+        } else {
+          bigSizeSection.classList.add('hidden');
         }
       }
 
@@ -2211,8 +2271,17 @@
         currentQuickFilter = mode;
       }
       if (currentQuickFilter === 'preorder' && currentCategory !== 'all' && currentCategory !== 'pre-order') {
-        const hasPreInCat = allProducts.some(p => p.category === currentCategory && p.isPreOrder);
+        const hasPreInCat = allProducts.some(p => (currentCategory === 'big-size' ? isProductBigSize(p) : p.category === currentCategory) && p.isPreOrder);
         if (!hasPreInCat) {
+          currentCategory = 'all';
+          document.querySelectorAll('.filter-chip').forEach(b => b.classList.remove('chip-active'));
+          const firstChip = document.querySelector('.filter-chip');
+          if (firstChip) firstChip.classList.add('chip-active');
+        }
+      }
+      if (currentQuickFilter === 'bigsize' && currentCategory !== 'all' && currentCategory !== 'big-size') {
+        const hasBigInCat = allProducts.some(p => (currentCategory === 'pre-order' ? p.isPreOrder : p.category === currentCategory) && isProductBigSize(p) && !p.isOutOfStock);
+        if (!hasBigInCat) {
           currentCategory = 'all';
           document.querySelectorAll('.filter-chip').forEach(b => b.classList.remove('chip-active'));
           const firstChip = document.querySelector('.filter-chip');
@@ -2242,8 +2311,14 @@
         currentQuickFilter = 'all';
         updateQuickFilterUI('all');
       } else if (cat !== 'all' && cat !== 'pre-order' && currentQuickFilter === 'preorder') {
-        const hasPreInCat = allProducts.some(p => p.category === cat && p.isPreOrder);
+        const hasPreInCat = allProducts.some(p => (cat === 'big-size' ? isProductBigSize(p) : p.category === cat) && p.isPreOrder);
         if (!hasPreInCat) {
+          currentQuickFilter = 'all';
+          updateQuickFilterUI('all');
+        }
+      } else if (cat !== 'all' && cat !== 'big-size' && currentQuickFilter === 'bigsize') {
+        const hasBigInCat = allProducts.some(p => (cat === 'pre-order' ? p.isPreOrder : p.category === cat) && isProductBigSize(p) && !p.isOutOfStock);
+        if (!hasBigInCat) {
           currentQuickFilter = 'all';
           updateQuickFilterUI('all');
         }
