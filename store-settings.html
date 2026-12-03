@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <meta name="gbq7-ver" content="v2026.12.03-04" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Quản Lý Cửa Hàng Trực Tuyến - Gấu Bông Q7</title>
@@ -1348,6 +1352,39 @@
     window.addEventListener('resize', renderWmPreview);
 
     init();
+
+    // Tự động làm mới trang quản lý khi có bản cập nhật mới (chỉ reload khi không đang mở popup chỉnh sửa)
+    (function initManagerAutoRefresh() {
+      const localVerMeta = document.querySelector('meta[name="gbq7-ver"]');
+      const localVer = localVerMeta ? localVerMeta.getAttribute('content') : '';
+      let lastCheck = 0;
+
+      async function checkMgrUpdate() {
+        const editorModal = document.getElementById('editorModal');
+        if (editorModal && !editorModal.classList.contains('hidden')) return;
+        const now = Date.now();
+        if (now - lastCheck < 5000) return;
+        lastCheck = now;
+        try {
+          const res = await fetch(window.location.pathname + '?_chk=' + now, { method: 'GET', cache: 'no-store' });
+          if (!res.ok) return;
+          const headText = (await res.text()).slice(0, 1500);
+          const m = headText.match(/<meta\s+name=["']gbq7-ver["']\s+content=["']([^"']+)["']/i);
+          const remoteVer = m ? m[1] : '';
+          if (remoteVer && localVer && remoteVer !== localVer) {
+            if (sessionStorage.getItem('gbq7_mgr_reloaded_ver') !== remoteVer) {
+              sessionStorage.setItem('gbq7_mgr_reloaded_ver', remoteVer);
+              window.location.reload();
+            }
+          }
+        } catch {}
+      }
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') checkMgrUpdate();
+      });
+      window.addEventListener('focus', checkMgrUpdate);
+    })();
   </script>
 </body>
 </html>
