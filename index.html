@@ -6,7 +6,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <meta name="gbq7-ver" content="v2026.12.03-01" />
+  <meta name="gbq7-ver" content="v2026.12.03-02" />
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -997,6 +997,38 @@
       </div>
     </div>
 
+    <!-- Quick Status/Size Filter & Price Sort Controls (Active in Models View) -->
+    <div id="sortFilterBar" class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pt-0.5 min-w-0">
+      <div class="w-full sm:w-auto min-w-0 overflow-hidden">
+        <div id="quickFilterPills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 w-full">
+          <button type="button" data-qfilter="all" onclick="setQuickFilter('all', this)" class="qfilter-chip shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-m3-full text-xs font-bold bg-m3-primary text-white shadow-xs transition-all cursor-pointer whitespace-nowrap">
+            ✨ Tất cả
+          </button>
+          <button type="button" data-qfilter="ready" onclick="setQuickFilter('ready', this)" class="qfilter-chip shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-m3-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 transition-all cursor-pointer whitespace-nowrap">
+            🟢 Mẫu sẵn <span id="qfReadyCount" class="text-[10px] opacity-80"></span>
+          </button>
+          <button type="button" data-qfilter="preorder" onclick="setQuickFilter('preorder', this)" class="qfilter-chip shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-m3-full text-xs font-semibold bg-violet-50 text-violet-800 border border-violet-200 hover:bg-violet-100 transition-all cursor-pointer whitespace-nowrap">
+            📦 Mẫu Pre-Order <span id="qfPreOrderCount" class="text-[10px] opacity-80"></span>
+          </button>
+          <button type="button" data-qfilter="bigsize" onclick="setQuickFilter('bigsize', this)" class="qfilter-chip shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-m3-full text-xs font-semibold bg-rose-50 text-rose-800 border border-rose-200 hover:bg-rose-100 transition-all cursor-pointer whitespace-nowrap">
+            🧸 Mẫu Big Size <span id="qfBigSizeCount" class="text-[10px] opacity-80"></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0 self-end sm:self-auto">
+        <label for="sortSelect" class="text-[11px] font-bold text-m3-on-surface-variant flex items-center gap-1 whitespace-nowrap">
+          <span class="material-symbols-outlined text-base text-m3-primary">swap_vert</span>
+          <span class="hidden sm:inline">Sắp xếp:</span>
+        </label>
+        <select id="sortSelect" onchange="setSortOrder(this.value)" class="px-3.5 py-1.5 rounded-m3-full bg-m3-surface-container border border-m3-outline-variant/50 text-xs font-bold text-m3-on-surface focus:outline-none focus:ring-2 focus:ring-m3-primary cursor-pointer">
+          <option value="default">Mặc định của Shop</option>
+          <option value="price-desc">Giá: Cao → Thấp</option>
+          <option value="price-asc">Giá: Thấp → Cao</option>
+        </select>
+      </div>
+    </div>
+
   </section>
 
   <!-- Product Catalog Grid / Full Gallery Grid -->
@@ -1278,7 +1310,7 @@
       </div>
       <div class="pt-6 border-t border-m3-outline-variant/30 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-m3-outline">
         <span>© 2026 Gấu Bông Q7 (gaubongquan7.com). Thiết kế chuẩn Google Material 3. Báo giá trực tiếp qua Zalo / Fanpage.</span>
-        <span id="siteVersionBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-m3-surface-container text-[11px] font-mono font-bold text-m3-on-surface-variant border border-m3-outline-variant/40">v2026.12.03-01</span>
+        <span id="siteVersionBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-m3-surface-container text-[11px] font-mono font-bold text-m3-on-surface-variant border border-m3-outline-variant/40">v2026.12.03-02</span>
       </div>
     </div>
   </footer>
@@ -1396,9 +1428,75 @@
   <script>
     let allProducts = [];
     let currentCategory = 'all';
+    let currentQuickFilter = 'all'; // 'all' | 'ready' | 'preorder' | 'bigsize'
+    let currentSort = 'default';    // 'default' | 'price-desc' | 'price-asc'
     let searchQuery = '';
     let selectedSize = '';
     let currentView = 'models'; // 'models' or 'photos'
+
+    function getProductSizeMaxCm(p) {
+      let maxCm = 0;
+      const texts = [
+        ...(p.sizesData || []).map(s => s.name || ''),
+        ...(p.sizes || []),
+        p.name || '',
+        p.badge || ''
+      ];
+      texts.forEach(txt => {
+        const s = String(txt).toLowerCase();
+        const mMatches = s.matchAll(/(\d+(?:[.,]\d+)?)\s*m(?:\s*(\d+))?(?![a-zA-ZÀ-ỹ])/g);
+        for (const m of mMatches) {
+          const wholeM = parseFloat(m[1].replace(',', '.'));
+          let cmVal = Math.round(wholeM * 100);
+          if (m[2]) {
+            const extra = parseInt(m[2], 10);
+            cmVal += (m[2].length === 1 ? extra * 10 : extra);
+          }
+          if (cmVal > maxCm && cmVal <= 250) maxCm = cmVal;
+        }
+        const cmMatches = s.matchAll(/(\d+)\s*cm/g);
+        for (const c of cmMatches) {
+          const val = parseInt(c[1], 10);
+          if (val > maxCm && val <= 250) maxCm = val;
+        }
+      });
+      return maxCm;
+    }
+
+    function isProductBigSize(p) {
+      if (getProductSizeMaxCm(p) >= 60) return true;
+      const meta = `${p.name || ''} ${p.badge || ''} ${p.featuredBadge || ''}`.toLowerCase();
+      return meta.includes('siêu to') || meta.includes('big size') || meta.includes('bigsize') || meta.includes('khổng lồ');
+    }
+
+    function getProductSortPrices(p) {
+      if (!p || !p.show_price) return null;
+      const vals = (p.sizesData || []).map(s => {
+        if (!s.price) return null;
+        const num = parseInt(String(s.price).replace(/[^0-9]/g, ''), 10);
+        return (!isNaN(num) && num > 0) ? num : null;
+      }).filter(v => v !== null);
+      if (vals.length === 0 && p.price) {
+        const num = parseInt(String(p.price).replace(/[^0-9]/g, ''), 10);
+        if (!isNaN(num) && num > 0) vals.push(num);
+      }
+      if (vals.length === 0) return null;
+      return { min: Math.min(...vals), max: Math.max(...vals) };
+    }
+
+    function sortProductList(list) {
+      if (currentSort === 'default') return list;
+      return [...list].sort((a, b) => {
+        const pa = getProductSortPrices(a);
+        const pb = getProductSortPrices(b);
+        if (!pa && !pb) return 0;
+        if (!pa) return 1;
+        if (!pb) return -1;
+        if (currentSort === 'price-asc') return pa.min - pb.min;
+        if (currentSort === 'price-desc') return pb.max - pa.max;
+        return 0;
+      });
+    }
 
     // Extract all 50 photos list from products
     let allPhotosList = [];
@@ -1717,14 +1815,23 @@
         });
       }
 
-      // Cập nhật số lượng mẫu & đếm số mẫu Pre-Order trên thanh chip
+      // Cập nhật số lượng mẫu & đếm số mẫu cho các nút lọc nhanh
       document.getElementById('modelCount').innerText = allProducts.length;
+      const preTotal = allProducts.filter(p => p.isPreOrder && !p.isOutOfStock).length;
+      const readyTotal = allProducts.filter(p => !p.isOutOfStock && !p.isPreOrder).length;
+      const bigTotal = allProducts.filter(p => !p.isOutOfStock && isProductBigSize(p)).length;
+
       const preChipCountEl = document.getElementById('preOrderChipCount');
       if (preChipCountEl) {
-        const preTotal = allProducts.filter(p => p.isPreOrder && !p.isOutOfStock).length;
         preChipCountEl.innerText = preTotal;
         preChipCountEl.classList.toggle('hidden', preTotal === 0);
       }
+      const qfReadyEl = document.getElementById('qfReadyCount');
+      if (qfReadyEl) qfReadyEl.innerText = `(${readyTotal})`;
+      const qfPreEl = document.getElementById('qfPreOrderCount');
+      if (qfPreEl) qfPreEl.innerText = `(${preTotal})`;
+      const qfBigEl = document.getElementById('qfBigSizeCount');
+      if (qfBigEl) qfBigEl.innerText = `(${bigTotal})`;
 
       // Xây dựng danh sách ảnh thực tế tự động từ toàn bộ sản phẩm
       allPhotosList = [];
@@ -1769,6 +1876,7 @@
       const productGrid = document.getElementById('productGrid');
       const photosGrid = document.getElementById('photosGrid');
       const categoryChipsBar = document.getElementById('categoryChipsBar');
+      const sortFilterBar = document.getElementById('sortFilterBar');
 
           if (view === 'models') {
       tabModels.className = "tab-active marshmallow-btn px-3.5 sm:px-5 py-2 rounded-m3-full text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer";
@@ -1779,6 +1887,7 @@
       productGrid.classList.add('animate-m3-fade');
       photosGrid.classList.add('hidden');
       categoryChipsBar.classList.remove('hidden');
+      if (sortFilterBar) sortFilterBar.classList.remove('hidden');
       renderProducts();
     } else {
       tabAllPhotos.className = "tab-active marshmallow-btn px-3.5 sm:px-5 py-2 rounded-m3-full text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer";
@@ -1791,6 +1900,7 @@
       void photosGrid.offsetWidth;
       photosGrid.classList.add('animate-m3-fade');
       categoryChipsBar.classList.add('hidden');
+      if (sortFilterBar) sortFilterBar.classList.add('hidden');
       renderPhotosGrid();
     }
     }
@@ -1939,7 +2049,11 @@
           || (currentCategory === 'pre-order' ? p.isPreOrder : (p.category === currentCategory));
         const matchSearch = p.name.toLowerCase().includes(searchQuery.toLowerCase()) || 
                             p.description.toLowerCase().includes(searchQuery.toLowerCase());
-        return matchCategory && matchSearch;
+        let matchQuick = true;
+        if (currentQuickFilter === 'ready') matchQuick = !p.isOutOfStock && !p.isPreOrder;
+        else if (currentQuickFilter === 'preorder') matchQuick = !!p.isPreOrder && !p.isOutOfStock;
+        else if (currentQuickFilter === 'bigsize') matchQuick = !p.isOutOfStock && isProductBigSize(p);
+        return matchCategory && matchSearch && matchQuick;
       });
 
       if (filtered.length === 0) {
@@ -1951,21 +2065,22 @@
         emptyState.classList.add('hidden');
       }
 
-      // Tách sản phẩm Có sẵn, Pre-Order và Tạm hết hàng
-      const preOrderList = filtered.filter(p => p.isPreOrder && !p.isOutOfStock);
-      const outOfStockList = filtered.filter(p => p.isOutOfStock);
-      const inStockList = (currentCategory === 'pre-order')
-        ? preOrderList
-        : filtered.filter(p => !p.isOutOfStock && !p.isPreOrder);
+      // Tách sản phẩm Có sẵn, Pre-Order và Tạm hết hàng, sau đó áp dụng Sắp xếp (Sort)
+      const isDirectGridMode = (currentCategory === 'pre-order') || (currentQuickFilter === 'preorder') || (currentQuickFilter === 'bigsize');
+      const preOrderList = sortProductList(filtered.filter(p => p.isPreOrder && !p.isOutOfStock));
+      const outOfStockList = sortProductList(filtered.filter(p => p.isOutOfStock));
+      const inStockList = isDirectGridMode
+        ? sortProductList(filtered.filter(p => !p.isOutOfStock))
+        : sortProductList(filtered.filter(p => !p.isOutOfStock && !p.isPreOrder));
 
       // 1. Render lưới chính (#productGrid)
       inStockList.forEach(p => {
         grid.appendChild(createProductCardElement(p));
       });
 
-      // 2. Render mục riêng Pre-Order (ẩn khi đang bấm trực tiếp chip Pre-Order để tránh lặp)
+      // 2. Render mục riêng Pre-Order (ẩn khi đang lọc trực tiếp Pre-Order hoặc Big Size để tránh lặp)
       if (preOrderSection && preOrderGrid) {
-        if (currentCategory !== 'pre-order' && preOrderList.length > 0 && currentView === 'models') {
+        if (!isDirectGridMode && preOrderList.length > 0 && currentView === 'models') {
           preOrderSection.classList.remove('hidden');
           if (preOrderCount) preOrderCount.innerText = `${preOrderList.length} mẫu`;
           preOrderList.forEach(p => {
@@ -2073,10 +2188,66 @@
       document.getElementById('photoPreviewModal').classList.add('hidden');
     }
 
+    function updateQuickFilterUI(activeMode) {
+      document.querySelectorAll('.qfilter-chip').forEach(b => {
+        const mode = b.getAttribute('data-qfilter');
+        const isActive = (mode === activeMode);
+        if (mode === 'all') {
+          b.className = `qfilter-chip shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-m3-full text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${isActive ? 'bg-m3-primary text-white shadow-xs' : 'bg-m3-surface-container text-m3-on-surface border border-m3-outline-variant/50 hover:bg-m3-surface-container-high'}`;
+        } else if (mode === 'ready') {
+          b.className = `qfilter-chip shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-m3-full text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${isActive ? 'bg-emerald-600 text-white shadow-xs border border-emerald-600' : 'bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100'}`;
+        } else if (mode === 'preorder') {
+          b.className = `qfilter-chip shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-m3-full text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${isActive ? 'bg-violet-600 text-white shadow-xs border border-violet-600' : 'bg-violet-50 text-violet-800 border border-violet-200 hover:bg-violet-100'}`;
+        } else if (mode === 'bigsize') {
+          b.className = `qfilter-chip shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-m3-full text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${isActive ? 'bg-rose-600 text-white shadow-xs border border-rose-600' : 'bg-rose-50 text-rose-800 border border-rose-200 hover:bg-rose-100'}`;
+        }
+      });
+    }
+
+    function setQuickFilter(mode, btn) {
+      if (mode !== 'all' && currentQuickFilter === mode) {
+        currentQuickFilter = 'all';
+      } else {
+        currentQuickFilter = mode;
+      }
+      if (currentQuickFilter === 'preorder' && currentCategory !== 'all' && currentCategory !== 'pre-order') {
+        const hasPreInCat = allProducts.some(p => p.category === currentCategory && p.isPreOrder);
+        if (!hasPreInCat) {
+          currentCategory = 'all';
+          document.querySelectorAll('.filter-chip').forEach(b => b.classList.remove('chip-active'));
+          const firstChip = document.querySelector('.filter-chip');
+          if (firstChip) firstChip.classList.add('chip-active');
+        }
+      }
+      if (currentQuickFilter === 'ready' && currentCategory === 'pre-order') {
+        currentCategory = 'all';
+        document.querySelectorAll('.filter-chip').forEach(b => b.classList.remove('chip-active'));
+        const firstChip = document.querySelector('.filter-chip');
+        if (firstChip) firstChip.classList.add('chip-active');
+      }
+      updateQuickFilterUI(currentQuickFilter);
+      renderProducts();
+    }
+
+    function setSortOrder(val) {
+      currentSort = val || 'default';
+      renderProducts();
+    }
+
     function filterCategory(cat, btn) {
       currentCategory = cat;
       document.querySelectorAll('.filter-chip').forEach(b => b.classList.remove('chip-active'));
-      btn.classList.add('chip-active');
+      if (btn) btn.classList.add('chip-active');
+      if (cat === 'pre-order' && currentQuickFilter === 'ready') {
+        currentQuickFilter = 'all';
+        updateQuickFilterUI('all');
+      } else if (cat !== 'all' && cat !== 'pre-order' && currentQuickFilter === 'preorder') {
+        const hasPreInCat = allProducts.some(p => p.category === cat && p.isPreOrder);
+        if (!hasPreInCat) {
+          currentQuickFilter = 'all';
+          updateQuickFilterUI('all');
+        }
+      }
       renderProducts();
     }
 
@@ -2111,6 +2282,11 @@
 
     function resetFilters() {
       clearSearchInput();
+      currentSort = 'default';
+      const sortEl = document.getElementById('sortSelect');
+      if (sortEl) sortEl.value = 'default';
+      currentQuickFilter = 'all';
+      updateQuickFilterUI('all');
       filterCategory('all', document.querySelector('.filter-chip'));
     }
 
