@@ -282,26 +282,50 @@
           <input id="edId" type="text" placeholder="VD: THU-CAPYBARA" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:ring-2 focus:ring-rose-300 focus:outline-none">
         </div>
         <div>
-          <label class="font-bold text-slate-700 block mb-1">Danh Mục</label>
-          <select id="edCategory" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:ring-2 focus:ring-rose-300 focus:outline-none">
-            <option value="bobova|Bobova Cao Cấp">Bobova Cao Cấp</option>
-            <option value="om-ngu|Gấu Ôm Ngủ">Gấu Ôm Ngủ</option>
-            <option value="sanrio|Sanrio Dễ Thương">Sanrio Dễ Thương</option>
-            <option value="jellycat|Jellycat Style">Jellycat Style</option>
-            <option value="thu-cung|Thú Ngộ Nghĩnh">Thú Ngộ Nghĩnh</option>
-            <option value="big-size|Gấu Big Size (90cm+)">🧸 Gấu Big Size (90cm+)</option>
-            <option value="pre-order|Gấu Pre-Order">📦 Gấu Pre-Order (Đặt trước)</option>
-          </select>
+          <label class="font-bold text-slate-700 block mb-1">Nhãn (Badge)</label>
+          <input id="edBadge" type="text" placeholder="BEST SELLER, NEW, MẪU MỚI..." class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:ring-2 focus:ring-rose-300 focus:outline-none">
         </div>
         <div class="sm:col-span-2">
           <label class="font-bold text-slate-700 block mb-1">Tên Sản Phẩm</label>
           <input id="edName" type="text" placeholder="Nhập tên mẫu gấu..." class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:ring-2 focus:ring-rose-300 focus:outline-none">
         </div>
-        <div>
-          <label class="font-bold text-slate-700 block mb-1">Nhãn (Badge)</label>
-          <input id="edBadge" type="text" placeholder="BEST SELLER, NEW, MẪU MỚI..." class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:ring-2 focus:ring-rose-300 focus:outline-none">
+        <div class="sm:col-span-2">
+          <div class="flex items-center justify-between mb-1.5">
+            <label class="font-bold text-slate-700">Danh Mục <span class="text-[11px] font-semibold text-rose-600">(Có thể chọn nhiều mục cùng lúc)</span></label>
+            <span id="edCatSelectedCount" class="text-[11px] font-bold text-slate-500">Đã chọn: 1</span>
+          </div>
+          <div id="edCategoryGroup" class="flex flex-wrap gap-2 p-2.5 rounded-2xl bg-rose-50/40 border border-rose-100">
+            <label class="cursor-pointer inline-flex items-center">
+              <input type="checkbox" class="ed-cat-cb sr-only peer" value="bobova|Bobova Cao Cấp" onchange="updateCatSelectedCount()">
+              <span class="px-3 py-1.5 rounded-full text-[11px] font-bold border border-slate-200 bg-white text-slate-700 peer-checked:bg-rose-600 peer-checked:text-white peer-checked:border-rose-600 peer-checked:shadow-xs transition-all">🐘 Bobova Cao Cấp</span>
+            </label>
+            <label class="cursor-pointer inline-flex items-center">
+              <input type="checkbox" class="ed-cat-cb sr-only peer" value="om-ngu|Gấu Ôm Ngủ" onchange="updateCatSelectedCount()">
+              <span class="px-3 py-1.5 rounded-full text-[11px] font-bold border border-slate-200 bg-white text-slate-700 peer-checked:bg-rose-600 peer-checked:text-white peer-checked:border-rose-600 peer-checked:shadow-xs transition-all">🛌 Gấu Ôm Ngủ</span>
+            </label>
+            <label class="cursor-pointer inline-flex items-center">
+              <input type="checkbox" class="ed-cat-cb sr-only peer" value="sanrio|Sanrio Dễ Thương" onchange="updateCatSelectedCount()">
+              <span class="px-3 py-1.5 rounded-full text-[11px] font-bold border border-slate-200 bg-white text-slate-700 peer-checked:bg-rose-600 peer-checked:text-white peer-checked:border-rose-600 peer-checked:shadow-xs transition-all">🎀 Sanrio Dễ Thương</span>
+            </label>
+            <label class="cursor-pointer inline-flex items-center">
+              <input type="checkbox" class="ed-cat-cb sr-only peer" value="jellycat|Jellycat Style" onchange="updateCatSelectedCount()">
+              <span class="px-3 py-1.5 rounded-full text-[11px] font-bold border border-slate-200 bg-white text-slate-700 peer-checked:bg-rose-600 peer-checked:text-white peer-checked:border-rose-600 peer-checked:shadow-xs transition-all">🦁 Jellycat Style</span>
+            </label>
+            <label class="cursor-pointer inline-flex items-center">
+              <input type="checkbox" class="ed-cat-cb sr-only peer" value="thu-cung|Thú Ngộ Nghĩnh" onchange="updateCatSelectedCount()">
+              <span class="px-3 py-1.5 rounded-full text-[11px] font-bold border border-slate-200 bg-white text-slate-700 peer-checked:bg-rose-600 peer-checked:text-white peer-checked:border-rose-600 peer-checked:shadow-xs transition-all">🐼 Thú Ngộ Nghĩnh</span>
+            </label>
+            <label class="cursor-pointer inline-flex items-center">
+              <input type="checkbox" class="ed-cat-cb sr-only peer" value="big-size|Gấu Big Size (90cm+)" onchange="updateCatSelectedCount()">
+              <span class="px-3 py-1.5 rounded-full text-[11px] font-bold border border-rose-200 bg-rose-50 text-rose-800 peer-checked:bg-rose-600 peer-checked:text-white peer-checked:border-rose-600 peer-checked:shadow-xs transition-all">🧸 Gấu Big Size (90cm+)</span>
+            </label>
+            <label class="cursor-pointer inline-flex items-center">
+              <input type="checkbox" class="ed-cat-cb sr-only peer" value="pre-order|Gấu Pre-Order" onchange="updateCatSelectedCount()">
+              <span class="px-3 py-1.5 rounded-full text-[11px] font-bold border border-violet-200 bg-violet-50 text-violet-800 peer-checked:bg-violet-600 peer-checked:text-white peer-checked:border-violet-600 peer-checked:shadow-xs transition-all">📦 Gấu Pre-Order</span>
+            </label>
+          </div>
         </div>
-        <div>
+        <div class="sm:col-span-2">
           <label class="font-bold text-slate-700 block mb-1">Hiện Giá Trên Web?</label>
           <select id="edShowPrice" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:ring-2 focus:ring-rose-300 focus:outline-none">
             <option value="No">No (Ẩn giá — Nhắn Zalo)</option>
@@ -508,14 +532,16 @@
       const loaded = (parsed.data || []).map((row, idx) => {
         const id = (row['Mã Sản Phẩm (ID)'] || row['Mã SP'] || row['ID'] || `SP-${idx+1}`).trim();
         const name = (row['Tên Sản Phẩm'] || row['Tên SP'] || row['Name'] || '').trim();
-        const catId = (row['Mã Danh Mục (bobova / om-ngu / sanrio / jellycat / thu-cung)'] || row['Mã Danh Mục'] || row['Danh Mục'] || 'thu-cung').trim().toLowerCase();
+        const catRaw = (row['Mã Danh Mục (bobova / om-ngu / sanrio / jellycat / thu-cung)'] || row['Mã Danh Mục'] || row['Danh Mục'] || 'thu-cung').trim().toLowerCase();
+        const catIds = catRaw.split(',').map(s => s.trim()).filter(Boolean);
+        const catId = catIds[0] || 'thu-cung';
         const cat = (row['Tên Danh Mục Hiển Thị'] || row['Tên Danh Mục'] || 'Thú Bông').trim();
         const showPrice = (row['Hiện Giá Trên Web? (Yes / No)'] || row['Hiện Giá'] || 'No').trim();
         const status = (row['Tình Trạng Kho (Còn Hàng / Hết Hàng)'] || row['Tình Trạng Kho'] || row['Tình Trạng'] || 'Còn Hàng').trim();
         const rawTon = row['Tổng Tồn Kho (Nhập 0 = Tự nhảy xuống mục Hết Hàng)'] || row['Tổng Tồn Kho'] || '';
         const tonNum = String(rawTon).replace(/[^0-9]/g, '');
         const badge = (row['Nhãn / Badge (HOT, NEW, SALE...)'] || row['Nhãn / Badge'] || row['Badge'] || 'MẪU MỚI').trim();
-        const sheetPreOrder = (catId === 'pre-order' || catId === 'preorder')
+        const sheetPreOrder = catIds.includes('pre-order') || catIds.includes('preorder')
           || status.toLowerCase().includes('pre')
           || status.toLowerCase().includes('đặt trước')
           || status.toLowerCase().includes('dat truoc')
@@ -530,7 +556,7 @@
           price: (row[`Size ${i} - Giá Bán (VNĐ)`] || '').trim(),
           ton: (row[`Size ${i} - Tồn Kho (Số lượng)`] || '').trim()
         }));
-        return { id, name, catId, category: cat, showPrice, sheetOut, sheetPreOrder, sheetBadge: badge, rawImg, image: formatImageUrl(rawImg), gallery, desc, sizes, origIdx: idx };
+        return { id, name, catId, catIds, category: cat, showPrice, sheetOut, sheetPreOrder, sheetBadge: badge, rawImg, image: formatImageUrl(rawImg), gallery, desc, sizes, origIdx: idx };
       }).filter(p => p.name);
 
       const orderMap = new Map(config.order.map((id, idx) => [id, idx]));
@@ -618,8 +644,8 @@
 
     function isProductBigSize(p) {
       if (!p) return false;
-      const cat = String(p.catId || '').toLowerCase();
-      if (cat === 'big-size' || cat === 'bigsize') return true;
+      const cats = Array.isArray(p.catIds) && p.catIds.length ? p.catIds : [String(p.catId || '').toLowerCase()];
+      if (cats.includes('big-size') || cats.includes('bigsize')) return true;
       let maxCm = 0;
       const texts = [...(p.sizes || []).map(s => s.name || ''), p.name || '', p.sheetBadge || '', config.badges[p.id] || ''];
       texts.forEach(txt => {
@@ -644,7 +670,8 @@
       if (ov === 'out') return { isOut: true, isPreOrder: false };
       if (ov === 'preorder') return { isOut: false, isPreOrder: true };
       if (ov === 'in') {
-        const isCatPre = (p.catId === 'pre-order' || p.catId === 'preorder');
+        const cats = Array.isArray(p.catIds) && p.catIds.length ? p.catIds : [String(p.catId || '').toLowerCase()];
+        const isCatPre = cats.includes('pre-order') || cats.includes('preorder');
         return { isOut: false, isPreOrder: isCatPre };
       }
       const badgePre = String(config.badges[p.id] || '').toUpperCase().includes('PRE-ORDER');
@@ -994,6 +1021,38 @@
       input.value = '';
     }
 
+    function updateCatSelectedCount() {
+      const checked = Array.from(document.querySelectorAll('.ed-cat-cb:checked'));
+      const el = document.getElementById('edCatSelectedCount');
+      if (el) el.textContent = `Đã chọn: ${checked.length} mục`;
+    }
+
+    function setSelectedCategories(catIds) {
+      const targets = (Array.isArray(catIds) ? catIds : []).map(s => String(s).trim().toLowerCase()).filter(Boolean);
+      const boxes = Array.from(document.querySelectorAll('.ed-cat-cb'));
+      let matched = 0;
+      boxes.forEach(cb => {
+        const slug = cb.value.split('|')[0].toLowerCase();
+        const isHit = targets.includes(slug);
+        cb.checked = isHit;
+        if (isHit) matched++;
+      });
+      if (matched === 0 && boxes.length > 0) {
+        const defBox = boxes.find(cb => cb.value.startsWith('thu-cung|')) || boxes[0];
+        if (defBox) defBox.checked = true;
+      }
+      updateCatSelectedCount();
+    }
+
+    function getSelectedCategories() {
+      const checked = Array.from(document.querySelectorAll('.ed-cat-cb:checked')).map(cb => {
+        const [id, name] = cb.value.split('|');
+        return { id, name };
+      });
+      if (checked.length === 0) return [{ id: 'thu-cung', name: 'Thú Ngộ Nghĩnh' }];
+      return checked;
+    }
+
     function openProductEditor(id = null, isPreOrderPreset = false) {
       editingId = id;
       renderGhAuthBar();
@@ -1011,16 +1070,10 @@
       document.getElementById('edId').disabled = !!p;
       document.getElementById('edName').value = p ? p.name : '';
 
-      const catSelect = document.getElementById('edCategory');
-      const targetCatVal = p
-        ? `${p.catId}|${p.category}`
-        : (isPreOrderPreset ? 'pre-order|Gấu Pre-Order' : 'thu-cung|Thú Ngộ Nghĩnh');
-      if (Array.from(catSelect.options).some(o => o.value === targetCatVal)) {
-        catSelect.value = targetCatVal;
-      } else {
-        const byPrefix = Array.from(catSelect.options).find(o => o.value.startsWith((p ? p.catId : '') + '|'));
-        catSelect.value = byPrefix ? byPrefix.value : 'thu-cung|Thú Ngộ Nghĩnh';
-      }
+      const initialCats = p
+        ? (Array.isArray(p.catIds) && p.catIds.length ? p.catIds : [p.catId])
+        : (isPreOrderPreset ? ['pre-order'] : ['thu-cung']);
+      setSelectedCategories(initialCats);
 
       document.getElementById('edBadge').value = p
         ? (config.badges[p.id] || p.sheetBadge)
@@ -1045,7 +1098,9 @@
     }
 
     async function saveProductToSheet() {
-      const [catId, catName] = document.getElementById('edCategory').value.split('|');
+      const selectedCats = getSelectedCategories();
+      const catId = selectedCats.map(c => c.id).join(', ');
+      const catName = selectedCats.map(c => c.name).join(', ');
       const s1t = parseInt(document.getElementById('edS1Ton').value || '0', 10) || 0;
       const s2t = parseInt(document.getElementById('edS2Ton').value || '0', 10) || 0;
       const s3t = parseInt(document.getElementById('edS3Ton').value || '0', 10) || 0;

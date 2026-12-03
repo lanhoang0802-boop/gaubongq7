@@ -6,7 +6,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <meta name="gbq7-ver" content="v2026.12.03-03" />
+  <meta name="gbq7-ver" content="v2026.12.03-04" />
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -1338,7 +1338,7 @@
       </div>
       <div class="pt-6 border-t border-m3-outline-variant/30 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-m3-outline">
         <span>© 2026 Gấu Bông Q7 (gaubongquan7.com). Thiết kế chuẩn Google Material 3. Báo giá trực tiếp qua Zalo / Fanpage.</span>
-        <span id="siteVersionBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-m3-surface-container text-[11px] font-mono font-bold text-m3-on-surface-variant border border-m3-outline-variant/40">v2026.12.03-03</span>
+        <span id="siteVersionBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-m3-surface-container text-[11px] font-mono font-bold text-m3-on-surface-variant border border-m3-outline-variant/40">v2026.12.03-04</span>
       </div>
     </div>
   </footer>
@@ -1493,8 +1493,8 @@
 
     function isProductBigSize(p) {
       if (!p) return false;
-      const cat = String(p.category || '').toLowerCase();
-      if (cat === 'big-size' || cat === 'bigsize') return true;
+      const cats = Array.isArray(p.categories) && p.categories.length ? p.categories : [String(p.category || '').toLowerCase()];
+      if (cats.includes('big-size') || cats.includes('bigsize')) return true;
       if (getProductSizeMaxCm(p) >= 90) return true;
       const badgeMeta = `${p.badge || ''} ${p.featuredBadge || ''}`.toLowerCase();
       return badgeMeta.includes('big size') || badgeMeta.includes('bigsize');
@@ -1627,7 +1627,9 @@
       return rows.map((row, idx) => {
                 const id = row['Mã Sản Phẩm (ID)'] || row['Mã SP'] || row['ID'] || `SP-${idx+1}`;
                 const name = row['Tên Sản Phẩm'] || row['Tên SP'] || row['Name'] || '';
-                const category = (row['Mã Danh Mục (bobova / om-ngu / sanrio / jellycat / thu-cung)'] || row['Mã Danh Mục'] || row['Danh Mục'] || 'thu-cung').trim().toLowerCase();
+                const categoryRaw = (row['Mã Danh Mục (bobova / om-ngu / sanrio / jellycat / thu-cung)'] || row['Mã Danh Mục'] || row['Danh Mục'] || 'thu-cung').trim().toLowerCase();
+                const categories = categoryRaw.split(',').map(c => c.trim()).filter(Boolean);
+                const category = categories[0] || 'thu-cung';
                 const category_name = row['Tên Danh Mục Hiển Thị'] || row['Tên Danh Mục'] || 'Thú Bông';
                 const status = (row['Tình Trạng Kho (Còn Hàng / Hết Hàng)'] || row['Tình Trạng Kho'] || row['Tình Trạng'] || 'Còn Hàng').trim();
                 const show_price = (row['Hiện Giá Trên Web? (Yes / No)'] || row['Hiện Giá Trên Web? (Có / Không)'] || row['Hiện Giá'] || row['Show Price'] || 'no').trim().toLowerCase();
@@ -1682,7 +1684,7 @@
                 }
 
                 const badge = row['Nhãn / Badge (HOT, NEW, SALE...)'] || row['Nhãn / Badge'] || row['Badge'] || (isOutOfStock ? 'TẠM HẾT HÀNG' : 'MẪU MỚI');
-                const isPreOrder = (category === 'pre-order' || category === 'preorder')
+                const isPreOrder = categories.includes('pre-order') || categories.includes('preorder')
                   || status.toLowerCase().includes('pre')
                   || status.toLowerCase().includes('đặt trước')
                   || status.toLowerCase().includes('dat truoc')
@@ -1703,6 +1705,7 @@
                   id,
                   name,
                   category,
+                  categories,
                   category_name,
                   status: isPreOrder ? 'Pre-Order' : status,
                   tong_ton,
@@ -1831,7 +1834,8 @@
               p.status = 'Hết Hàng';
             } else if (ov === 'in') {
               p.isOutOfStock = false;
-              if (p.category !== 'pre-order' && p.category !== 'preorder') p.isPreOrder = false;
+              const cats = Array.isArray(p.categories) && p.categories.length ? p.categories : [p.category];
+              if (!cats.includes('pre-order') && !cats.includes('preorder')) p.isPreOrder = false;
               p.status = p.isPreOrder ? 'Pre-Order' : 'Còn Hàng';
             }
           }
@@ -1987,7 +1991,10 @@
 
           <!-- Content Area -->
           <div class="p-2.5 sm:p-3.5 space-y-1.5 sm:space-y-2">
-            <span class="text-[11px] font-semibold ${isPre ? 'text-violet-700' : 'text-m3-outline'} uppercase tracking-wider">${isPre && p.category !== 'pre-order' ? `${p.category_name} · Pre-Order` : p.category_name}</span>
+            <span class="text-[11px] font-semibold ${isPre ? 'text-violet-700' : 'text-m3-outline'} uppercase tracking-wider">${(() => {
+              const label = String(p.category_name || '').split(',').map(s => s.trim()).filter(Boolean).join(' · ');
+              return (isPre && !label.toLowerCase().includes('pre-order')) ? `${label} · Pre-Order` : label;
+            })()}</span>
             <h3 class="font-cute font-bold text-sm text-m3-on-surface line-clamp-2 hover:text-m3-primary transition-colors cursor-pointer" onclick="openModal('${p.id}')">
               ${p.name}
             </h3>
@@ -2067,6 +2074,14 @@
       return card;
     }
 
+    function matchesProductCategory(p, cat) {
+      if (cat === 'all') return true;
+      if (cat === 'pre-order') return !!p.isPreOrder;
+      if (cat === 'big-size') return isProductBigSize(p);
+      const cats = Array.isArray(p.categories) && p.categories.length ? p.categories : [String(p.category || '').toLowerCase()];
+      return cats.includes(cat);
+    }
+
     function renderProducts() {
       const grid = document.getElementById('productGrid');
       const preOrderSection = document.getElementById('preOrderSection');
@@ -2086,12 +2101,7 @@
       if (outOfStockGrid) outOfStockGrid.innerHTML = '';
 
       const filtered = allProducts.filter(p => {
-        const matchCategory = (currentCategory === 'all')
-          || (currentCategory === 'pre-order'
-            ? p.isPreOrder
-            : currentCategory === 'big-size'
-              ? isProductBigSize(p)
-              : (p.category === currentCategory));
+        const matchCategory = matchesProductCategory(p, currentCategory);
         const matchSearch = p.name.toLowerCase().includes(searchQuery.toLowerCase()) || 
                             p.description.toLowerCase().includes(searchQuery.toLowerCase());
         let matchQuick = true;
@@ -2271,7 +2281,7 @@
         currentQuickFilter = mode;
       }
       if (currentQuickFilter === 'preorder' && currentCategory !== 'all' && currentCategory !== 'pre-order') {
-        const hasPreInCat = allProducts.some(p => (currentCategory === 'big-size' ? isProductBigSize(p) : p.category === currentCategory) && p.isPreOrder);
+        const hasPreInCat = allProducts.some(p => matchesProductCategory(p, currentCategory) && p.isPreOrder);
         if (!hasPreInCat) {
           currentCategory = 'all';
           document.querySelectorAll('.filter-chip').forEach(b => b.classList.remove('chip-active'));
@@ -2280,7 +2290,7 @@
         }
       }
       if (currentQuickFilter === 'bigsize' && currentCategory !== 'all' && currentCategory !== 'big-size') {
-        const hasBigInCat = allProducts.some(p => (currentCategory === 'pre-order' ? p.isPreOrder : p.category === currentCategory) && isProductBigSize(p) && !p.isOutOfStock);
+        const hasBigInCat = allProducts.some(p => matchesProductCategory(p, currentCategory) && isProductBigSize(p) && !p.isOutOfStock);
         if (!hasBigInCat) {
           currentCategory = 'all';
           document.querySelectorAll('.filter-chip').forEach(b => b.classList.remove('chip-active'));
@@ -2311,13 +2321,13 @@
         currentQuickFilter = 'all';
         updateQuickFilterUI('all');
       } else if (cat !== 'all' && cat !== 'pre-order' && currentQuickFilter === 'preorder') {
-        const hasPreInCat = allProducts.some(p => (cat === 'big-size' ? isProductBigSize(p) : p.category === cat) && p.isPreOrder);
+        const hasPreInCat = allProducts.some(p => matchesProductCategory(p, cat) && p.isPreOrder);
         if (!hasPreInCat) {
           currentQuickFilter = 'all';
           updateQuickFilterUI('all');
         }
       } else if (cat !== 'all' && cat !== 'big-size' && currentQuickFilter === 'bigsize') {
-        const hasBigInCat = allProducts.some(p => (cat === 'pre-order' ? p.isPreOrder : p.category === cat) && isProductBigSize(p) && !p.isOutOfStock);
+        const hasBigInCat = allProducts.some(p => matchesProductCategory(p, cat) && isProductBigSize(p) && !p.isOutOfStock);
         if (!hasBigInCat) {
           currentQuickFilter = 'all';
           updateQuickFilterUI('all');
