@@ -6,7 +6,8 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <meta name="gbq7-ver" content="v2026.11.30-02" />
+  <meta name="gbq7-ver" content="v2026.12.04-01" />
+  <style>html, body { background-color: #32001e; color: #fffbf5; margin: 0; }</style>
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -891,7 +892,7 @@
   <div id="scrollProgress" class="fixed top-0 left-0 h-1 bg-gradient-to-r from-[#6b1831] via-[#f28832] to-[#f7b77a] z-[100] w-0 transition-all duration-75 pointer-events-none"></div>
 
   <!-- 🐧🦆 3D GLB RUNNING & WALKING MASCOT MOUSE COMPANION -->
-  <div id="cursorPenguin" class="pointer-events-none fixed z-[99999] transition-opacity duration-200 select-none" style="top: 0; left: 0; will-change: transform;">
+  <div id="cursorPenguin" class="pointer-events-none fixed z-[99999] transition-opacity duration-200 select-none" style="top: 0; left: 0; opacity: 0; will-change: transform;">
     <div id="penguinInner" style="position: relative; width: 135px; height: 135px; transform-origin: bottom center;">
       <!-- Sweat Droplets Container -->
       <div id="penguinSweat" style="position: absolute; top: 8px; left: 0; width: 100%; pointer-events: none;"></div>
@@ -2575,10 +2576,25 @@
       // Skip heavy WebGL on touch devices where mascot is hidden
       if (window.matchMedia('(hover: none), (pointer: coarse)').matches) return;
 
-      const renderer = new THREE.WebGLRenderer({ canvas: canvasEl, alpha: true, antialias: true });
+      let renderer;
+      try {
+        renderer = new THREE.WebGLRenderer({ canvas: canvasEl, alpha: true, antialias: true, powerPreference: 'low-power' });
+      } catch (e) {
+        penguinEl.style.display = 'none';
+        return;
+      }
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
       renderer.setSize(135, 135, false);
+      renderer.setClearColor(0x000000, 0);
       renderer.outputEncoding = THREE.sRGBEncoding;
+
+      canvasEl.addEventListener('webglcontextlost', (ev) => {
+        ev.preventDefault();
+        penguinEl.style.opacity = '0';
+      });
+      canvasEl.addEventListener('webglcontextrestored', () => {
+        if (mascotRoot.children.length > 0) penguinEl.style.opacity = '1';
+      });
 
       const scene = new THREE.Scene();
       const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 50);
@@ -2721,6 +2737,7 @@
         }
         if (loadedModels[type]) {
           mascotRoot.add(loadedModels[type]);
+          penguinEl.style.opacity = '1';
         } else {
           const url = MASCOT_FILES[type] || 'models/penguin.glb';
           loader.load(url, (gltf) => {
@@ -2728,6 +2745,15 @@
             if (currentMascotType === type) {
               while (mascotRoot.children.length > 0) mascotRoot.remove(mascotRoot.children[0]);
               mascotRoot.add(w);
+              penguinEl.style.opacity = '1';
+            }
+          }, undefined, (err) => {
+            console.warn('Mascot GLB load failed:', url, err);
+            if (type !== 'penguin') {
+              currentMascotType = 'penguin';
+              showMascot('penguin');
+            } else {
+              penguinEl.style.opacity = '0';
             }
           });
         }
@@ -4225,7 +4251,7 @@
       toggleBtn();
     })();
 
-    // Tự động làm mới khi quay lại bằng Back/Forward hoặc khi có bản cập nhật mới (hỗ trợ cả Cloudflare Worker không trả ETag)
+    // Tự động làm mới khi quay lại bằng Back/Forward hoặc khi có bản cập nhật gbq7-ver mới (tránh reload nhầm do ETag Cloudflare)
     (function initSmartAutoRefresh() {
       window.addEventListener('pageshow', function (e) {
         if (e.persisted) window.location.reload();
@@ -4233,19 +4259,17 @@
 
       const localVerMeta = document.querySelector('meta[name="gbq7-ver"]');
       const localVer = localVerMeta ? localVerMeta.getAttribute('content') : '';
-      let initialHeaderVer = null;
       let lastCheck = 0;
 
-      async function checkUpdate(forceReload) {
+      async function checkUpdate() {
         const now = Date.now();
-        if (now - lastCheck < 4000) return;
+        if (now - lastCheck < 30000) return;
         lastCheck = now;
         try {
           const url = window.location.pathname + '?_chk=' + now;
           const res = await fetch(url, { method: 'GET', cache: 'no-store' });
           if (!res.ok) return;
 
-          const headerVer = (res.headers.get('etag') || '') + '|' + (res.headers.get('last-modified') || '');
           const htmlHead = (await res.text()).slice(0, 1500);
           const m = htmlHead.match(/<meta\s+name=["']gbq7-ver["']\s+content=["']([^"']+)["']/i);
           const remoteVer = m ? m[1] : '';
@@ -4254,25 +4278,14 @@
             if (sessionStorage.getItem('gbq7_reloaded_ver') !== remoteVer) {
               sessionStorage.setItem('gbq7_reloaded_ver', remoteVer);
               window.location.reload();
-              return;
-            }
-          }
-
-          if (headerVer && headerVer !== '|') {
-            if (initialHeaderVer === null) {
-              initialHeaderVer = headerVer;
-            } else if (forceReload && headerVer !== initialHeaderVer) {
-              window.location.reload();
             }
           }
         } catch {}
       }
 
-      setTimeout(() => checkUpdate(true), 1200);
       document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'visible') checkUpdate(true);
+        if (document.visibilityState === 'visible') checkUpdate();
       });
-      window.addEventListener('focus', () => checkUpdate(true));
     })();
 
   </script>
