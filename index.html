@@ -6,7 +6,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <meta name="gbq7-ver" content="v2026.12.04-02" />
+  <meta name="gbq7-ver" content="v2026.12.04-03" />
   <style>html, body { background-color: #32001e; color: #fffbf5; margin: 0; }</style>
 
   <meta charset="UTF-8">
@@ -363,6 +363,55 @@
     .filter-chip:not(.chip-active):hover {
       background-color: #6b1831 !important;
       color: #ffffff !important;
+    }
+    .qfilter-inactive {
+      background-color: rgba(77, 9, 41, 0.92);
+      color: #fce2cc;
+      border: 1px solid rgba(247, 183, 122, 0.3);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+    }
+    .qfilter-inactive:hover {
+      background-color: #6b1831;
+      color: #fffbf5;
+      border-color: rgba(253, 224, 71, 0.6);
+    }
+    body.theme-sakura .filter-chip:not(.chip-active) {
+      background-color: #fbebee !important;
+      color: #514347 !important;
+      border-color: rgba(213, 194, 198, 0.6) !important;
+      box-shadow: 0 2px 6px rgba(140, 29, 64, 0.08) !important;
+    }
+    body.theme-sakura .chip-active {
+      background-color: #b91d57 !important;
+      color: #ffffff !important;
+      border-color: #b91d57 !important;
+    }
+    body.theme-sakura .qfilter-inactive {
+      background-color: #ffffff !important;
+      color: #514347 !important;
+      border-color: rgba(213, 194, 198, 0.7) !important;
+      box-shadow: 0 2px 6px rgba(140, 29, 64, 0.06) !important;
+    }
+    body.theme-sakura #sortFilterBar label {
+      color: #514347 !important;
+    }
+    body.theme-sakura #sortFilterBar label .material-symbols-outlined {
+      color: #b91d57 !important;
+    }
+    body.theme-sakura #sortSelect {
+      background-color: #ffffff !important;
+      color: #21191b !important;
+      border-color: rgba(213, 194, 198, 0.7) !important;
+    }
+    body.theme-sakura #preOrderSection h2,
+    body.theme-sakura #bigSizeSection h2,
+    body.theme-sakura #outOfStockSection h2 {
+      color: #21191b !important;
+    }
+    body.theme-sakura #preOrderSection p,
+    body.theme-sakura #bigSizeSection p,
+    body.theme-sakura #outOfStockSection p {
+      color: #514347 !important;
     }
             /* High-contrast Tab Switcher */
     .tab-active {
@@ -1117,6 +1166,44 @@
         <button onclick="filterCategory('thu-cung', this)" class="filter-chip noel-hover-ring neu-pastel-pill marshmallow-btn shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-m3-lg text-xs font-semibold bg-m3-surface-container border border-m3-outline-variant/50 hover:bg-m3-surface-container-high transition-colors whitespace-nowrap">
           🐼 Thú Ngộ Nghĩnh
         </button>
+        <button id="chipPreOrder" onclick="filterCategory('pre-order', this)" class="filter-chip noel-hover-ring neu-pastel-pill marshmallow-btn shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-m3-lg text-xs font-semibold bg-m3-surface-container border border-m3-outline-variant/50 hover:bg-m3-surface-container-high transition-colors whitespace-nowrap">
+          📦 Pre-Order <span id="preOrderChipCount" class="hidden px-1.5 py-0.5 rounded-full text-[10px] font-extrabold bg-[#fde047] text-[#32001e] leading-none">0</span>
+        </button>
+        <button id="chipBigSize" onclick="filterCategory('big-size', this)" class="filter-chip noel-hover-ring neu-pastel-pill marshmallow-btn shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-m3-lg text-xs font-semibold bg-m3-surface-container border border-m3-outline-variant/50 hover:bg-m3-surface-container-high transition-colors whitespace-nowrap">
+          🧸 Big Size 90cm+ <span id="bigSizeChipCount" class="hidden px-1.5 py-0.5 rounded-full text-[10px] font-extrabold bg-[#f28832] text-[#32001e] leading-none">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Quick Status/Size Filter & Price Sort Controls (Active in Models View) -->
+    <div id="sortFilterBar" class="relative z-20 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pt-0.5 min-w-0">
+      <div class="w-full sm:w-auto min-w-0 overflow-hidden">
+        <div id="quickFilterPills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 w-full">
+          <button type="button" data-qfilter="all" onclick="setQuickFilter('all', this)" class="qfilter-chip noel-hover-ring shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-m3-full text-xs font-extrabold bg-[#f28832] text-[#32001e] border border-[#fce2cc] shadow-md transition-all cursor-pointer whitespace-nowrap">
+            ✨ Tất cả
+          </button>
+          <button type="button" data-qfilter="ready" onclick="setQuickFilter('ready', this)" class="qfilter-chip qfilter-inactive noel-hover-ring shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-m3-full text-xs font-semibold transition-all cursor-pointer whitespace-nowrap">
+            🟢 Mẫu sẵn <span id="qfReadyCount" class="text-[10px] opacity-85"></span>
+          </button>
+          <button type="button" data-qfilter="preorder" onclick="setQuickFilter('preorder', this)" class="qfilter-chip qfilter-inactive noel-hover-ring shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-m3-full text-xs font-semibold transition-all cursor-pointer whitespace-nowrap">
+            📦 Mẫu Pre-Order <span id="qfPreOrderCount" class="text-[10px] opacity-85"></span>
+          </button>
+          <button type="button" data-qfilter="bigsize" onclick="setQuickFilter('bigsize', this)" class="qfilter-chip qfilter-inactive noel-hover-ring shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-m3-full text-xs font-semibold transition-all cursor-pointer whitespace-nowrap">
+            🧸 Big Size 90cm+ <span id="qfBigSizeCount" class="text-[10px] opacity-85"></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0 self-start sm:self-auto">
+        <label for="sortSelect" class="text-[11px] font-bold text-[#fce2cc] flex items-center gap-1 whitespace-nowrap">
+          <span class="material-symbols-outlined text-base text-[#f7b77a]">swap_vert</span>
+          <span>Sắp xếp:</span>
+        </label>
+        <select id="sortSelect" onchange="setSortOrder(this.value)" class="px-3.5 py-1.5 rounded-m3-full bg-[#4d0929]/95 border border-[#f7b77a]/35 text-xs font-bold text-[#fffbf5] shadow-md focus:outline-none focus:ring-2 focus:ring-[#fde047] cursor-pointer">
+          <option value="default">Mặc định của Shop</option>
+          <option value="price-desc">Giá: Cao → Thấp</option>
+          <option value="price-asc">Giá: Thấp → Cao</option>
+        </select>
       </div>
     </div>
 
@@ -1167,6 +1254,30 @@
         <!-- Rendered dynamically via JavaScript -->
       </div>
     </div>
+
+    <!-- Big Size Section: Tự động tổng hợp tất cả mẫu >= 90cm vào mục Big Size -->
+    <section id="bigSizeSection" class="hidden mt-10 sm:mt-14 pt-8 sm:pt-10 border-t border-[#f7b77a]/30 min-w-0">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-[#f28832] to-[#fb7185] text-[#32001e] flex items-center justify-center shrink-0 shadow-md">
+            <span class="material-symbols-outlined text-xl">straighten</span>
+          </div>
+          <div>
+            <h2 class="font-cute text-xl font-bold text-[#fce2cc] flex items-center gap-2 flex-wrap">
+              Mẫu Gấu Bông Big Size <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#f28832]/20 text-[#f7b77a] border border-[#f7b77a]/40">Từ 90cm trở lên</span>
+            </h2>
+            <p class="text-xs text-[#f2e2da]/85 font-medium">Các bé gấu bông cỡ đại từ 90cm – 1m2+ ôm cực đã, tự động tổng hợp từ toàn bộ danh mục (kể cả hàng có sẵn &amp; Pre-Order).</p>
+          </div>
+        </div>
+        <span id="bigSizeCount" class="text-xs font-bold text-[#32001e] bg-[#f28832] px-3 py-1 rounded-full self-start sm:self-auto shadow-xs">
+          0 mẫu
+        </span>
+      </div>
+
+      <div id="bigSizeGrid" class="w-full grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6 min-w-0">
+        <!-- Rendered dynamically via JavaScript -->
+      </div>
+    </section>
 
         <!-- Out of Stock Section: Tự động gom các mẫu có Tồn Kho = 0 xuống đây -->
     <div id="outOfStockSection" class="hidden mt-12 sm:mt-16 pt-8 sm:pt-10 border-t border-[#f7b77a]/25 min-w-0">
@@ -1409,7 +1520,7 @@
       </div>
       <div class="pt-6 border-t border-[#f7b77a]/20 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#f2e2da]/70">
         <span>© 2026 Gấu Bông Q7 (gaubongquan7.com). Thiết kế chuẩn Google Material 3. Báo giá trực tiếp qua Zalo / Fanpage.</span>
-        <span id="siteVersionBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#4d0929] text-[11px] font-mono font-bold text-[#f7b77a] border border-[#f7b77a]/30">v2026.12.04-02</span>
+        <span id="siteVersionBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#4d0929] text-[11px] font-mono font-bold text-[#f7b77a] border border-[#f7b77a]/30">v2026.12.04-03</span>
       </div>
     </div>
   </footer>
@@ -1432,7 +1543,7 @@
           <div class="relative w-full aspect-square rounded-m3-lg overflow-hidden bg-[#4d0929] shadow-md border border-[#f7b77a]/25">
             <img id="modalMainImg" src="" alt="" class="w-full h-full object-cover">
           </div>
-          <div id="modalGallery" class="flex gap-2 overflow-x-auto w-full no-scrollbar pb-1">
+          <div id="modalGallery" class="flex gap-2 overflow-x-auto w-full no-scrollbar py-1 px-0.5">
             <!-- Thumbnails rendered dynamically -->
           </div>
         </div>
@@ -1526,9 +1637,79 @@
   <script>
     let allProducts = [];
     let currentCategory = 'all';
+    let currentQuickFilter = 'all'; // 'all' | 'ready' | 'preorder' | 'bigsize'
+    let currentSort = 'default'; // 'default' | 'price-desc' | 'price-asc'
     let searchQuery = '';
     let selectedSize = '';
     let currentView = 'models'; // 'models' or 'photos'
+
+    function getProductSizeMaxCm(p) {
+      if (!p) return 0;
+      let maxCm = 0;
+      const texts = [
+        ...(p.sizesData || []).map(s => s.name || ''),
+        ...(p.sizes || []),
+        p.name || '',
+        p.badge || ''
+      ];
+      texts.forEach(txt => {
+        const s = String(txt).toLowerCase();
+        const mMatches = s.matchAll(/(\d+(?:[.,]\d+)?)\s*m(?:\s*(\d+))?(?![a-zA-ZÀ-ỹ])/g);
+        for (const m of mMatches) {
+          const wholeM = parseFloat(m[1].replace(',', '.'));
+          let cmVal = Math.round(wholeM * 100);
+          if (m[2]) {
+            const extra = parseInt(m[2], 10);
+            cmVal += (m[2].length === 1 ? extra * 10 : extra);
+          }
+          if (cmVal > maxCm && cmVal <= 250) maxCm = cmVal;
+        }
+        const cmMatches = s.matchAll(/(\d+)\s*cm/g);
+        for (const c of cmMatches) {
+          const val = parseInt(c[1], 10);
+          if (val > maxCm && val <= 250) maxCm = val;
+        }
+      });
+      return maxCm;
+    }
+
+    function isProductBigSize(p) {
+      if (!p) return false;
+      const cats = Array.isArray(p.categories) && p.categories.length ? p.categories : [String(p.category || '').toLowerCase()];
+      if (cats.includes('big-size') || cats.includes('bigsize')) return true;
+      if (getProductSizeMaxCm(p) >= 90) return true;
+      const badgeMeta = `${p.badge || ''} ${p.featuredBadge || ''}`.toLowerCase();
+      return badgeMeta.includes('big size') || badgeMeta.includes('bigsize');
+    }
+
+    function getProductSortPrices(p) {
+      if (!p || !p.show_price) return null;
+      const vals = (p.sizesData || []).map(s => {
+        if (!s.price) return null;
+        const num = parseInt(String(s.price).replace(/[^0-9]/g, ''), 10);
+        return (!isNaN(num) && num > 0) ? num : null;
+      }).filter(v => v !== null);
+      if (vals.length === 0 && p.price) {
+        const num = parseInt(String(p.price).replace(/[^0-9]/g, ''), 10);
+        if (!isNaN(num) && num > 0) vals.push(num);
+      }
+      if (vals.length === 0) return null;
+      return { min: Math.min(...vals), max: Math.max(...vals) };
+    }
+
+    function sortProductList(list) {
+      if (currentSort === 'default') return list;
+      return [...list].sort((a, b) => {
+        const pa = getProductSortPrices(a);
+        const pb = getProductSortPrices(b);
+        if (!pa && !pb) return 0;
+        if (!pa) return 1;
+        if (!pb) return -1;
+        if (currentSort === 'price-asc') return pa.min - pb.min;
+        if (currentSort === 'price-desc') return pb.max - pa.max;
+        return 0;
+      });
+    }
 
     // Extract all 50 photos list from products
     let allPhotosList = [];
@@ -1628,7 +1809,9 @@
       return rows.map((row, idx) => {
                 const id = row['Mã Sản Phẩm (ID)'] || row['Mã SP'] || row['ID'] || `SP-${idx+1}`;
                 const name = row['Tên Sản Phẩm'] || row['Tên SP'] || row['Name'] || '';
-                const category = (row['Mã Danh Mục (bobova / om-ngu / sanrio / jellycat / thu-cung)'] || row['Mã Danh Mục'] || row['Danh Mục'] || 'thu-cung').trim().toLowerCase();
+                const rawCategory = (row['Mã Danh Mục (bobova / om-ngu / sanrio / jellycat / thu-cung)'] || row['Mã Danh Mục'] || row['Danh Mục'] || 'thu-cung').trim().toLowerCase();
+                const categories = rawCategory ? rawCategory.split(',').map(c => c.trim().toLowerCase()).filter(Boolean) : ['thu-cung'];
+                const category = categories[0] || 'thu-cung';
                 const category_name = row['Tên Danh Mục Hiển Thị'] || row['Tên Danh Mục'] || 'Thú Bông';
                 const status = (row['Tình Trạng Kho (Còn Hàng / Hết Hàng)'] || row['Tình Trạng Kho'] || row['Tình Trạng'] || 'Còn Hàng').trim();
                 const show_price = (row['Hiện Giá Trên Web? (Yes / No)'] || row['Hiện Giá Trên Web? (Có / Không)'] || row['Hiện Giá'] || row['Show Price'] || 'no').trim().toLowerCase();
@@ -1684,7 +1867,7 @@
 
                 const rawBadgeCheck = (row['Nhãn / Badge (HOT, NEW, SALE...)'] || row['Nhãn / Badge'] || row['Badge'] || '').toLowerCase();
                 const statusLower = status.toLowerCase();
-                const isPreOrder = statusLower.includes('pre') || statusLower.includes('đặt trước') || statusLower.includes('dat truoc') || statusLower.includes('sắp về') || statusLower.includes('sap ve') || rawBadgeCheck.includes('pre') || rawBadgeCheck.includes('đặt trước') || rawBadgeCheck.includes('order');
+                const isPreOrder = categories.includes('pre-order') || categories.includes('preorder') || statusLower.includes('pre') || statusLower.includes('đặt trước') || statusLower.includes('dat truoc') || statusLower.includes('sắp về') || statusLower.includes('sap ve') || rawBadgeCheck.includes('pre') || rawBadgeCheck.includes('đặt trước') || rawBadgeCheck.includes('order');
 
                 const badge = row['Nhãn / Badge (HOT, NEW, SALE...)'] || row['Nhãn / Badge'] || row['Badge'] || (isPreOrder ? 'PRE-ORDER' : (isOutOfStock ? 'TẠM HẾT HÀNG' : 'MẪU MỚI'));
                 const rawImage = (row['Ảnh Đại Diện (Đường dẫn hoặc link)'] || row['Ảnh Đại Diện'] || '').trim();
@@ -1699,6 +1882,7 @@
                   id,
                   name,
                   category,
+                  categories,
                   category_name,
                   status,
                   tong_ton,
@@ -1805,16 +1989,33 @@
         window.setGaubongWatermarkConfig(storeCfg.watermark);
       }
 
-      if (storeCfg && storeCfg.badges) {
+      if (storeCfg && (storeCfg.badges || storeCfg.stockOverrides)) {
         allProducts.forEach((p, idx) => {
           p._origIdx = idx;
-          if (storeCfg.badges[p.id]) {
+          if (storeCfg.badges && storeCfg.badges[p.id]) {
             p.featuredBadge = storeCfg.badges[p.id];
             p.badge = storeCfg.badges[p.id];
+            if (String(storeCfg.badges[p.id]).toUpperCase().includes('PRE-ORDER')) {
+              p.isPreOrder = true;
+            }
           }
           if (storeCfg.stockOverrides && storeCfg.stockOverrides[p.id]) {
-            p.isOutOfStock = (storeCfg.stockOverrides[p.id] === 'out');
-            p.status = p.isOutOfStock ? 'Hết Hàng' : 'Còn Hàng';
+            const ov = storeCfg.stockOverrides[p.id];
+            if (ov === 'out') {
+              p.isOutOfStock = true;
+              p.isPreOrder = false;
+              p.status = 'Hết Hàng';
+            } else if (ov === 'preorder') {
+              p.isOutOfStock = false;
+              p.isPreOrder = true;
+              p.status = 'Pre-Order';
+              if (!p.badge || p.badge === 'MẪU MỚI' || p.badge === 'TẠM HẾT HÀNG') p.badge = 'PRE-ORDER';
+            } else if (ov === 'in') {
+              p.isOutOfStock = false;
+              const hasPreCat = Array.isArray(p.categories) && (p.categories.includes('pre-order') || p.categories.includes('preorder'));
+              p.isPreOrder = hasPreCat;
+              p.status = hasPreCat ? 'Pre-Order' : 'Còn Hàng';
+            }
           }
         });
       }
@@ -1827,8 +2028,28 @@
         });
       }
 
-      // Cập nhật số lượng mẫu
+      // Cập nhật số lượng mẫu & đếm số mẫu cho các nút lọc nhanh
       document.getElementById('modelCount').innerText = allProducts.length;
+      const preTotal = allProducts.filter(p => p.isPreOrder && !p.isOutOfStock).length;
+      const readyTotal = allProducts.filter(p => !p.isOutOfStock && !p.isPreOrder).length;
+      const bigTotal = allProducts.filter(p => !p.isOutOfStock && isProductBigSize(p)).length;
+
+      const preChipCountEl = document.getElementById('preOrderChipCount');
+      if (preChipCountEl) {
+        preChipCountEl.innerText = preTotal;
+        preChipCountEl.classList.toggle('hidden', preTotal === 0);
+      }
+      const bigChipCountEl = document.getElementById('bigSizeChipCount');
+      if (bigChipCountEl) {
+        bigChipCountEl.innerText = bigTotal;
+        bigChipCountEl.classList.toggle('hidden', bigTotal === 0);
+      }
+      const qfReadyEl = document.getElementById('qfReadyCount');
+      if (qfReadyEl) qfReadyEl.innerText = `(${readyTotal})`;
+      const qfPreEl = document.getElementById('qfPreOrderCount');
+      if (qfPreEl) qfPreEl.innerText = `(${preTotal})`;
+      const qfBigEl = document.getElementById('qfBigSizeCount');
+      if (qfBigEl) qfBigEl.innerText = `(${bigTotal})`;
 
       // Xây dựng danh sách ảnh thực tế tự động từ toàn bộ sản phẩm
       allPhotosList = [];
@@ -1887,13 +2108,15 @@
       const productGrid = document.getElementById('productGrid');
       const photosGrid = document.getElementById('photosGrid');
       const categoryChipsBar = document.getElementById('categoryChipsBar');
+      const sortFilterBar = document.getElementById('sortFilterBar');
       const prodSent = document.getElementById('productLoadSentinel');
       const photosSent = document.getElementById('photosLoadSentinel');
       const preSec = document.getElementById('preOrderSection');
+      const bigSec = document.getElementById('bigSizeSection');
 
       if (view === 'models') {
-        tabModels.className = "tab-active marshmallow-btn px-3.5 sm:px-5 py-2 rounded-m3-full text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer";
-        tabAllPhotos.className = "tab-inactive marshmallow-btn px-3.5 sm:px-5 py-2 rounded-m3-full text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer";
+        tabModels.className = "tab-active noel-hover-ring marshmallow-btn px-2.5 sm:px-4 py-2 rounded-m3-full text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer";
+        tabAllPhotos.className = "tab-inactive noel-hover-ring marshmallow-btn px-2.5 sm:px-4 py-2 rounded-m3-full text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer";
         productGrid.classList.remove('hidden');
         productGrid.classList.remove('animate-m3-fade');
         void productGrid.offsetWidth; // trigger reflow
@@ -1901,19 +2124,22 @@
         photosGrid.classList.add('hidden');
         if (photosSent) photosSent.classList.add('hidden');
         categoryChipsBar.classList.remove('hidden');
+        if (sortFilterBar) sortFilterBar.classList.remove('hidden');
         renderProducts();
       } else {
-        tabAllPhotos.className = "tab-active marshmallow-btn px-3.5 sm:px-5 py-2 rounded-m3-full text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer";
-        tabModels.className = "tab-inactive marshmallow-btn px-3.5 sm:px-5 py-2 rounded-m3-full text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer";
+        tabAllPhotos.className = "tab-active noel-hover-ring marshmallow-btn px-2.5 sm:px-4 py-2 rounded-m3-full text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer";
+        tabModels.className = "tab-inactive noel-hover-ring marshmallow-btn px-2.5 sm:px-4 py-2 rounded-m3-full text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer";
         productGrid.classList.add('hidden');
         if (prodSent) prodSent.classList.add('hidden');
         if (preSec) preSec.classList.add('hidden');
+        if (bigSec) bigSec.classList.add('hidden');
         const oos = document.getElementById('outOfStockSection'); if(oos) oos.classList.add('hidden');
         photosGrid.classList.remove('hidden');
         photosGrid.classList.remove('animate-m3-fade');
         void photosGrid.offsetWidth;
         photosGrid.classList.add('animate-m3-fade');
         categoryChipsBar.classList.add('hidden');
+        if (sortFilterBar) sortFilterBar.classList.add('hidden');
         renderPhotosGrid();
       }
     }
@@ -1925,17 +2151,44 @@
 
     function createInStockCard(p) {
         const card = document.createElement('div');
-        card.className = "perf-card-vis group relative rounded-m3-xl bg-gradient-to-br from-[#4d0929]/95 via-[#5d1131]/95 to-[#3a0720]/95 border border-[#f7b77a]/35 shadow-[0_16px_38px_rgba(0,0,0,0.5)] card-tactile card-popout-sakura wind-tilt-item flex flex-col justify-between pt-2.5 sm:pt-3 text-[#fffbf5]";
+        const isPre = !!p.isPreOrder;
+        card.className = `perf-card-vis group relative rounded-m3-xl bg-gradient-to-br ${isPre ? 'from-[#581227]/95 via-[#4d0929]/95 to-[#32001e]/95 border-[#fde047]/45' : 'from-[#4d0929]/95 via-[#5d1131]/95 to-[#3a0720]/95 border-[#f7b77a]/35'} border shadow-[0_16px_38px_rgba(0,0,0,0.5)] card-tactile card-popout-sakura wind-tilt-item flex flex-col justify-between pt-2.5 sm:pt-3 text-[#fffbf5]`;
         
-        const zaloDirectLink = `https://zalo.me/0333870846?text=${encodeURIComponent('Chào shop Gấu Bông Q7, mình muốn hỏi giá và kích thước mẫu: ' + p.name)}`;
+        const zaloPrefix = isPre
+          ? 'Chào shop Gấu Bông Q7, mình muốn đặt Pre-Order mẫu: '
+          : 'Chào shop Gấu Bông Q7, mình muốn hỏi giá và kích thước mẫu: ';
+        const zaloDirectLink = `https://zalo.me/0333870846?text=${encodeURIComponent(zaloPrefix + p.name)}`;
+
+        const badgeClass = p.featuredBadge === 'BEST SELLER'
+          ? 'badge-effect-bestseller'
+          : p.featuredBadge === 'NEW'
+            ? 'badge-effect-new'
+            : p.featuredBadge === 'HOT TREND'
+              ? 'badge-effect-hottrend'
+              : isPre
+                ? 'bg-[#fde047] text-[#32001e]'
+                : 'bg-[#32001e]/90 text-[#f7b77a] border border-[#f7b77a]/40';
+        const badgePrefix = p.featuredBadge === 'BEST SELLER'
+          ? '🔥 '
+          : p.featuredBadge === 'NEW'
+            ? '✨ '
+            : p.featuredBadge === 'HOT TREND'
+              ? '💖 '
+              : isPre
+                ? '📦 '
+                : '';
+        const catLabel = (() => {
+          const label = String(p.category_name || '').split(',').map(s => s.trim()).filter(Boolean).join(' · ');
+          return (isPre && !label.toLowerCase().includes('pre-order')) ? `${label} · Pre-Order` : label;
+        })();
 
         card.innerHTML = `
           <div>
             <!-- Image Area -->
             <div class="img-frame relative aspect-square px-2.5 sm:px-3 overflow-visible cursor-pointer" onclick="openModal('${p.id}')">
-              <img src="${p.image}" alt="${p.name} - Shop Gấu Bông Quận 7 Tân Quy" loading="lazy" class="plushie-img w-full h-full object-cover rounded-m3-lg">
-              <span class="absolute top-2 left-4 px-2 py-0.5 rounded-m3-full text-[10px] font-bold shadow-xs ${p.featuredBadge === 'BEST SELLER' ? 'badge-effect-bestseller' : p.featuredBadge === 'NEW' ? 'badge-effect-new' : p.featuredBadge === 'HOT TREND' ? 'badge-effect-hottrend' : 'bg-[#32001e]/90 text-[#f7b77a] border border-[#f7b77a]/40'}">
-                ${p.featuredBadge === 'BEST SELLER' ? '🔥 ' : p.featuredBadge === 'NEW' ? '✨ ' : p.featuredBadge === 'HOT TREND' ? '💖 ' : ''}${p.badge}
+              <img src="${p.image}" alt="${p.name} - Shop Gấu Bông Quận 7 Tân Quy" loading="lazy" decoding="async" class="plushie-img w-full h-full object-cover rounded-m3-lg">
+              <span class="absolute top-2 left-4 px-2 py-0.5 rounded-m3-full text-[10px] font-bold shadow-xs ${badgeClass}">
+                ${badgePrefix}${p.badge || (isPre ? 'PRE-ORDER' : 'MẪU MỚI')}
               </span>
               <span class="absolute bottom-2 right-4 px-2 py-0.5 rounded-m3-full text-[10px] font-medium bg-black/65 text-white flex items-center gap-1">
                 <span class="material-symbols-outlined text-xs">photo_camera</span> ${p.gallery.length} ảnh
@@ -1944,15 +2197,15 @@
 
             <!-- Content Area -->
             <div class="p-2.5 sm:p-3.5 space-y-1.5 sm:space-y-2">
-              <span class="text-[11px] font-semibold text-[#f7b77a] uppercase tracking-wider">${p.category_name}</span>
-              <h3 class="font-cute font-bold text-sm text-[#fffbf5] line-clamp-2 hover:text-[#f7b77a] transition-colors cursor-pointer" onclick="openModal('${p.id}')">
+              <span class="text-[11px] font-semibold ${isPre ? 'text-[#fde047]' : 'text-[#f7b77a]'} uppercase tracking-wider">${catLabel}</span>
+              <h3 class="font-cute font-bold text-sm text-[#fffbf5] line-clamp-2 hover:text-[#fde047] transition-colors cursor-pointer" onclick="openModal('${p.id}')">
                 ${p.name}
               </h3>
               
               <!-- Sizes summary if available -->
               ${p.sizesData && p.sizesData.length > 0 ? `
                 <div class="flex items-center gap-1 text-[11px] text-[#f2e2da]/85 font-medium pt-0.5">
-                  <span class="material-symbols-outlined text-[13px] text-[#f7b77a]">straighten</span>
+                  <span class="material-symbols-outlined text-[13px] ${isPre ? 'text-[#fde047]' : 'text-[#f7b77a]'}">straighten</span>
                   <span class="truncate">${p.sizesData.map(s => s.name.replace(/size\s*/i, '')).join(' · ')}</span>
                 </div>
               ` : ''}
@@ -1961,6 +2214,13 @@
               <div class="pt-0.5">
                 ${(() => {
                   if (!p.show_price) {
+                    if (isPre) {
+                      return `
+                        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#32001e]/85 text-[#fde047] border border-[#fde047]/35">
+                          <span class="material-symbols-outlined text-xs text-[#fde047]">event_available</span> Nhận đặt trước
+                        </span>
+                      `;
+                    }
                     return `
                       <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#32001e]/80 text-[#fce2cc] border border-[#f7b77a]/25">
                         <span class="material-symbols-outlined text-xs text-[#f7b77a]">favorite</span> ${p.status === 'Hết Hàng' ? 'Tạm Hết Hàng' : 'Thú bông cao cấp'}
@@ -1984,15 +2244,15 @@
 
                   if (priceStr) {
                     return `
-                      <div class="flex items-baseline gap-2">
-                        <span class="text-sm font-bold text-[#f7b77a]">${priceStr}</span>
+                      <div class="flex items-baseline gap-2 flex-wrap">
+                        <span class="text-sm font-bold ${isPre ? 'text-[#fde047]' : 'text-[#f7b77a]'}">${priceStr}</span>
                         ${p.original_price ? `<span class="text-xs text-[#f2e2da]/60 line-through">${formatVND(p.original_price)}</span>` : ''}
                       </div>
                     `;
                   }
                   return `
-                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#32001e]/80 text-[#fce2cc] border border-[#f7b77a]/25">
-                      <span class="material-symbols-outlined text-xs text-[#f7b77a]">favorite</span> Còn hàng
+                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${isPre ? 'bg-[#32001e]/85 text-[#fde047] border border-[#fde047]/35' : 'bg-[#32001e]/80 text-[#fce2cc] border border-[#f7b77a]/25'}">
+                      <span class="material-symbols-outlined text-xs ${isPre ? 'text-[#fde047]' : 'text-[#f7b77a]'}">${isPre ? 'event_available' : 'favorite'}</span> ${isPre ? 'Nhận đặt trước' : 'Còn hàng'}
                     </span>
                   `;
                 })()}
@@ -2006,10 +2266,10 @@
               <span class="hidden sm:inline">Xem ảnh chi tiết</span>
               <span class="sm:hidden">Chi tiết</span>
             </button>
-            <a href="${zaloDirectLink}" target="_blank" class="btn-tactile btn-wiggle-hover flex-1 py-1.5 sm:py-2 rounded-m3-full text-[11px] sm:text-xs font-extrabold bg-[#f28832] text-[#32001e] hover:bg-[#f7b77a] transition-colors text-center shadow-md flex items-center justify-center gap-1 truncate">
+            <a href="${zaloDirectLink}" target="_blank" class="btn-tactile btn-wiggle-hover flex-1 py-1.5 sm:py-2 rounded-m3-full text-[11px] sm:text-xs font-extrabold ${isPre ? 'bg-[#fde047] text-[#32001e] hover:bg-[#fef08a]' : 'bg-[#f28832] text-[#32001e] hover:bg-[#f7b77a]'} transition-colors text-center shadow-md flex items-center justify-center gap-1 truncate">
               <span class="material-symbols-outlined text-[13px] sm:text-xs">chat</span>
-              <span class="hidden sm:inline">Tư vấn Zalo</span>
-              <span class="sm:hidden">Zalo</span>
+              <span class="hidden sm:inline">${isPre ? 'Pre-Order Zalo' : 'Tư vấn Zalo'}</span>
+              <span class="sm:hidden">${isPre ? 'Đặt trước' : 'Zalo'}</span>
             </a>
           </div>
         `;
@@ -2054,12 +2314,23 @@
       _productSentinelObserver.observe(sentinel);
     }
 
+    function matchesProductCategory(p, cat) {
+      if (cat === 'all') return true;
+      if (cat === 'pre-order') return !!p.isPreOrder;
+      if (cat === 'big-size') return isProductBigSize(p);
+      const cats = Array.isArray(p.categories) && p.categories.length ? p.categories : [String(p.category || '').toLowerCase()];
+      return cats.includes(cat);
+    }
+
     function renderProducts() {
       const grid = document.getElementById('productGrid');
       const sentinel = document.getElementById('productLoadSentinel');
       const preOrderSection = document.getElementById('preOrderSection');
       const preOrderGrid = document.getElementById('preOrderGrid');
       const preOrderCount = document.getElementById('preOrderCount');
+      const bigSizeSection = document.getElementById('bigSizeSection');
+      const bigSizeGrid = document.getElementById('bigSizeGrid');
+      const bigSizeCount = document.getElementById('bigSizeCount');
       const outOfStockSection = document.getElementById('outOfStockSection');
       const outOfStockGrid = document.getElementById('outOfStockGrid');
       const outOfStockCount = document.getElementById('outOfStockCount');
@@ -2067,82 +2338,71 @@
 
       grid.innerHTML = '';
       if (preOrderGrid) preOrderGrid.innerHTML = '';
+      if (bigSizeGrid) bigSizeGrid.innerHTML = '';
       if (outOfStockGrid) outOfStockGrid.innerHTML = '';
       _pendingInStockList = [];
       _renderedInStockCount = 0;
 
       const filtered = allProducts.filter(p => {
-        const matchCategory = (currentCategory === 'all') || (p.category === currentCategory);
+        const matchCategory = matchesProductCategory(p, currentCategory);
         const matchSearch = p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
                             p.description.toLowerCase().includes(searchQuery.toLowerCase());
-        return matchCategory && matchSearch;
+        let matchQuick = true;
+        if (currentQuickFilter === 'ready') matchQuick = !p.isOutOfStock && !p.isPreOrder;
+        else if (currentQuickFilter === 'preorder') matchQuick = !!p.isPreOrder && !p.isOutOfStock;
+        else if (currentQuickFilter === 'bigsize') matchQuick = !p.isOutOfStock && isProductBigSize(p);
+        return matchCategory && matchSearch && matchQuick;
       });
 
       if (filtered.length === 0) {
         emptyState.classList.remove('hidden');
         if (sentinel) sentinel.classList.add('hidden');
         if (preOrderSection) preOrderSection.classList.add('hidden');
+        if (bigSizeSection) bigSizeSection.classList.add('hidden');
         if (outOfStockSection) outOfStockSection.classList.add('hidden');
         return;
       } else {
         emptyState.classList.add('hidden');
       }
 
-      // Tách 3 nhóm: Còn Hàng, Đặt Trước (Pre-Order), Tạm Hết Hàng
+      // Tách 4 nhóm: Còn Hàng, Đặt Trước (Pre-Order), Big Size (>= 90cm), Tạm Hết Hàng & áp dụng Sort
+      const isDirectGridMode = (currentCategory === 'pre-order') || (currentCategory === 'big-size') || (currentQuickFilter === 'preorder') || (currentQuickFilter === 'bigsize');
       const isPreFn = (p) => Boolean(p.isPreOrder || (p.status && /pre|đặt trước|sắp về/i.test(p.status)) || (p.badge && /pre|đặt trước/i.test(p.badge)));
-      const preOrderList = filtered.filter(p => isPreFn(p));
-      const inStockList = filtered.filter(p => !p.isOutOfStock && !isPreFn(p));
-      const outOfStockList = filtered.filter(p => p.isOutOfStock && !isPreFn(p));
+      const preOrderList = sortProductList(filtered.filter(p => !p.isOutOfStock && isPreFn(p)));
+      const bigSizeList = sortProductList(filtered.filter(p => !p.isOutOfStock && isProductBigSize(p)));
+      const outOfStockList = sortProductList(filtered.filter(p => p.isOutOfStock && !isPreFn(p)));
+      const inStockList = isDirectGridMode
+        ? sortProductList(filtered.filter(p => !p.isOutOfStock))
+        : sortProductList(filtered.filter(p => !p.isOutOfStock && !isPreFn(p)));
 
-      // 1. Render từng đợt (hàng theo hàng: 12 mẫu/đợt) cho sản phẩm CÒN HÀNG
+      // 1. Render từng đợt (hàng theo hàng: 12 mẫu/đợt) cho lưới chính (#productGrid)
       _pendingInStockList = inStockList;
       appendNextProductBatch();
       setupProductSentinelObserver();
 
-      // 2. Render Section ĐẶT TRƯỚC (PRE-ORDER) riêng biệt
+      // 2. Render Section ĐẶT TRƯỚC (PRE-ORDER) riêng biệt (ẩn khi đang lọc trực tiếp Pre-Order hoặc Big Size để tránh lặp)
       if (preOrderSection && preOrderGrid) {
-        if (preOrderList.length > 0 && currentView === 'models') {
+        if (!isDirectGridMode && preOrderList.length > 0 && currentView === 'models') {
           preOrderSection.classList.remove('hidden');
           if (preOrderCount) preOrderCount.innerText = `${preOrderList.length} mẫu`;
           const preFrag = document.createDocumentFragment();
-          preOrderList.forEach(p => {
-            const card = document.createElement('div');
-            card.className = "perf-card-vis group relative rounded-m3-xl bg-gradient-to-br from-[#581227]/95 to-[#32001e]/95 border border-[#fde047]/45 overflow-hidden shadow-[0_14px_34px_rgba(0,0,0,0.45)] hover:border-[#fde047] transition-all duration-200 flex flex-col justify-between text-[#fffbf5]";
-            const zaloPreLink = `https://zalo.me/0333870846?text=${encodeURIComponent('Chào shop Gấu Bông Q7, mình muốn đặt Pre-Order mẫu: ' + p.name)}`;
-            card.innerHTML = `
-              <div>
-                <div class="relative w-full aspect-square overflow-hidden bg-[#32001e] cursor-pointer" onclick="openModal('${p.id}')">
-                  <img src="${p.image}" alt="${p.name} - Pre-Order Gấu Bông Quận 7" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                  <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-m3-full text-[10px] font-extrabold bg-[#fde047] text-[#32001e] shadow-xs flex items-center gap-1">
-                    ✨ PRE-ORDER
-                  </span>
-                  <span class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-m3-full text-[10px] font-medium bg-black/60 text-white backdrop-blur-xs flex items-center gap-1">
-                    <span class="material-symbols-outlined text-xs">photo_camera</span> ${p.gallery.length} ảnh
-                  </span>
-                </div>
-                <div class="p-2.5 sm:p-3.5 space-y-1.5 sm:space-y-2">
-                  <span class="text-[11px] font-semibold text-[#fde047] uppercase tracking-wider">${p.category_name}</span>
-                  <h3 class="font-cute font-bold text-sm text-[#fffbf5] line-clamp-2 hover:text-[#fde047] transition-colors cursor-pointer" onclick="openModal('${p.id}')">${p.name}</h3>
-                  <div class="pt-0.5">
-                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#32001e]/85 text-[#fde047] border border-[#fde047]/35">
-                      <span class="material-symbols-outlined text-xs text-[#fde047]">event_available</span> Nhận đặt trước
-                    </span>
-                  </div>
-                </div>
-              </div>
-              <div class="p-2.5 sm:p-3.5 pt-1 flex items-center gap-1.5 sm:gap-2">
-                <button onclick="openModal('${p.id}')" class="btn-tactile btn-wiggle-hover flex-1 py-1.5 sm:py-2 rounded-m3-full text-[11px] sm:text-xs font-semibold bg-[#6b1831] text-[#fce2cc] border border-[#f7b77a]/30 hover:bg-[#8c3447] transition-colors cursor-pointer">Xem ảnh</button>
-                <a href="${zaloPreLink}" target="_blank" class="btn-wiggle-hover flex-1 py-1.5 sm:py-2 rounded-m3-full text-[11px] sm:text-xs font-extrabold bg-[#fde047] text-[#32001e] hover:bg-[#fef08a] transition-colors text-center shadow-md flex items-center justify-center gap-1 truncate">
-                  <span class="material-symbols-outlined text-[13px] sm:text-xs">chat</span>
-                  <span>Pre-Order Zalo</span>
-                </a>
-              </div>
-            `;
-            preFrag.appendChild(card);
-          });
+          preOrderList.forEach(p => preFrag.appendChild(createInStockCard(p)));
           preOrderGrid.appendChild(preFrag);
         } else {
           preOrderSection.classList.add('hidden');
+        }
+      }
+
+      // 3. Render Section BIG SIZE (>= 90cm) riêng biệt
+      if (bigSizeSection && bigSizeGrid) {
+        if (!isDirectGridMode && currentQuickFilter === 'all' && bigSizeList.length > 0 && currentView === 'models') {
+          bigSizeSection.classList.remove('hidden');
+          if (bigSizeCount) bigSizeCount.innerText = `${bigSizeList.length} mẫu`;
+          const bigFrag = document.createDocumentFragment();
+          bigSizeList.forEach(p => bigFrag.appendChild(createInStockCard(p)));
+          bigSizeGrid.appendChild(bigFrag);
+        } else {
+          bigSizeSection.classList.add('hidden');
         }
       }
 
@@ -2284,10 +2544,81 @@
       document.getElementById('photoPreviewModal').classList.add('hidden');
     }
 
+    function updateQuickFilterUI(mode) {
+      document.querySelectorAll('.qfilter-chip').forEach(b => {
+        const m = b.getAttribute('data-qfilter');
+        const isActive = (m === mode);
+        if (m === 'all') {
+          b.className = `qfilter-chip noel-hover-ring shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-m3-full text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${isActive ? 'bg-[#f28832] text-[#32001e] border border-[#fce2cc] shadow-md font-extrabold' : 'qfilter-inactive'}`;
+        } else if (m === 'ready') {
+          b.className = `qfilter-chip noel-hover-ring shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-m3-full text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${isActive ? 'bg-emerald-400 text-[#052e16] border border-emerald-200 shadow-md font-extrabold' : 'qfilter-inactive'}`;
+        } else if (m === 'preorder') {
+          b.className = `qfilter-chip noel-hover-ring shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-m3-full text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${isActive ? 'bg-[#fde047] text-[#32001e] border border-[#fef08a] shadow-md font-extrabold' : 'qfilter-inactive'}`;
+        } else if (m === 'bigsize') {
+          b.className = `qfilter-chip noel-hover-ring shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-m3-full text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${isActive ? 'bg-[#fb7185] text-[#32001e] border border-rose-200 shadow-md font-extrabold' : 'qfilter-inactive'}`;
+        }
+      });
+    }
+
+    function setQuickFilter(mode, btn) {
+      if (mode !== 'all' && currentQuickFilter === mode) {
+        currentQuickFilter = 'all';
+      } else {
+        currentQuickFilter = mode;
+      }
+      if (currentQuickFilter === 'preorder' && currentCategory !== 'all' && currentCategory !== 'pre-order') {
+        const hasPreInCat = allProducts.some(p => matchesProductCategory(p, currentCategory) && p.isPreOrder);
+        if (!hasPreInCat) {
+          currentCategory = 'all';
+          document.querySelectorAll('.filter-chip').forEach(b => b.classList.remove('chip-active'));
+          const firstChip = document.querySelector('.filter-chip');
+          if (firstChip) firstChip.classList.add('chip-active');
+        }
+      }
+      if (currentQuickFilter === 'bigsize' && currentCategory !== 'all' && currentCategory !== 'big-size') {
+        const hasBigInCat = allProducts.some(p => matchesProductCategory(p, currentCategory) && isProductBigSize(p) && !p.isOutOfStock);
+        if (!hasBigInCat) {
+          currentCategory = 'all';
+          document.querySelectorAll('.filter-chip').forEach(b => b.classList.remove('chip-active'));
+          const firstChip = document.querySelector('.filter-chip');
+          if (firstChip) firstChip.classList.add('chip-active');
+        }
+      }
+      if (currentQuickFilter === 'ready' && currentCategory === 'pre-order') {
+        currentCategory = 'all';
+        document.querySelectorAll('.filter-chip').forEach(b => b.classList.remove('chip-active'));
+        const firstChip = document.querySelector('.filter-chip');
+        if (firstChip) firstChip.classList.add('chip-active');
+      }
+      updateQuickFilterUI(currentQuickFilter);
+      renderProducts();
+    }
+
+    function setSortOrder(val) {
+      currentSort = val || 'default';
+      renderProducts();
+    }
+
     function filterCategory(cat, btn) {
       currentCategory = cat;
       document.querySelectorAll('.filter-chip').forEach(b => b.classList.remove('chip-active'));
-      btn.classList.add('chip-active');
+      if (btn) btn.classList.add('chip-active');
+      if (cat === 'pre-order' && currentQuickFilter === 'ready') {
+        currentQuickFilter = 'all';
+        updateQuickFilterUI('all');
+      } else if (cat !== 'all' && cat !== 'pre-order' && currentQuickFilter === 'preorder') {
+        const hasPreInCat = allProducts.some(p => matchesProductCategory(p, cat) && p.isPreOrder);
+        if (!hasPreInCat) {
+          currentQuickFilter = 'all';
+          updateQuickFilterUI('all');
+        }
+      } else if (cat !== 'all' && cat !== 'big-size' && currentQuickFilter === 'bigsize') {
+        const hasBigInCat = allProducts.some(p => matchesProductCategory(p, cat) && isProductBigSize(p) && !p.isOutOfStock);
+        if (!hasBigInCat) {
+          currentQuickFilter = 'all';
+          updateQuickFilterUI('all');
+        }
+      }
       renderProducts();
     }
 
@@ -2322,6 +2653,11 @@
 
     function resetFilters() {
       clearSearchInput();
+      currentQuickFilter = 'all';
+      currentSort = 'default';
+      const sortEl = document.getElementById('sortSelect');
+      if (sortEl) sortEl.value = 'default';
+      updateQuickFilterUI('all');
       filterCategory('all', document.querySelector('.filter-chip'));
     }
 
@@ -2335,25 +2671,62 @@
     currentModalProduct = p;
       if (!p) return;
 
-      document.getElementById('modalMainImg').src = p.image;
+      const mainImgEl = document.getElementById('modalMainImg');
+      if (mainImgEl) mainImgEl.src = p.image;
       document.getElementById('modalBadge').innerText = p.badge;
       document.getElementById('modalCategory').innerText = p.category_name;
       document.getElementById('modalTitle').innerText = p.name;
       document.getElementById('modalDesc').innerText = p.description;
 
-      // Gallery Thumbnails
+      // Gallery Thumbnails (bọc trong button + highlight vàng Costa Plum khi đang chọn)
       const gallery = document.getElementById('modalGallery');
       gallery.innerHTML = '';
-      if (p.gallery && Array.isArray(p.gallery)) {
-        p.gallery.forEach(imgSrc => {
+      const galleryList = (p.gallery && Array.isArray(p.gallery) && p.gallery.length > 0)
+        ? p.gallery
+        : (p.image ? [p.image] : []);
+
+      if (galleryList.length > 0) {
+        let activeIdx = galleryList.indexOf(p.image);
+        if (activeIdx === -1) activeIdx = 0;
+        const thumbButtons = [];
+
+        const setActiveThumb = (selectedIdx) => {
+          thumbButtons.forEach((btn, i) => {
+            if (i === selectedIdx) {
+              btn.className = "relative shrink-0 w-14 h-14 rounded-m3-md overflow-hidden border-2 border-[#fde047] ring-2 ring-[#f28832]/85 opacity-100 scale-105 cursor-pointer transition-all focus:outline-none shadow-md";
+              btn.setAttribute('aria-current', 'true');
+            } else {
+              btn.className = "relative shrink-0 w-14 h-14 rounded-m3-md overflow-hidden border-2 border-[#f7b77a]/25 opacity-70 hover:opacity-100 hover:border-[#f7b77a] cursor-pointer transition-all focus:outline-none";
+              btn.removeAttribute('aria-current');
+            }
+          });
+        };
+
+        galleryList.forEach((imgSrc, idx) => {
+          const thumbBtn = document.createElement('button');
+          thumbBtn.type = 'button';
+          thumbBtn.setAttribute('aria-label', `Xem ảnh ${idx + 1} của ${p.name}`);
+
           const thumb = document.createElement('img');
           thumb.src = imgSrc;
-          thumb.className = "w-14 h-14 rounded-m3-md object-cover border-2 border-transparent hover:border-m3-primary cursor-pointer transition-all";
-          thumb.onclick = () => {
-            document.getElementById('modalMainImg').src = imgSrc;
+          thumb.alt = `${p.name} - ảnh ${idx + 1}`;
+          thumb.dataset.noWm = '1';
+          thumb.setAttribute('draggable', 'false');
+          thumb.className = "w-full h-full object-cover pointer-events-none select-none";
+
+          thumbBtn.appendChild(thumb);
+          thumbBtn.onclick = () => {
+            if (mainImgEl) mainImgEl.src = imgSrc;
+            setActiveThumb(idx);
+            thumbBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
           };
-          gallery.appendChild(thumb);
+
+          thumbButtons.push(thumbBtn);
+          gallery.appendChild(thumbBtn);
         });
+
+        if (mainImgEl && !p.image) mainImgEl.src = galleryList[0];
+        setActiveThumb(activeIdx);
       }
 
       // Xử lý giá trong Modal: Nếu được bật trong Google Sheet thì hiện giá
@@ -2366,15 +2739,22 @@
       }
       if (p.show_price && p.price) {
         priceSection.innerHTML = `
-          <div class="inline-flex items-baseline gap-2 px-3 py-1.5 rounded-m3-lg bg-m3-primary-container text-m3-on-primary-container my-1">
-            <span class="text-base font-bold text-m3-primary">${formatVND(p.price)}</span>
-            ${p.original_price ? `<span class="text-xs text-m3-outline line-through">${formatVND(p.original_price)}</span>` : ''}
+          <div class="inline-flex items-baseline gap-2 px-3 py-1.5 rounded-m3-lg bg-[#32001e]/90 border border-[#f7b77a]/35 my-1">
+            <span class="text-base font-bold text-[#fde047]">${formatVND(p.price)}</span>
+            ${p.original_price ? `<span class="text-xs text-[#f2e2da]/60 line-through">${formatVND(p.original_price)}</span>` : ''}
+          </div>
+        `;
+      } else if (p.isPreOrder) {
+        priceSection.innerHTML = `
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-m3-md bg-[#32001e]/90 text-[#fde047] border border-[#fde047]/40 my-1">
+            <span class="material-symbols-outlined text-sm text-[#fde047]">event_available</span>
+            <span class="text-xs font-bold">Nhận đặt trước (Pre-Order)</span>
           </div>
         `;
       } else {
         priceSection.innerHTML = `
-          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-m3-md bg-emerald-50 text-emerald-700 border border-emerald-200 my-1">
-            <span class="material-symbols-outlined text-sm text-emerald-600 fill">check_circle</span>
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-m3-md bg-emerald-950/70 text-emerald-300 border border-emerald-400/35 my-1">
+            <span class="material-symbols-outlined text-sm text-emerald-400 fill">check_circle</span>
             <span class="text-xs font-bold">${p.status === 'Hết Hàng' ? 'Tạm hết hàng' : 'Mẫu có sẵn tại tiệm Q7'}</span>
           </div>
         `;
@@ -2408,12 +2788,12 @@
               btn.type = 'button';
               btn.className = `px-3 py-1.5 rounded-m3-lg text-xs font-semibold transition-all border flex items-center gap-1.5 cursor-pointer ${
                 isSelected 
-                  ? 'bg-m3-primary text-white border-m3-primary shadow-xs' 
+                  ? 'bg-[#f28832] text-[#32001e] border-[#fde047] font-extrabold shadow-md' 
                   : isOOS 
-                    ? 'bg-gray-100 text-gray-400 border-gray-200 line-through opacity-70'
-                    : 'bg-m3-surface-container text-m3-on-surface border-m3-outline-variant/40 hover:bg-m3-surface-container-high'
+                    ? 'bg-[#32001e]/40 text-[#f2e2da]/45 border-[#f7b77a]/15 line-through opacity-70'
+                    : 'bg-[#32001e]/80 text-[#fce2cc] border-[#f7b77a]/30 hover:bg-[#6b1831]'
               }`;
-              btn.innerHTML = `<span>${item.name}</span>` + (item.price && p.show_price ? `<span class="opacity-80 text-[10px] font-normal">(${formatVND(item.price)})</span>` : '');
+              btn.innerHTML = `<span>${item.name}</span>` + (item.price && p.show_price ? `<span class="opacity-85 text-[10px] font-normal">(${formatVND(item.price)})</span>` : '');
               btn.onclick = () => selectModalSize(i);
               sizeChips.appendChild(btn);
             });
@@ -2423,15 +2803,22 @@
           if (priceSection) {
             if (p.show_price && s.price) {
               priceSection.innerHTML = `
-                <div class="inline-flex items-baseline gap-2 px-3 py-1.5 rounded-m3-lg bg-m3-primary-container text-m3-on-primary-container my-1">
-                  <span class="text-base font-bold text-m3-primary">${formatVND(s.price)}</span>
-                  ${p.original_price ? `<span class="text-xs text-m3-outline line-through">${formatVND(p.original_price)}</span>` : ''}
+                <div class="inline-flex items-baseline gap-2 px-3 py-1.5 rounded-m3-lg bg-[#32001e]/90 border border-[#f7b77a]/35 my-1">
+                  <span class="text-base font-bold text-[#fde047]">${formatVND(s.price)}</span>
+                  ${p.original_price ? `<span class="text-xs text-[#f2e2da]/60 line-through">${formatVND(p.original_price)}</span>` : ''}
+                </div>
+              `;
+            } else if (p.isPreOrder) {
+              priceSection.innerHTML = `
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-m3-md bg-[#32001e]/90 text-[#fde047] border border-[#fde047]/40 my-1">
+                  <span class="material-symbols-outlined text-sm text-[#fde047]">event_available</span>
+                  <span class="text-xs font-bold">Nhận đặt trước (Pre-Order)</span>
                 </div>
               `;
             } else {
               priceSection.innerHTML = `
-                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-m3-md bg-emerald-50 text-emerald-700 border border-emerald-200 my-1">
-                  <span class="material-symbols-outlined text-sm text-emerald-600 fill">check_circle</span>
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-m3-md bg-emerald-950/70 text-emerald-300 border border-emerald-400/35 my-1">
+                  <span class="material-symbols-outlined text-sm text-emerald-400 fill">check_circle</span>
                   <span class="text-xs font-bold">${s.ton !== null && s.ton <= 0 ? 'Size này tạm hết' : 'Mẫu có sẵn tại tiệm Q7'}</span>
                 </div>
               `;
@@ -2440,25 +2827,30 @@
 
           // 3. Cập nhật Số lượng tồn kho của Size
           if (stockStatusEl) {
-            if (s.ton !== null) {
+            if (p.isPreOrder) {
+              stockStatusEl.textContent = '● Nhận đặt trước (Pre-Order)';
+              stockStatusEl.className = 'font-bold text-xs text-[#fde047]';
+            } else if (s.ton !== null) {
               if (s.ton <= 0) {
                 stockStatusEl.textContent = '● Tạm hết size này';
-                stockStatusEl.className = 'font-bold text-xs text-rose-500';
+                stockStatusEl.className = 'font-bold text-xs text-rose-400';
               } else if (s.ton <= 3) {
                 stockStatusEl.textContent = `● Chỉ còn ${s.ton} bé`;
-                stockStatusEl.className = 'font-bold text-xs text-amber-600';
+                stockStatusEl.className = 'font-bold text-xs text-[#f7b77a]';
               } else {
                 stockStatusEl.textContent = `● Còn ${s.ton} bé`;
-                stockStatusEl.className = 'font-bold text-xs text-emerald-600';
+                stockStatusEl.className = 'font-bold text-xs text-emerald-300';
               }
             } else {
               stockStatusEl.textContent = '● Còn hàng';
-              stockStatusEl.className = 'font-bold text-xs text-emerald-600';
+              stockStatusEl.className = 'font-bold text-xs text-emerald-300';
             }
           }
 
           // 4. Cập nhật link Zalo tự động gắn Size và Giá
-          let msg = `Chào shop Gấu Bông Q7, mình muốn tư vấn đặt mẫu: ${p.name} - ${s.name}`;
+          let msg = p.isPreOrder
+            ? `Chào shop Gấu Bông Q7, mình muốn đặt Pre-Order mẫu: ${p.name} - ${s.name}`
+            : `Chào shop Gấu Bông Q7, mình muốn tư vấn đặt mẫu: ${p.name} - ${s.name}`;
           if (p.show_price && s.price) {
             msg += ` (Giá: ${formatVND(s.price)})`;
           }
@@ -2484,7 +2876,9 @@
     }
 
     function updateZaloLink(p) {
-      const msg = `Chào shop Gấu Bông Q7, mình muốn tư vấn và hỏi thông tin mẫu: ${p.name}`;
+      const msg = p.isPreOrder
+        ? `Chào shop Gấu Bông Q7, mình muốn đặt Pre-Order mẫu: ${p.name}`
+        : `Chào shop Gấu Bông Q7, mình muốn tư vấn và hỏi thông tin mẫu: ${p.name}`;
       document.getElementById('modalZaloBtn').href = `https://zalo.me/0333870846?text=${encodeURIComponent(msg)}`;
     }
 
