@@ -1,0 +1,341 @@
+/* ============================================================================
+   GẤU BÔNG Q7 (gaubongquan7.com) — PLUG-AND-PLAY THEME TOKENS & UTILITIES
+   Add a new theme simply by cloning a [data-gbq7-theme="<id>"] block below
+   and registering matching visual/particle metadata in themes/gbq7-themes.js.
+   ============================================================================ */
+
+:root,
+[data-gbq7-theme="noel"] {
+  --gb-mode: dark;
+  --gb-bg-page: linear-gradient(160deg, #32001e 0%, #581227 48%, #3a0720 100%);
+  --gb-bg-page-solid: #32001e;
+  --gb-bg-header: rgba(50, 0, 30, 0.92);
+  --gb-bg-footer: #240015;
+  --gb-bg-hero: linear-gradient(135deg, #32001e 0%, #6b1831 52%, #4d0929 100%);
+  --gb-bg-card: linear-gradient(145deg, rgba(77, 9, 41, 0.96) 0%, rgba(93, 17, 49, 0.95) 55%, rgba(58, 7, 32, 0.96) 100%);
+  --gb-bg-card-solid: rgba(77, 9, 41, 0.94);
+  --gb-bg-card-alt: rgba(50, 0, 30, 0.72);
+  --gb-bg-modal: linear-gradient(145deg, #4d0929 0%, #32001e 100%);
+  --gb-bg-input: #32001e;
+  --gb-bg-pill: #4d0929;
+  --gb-bg-pill-hover: #6b1831;
+  --gb-border-subtle: rgba(247, 183, 122, 0.25);
+  --gb-border-card: rgba(247, 183, 122, 0.35);
+  --gb-border-strong: rgba(253, 224, 71, 0.55);
+  --gb-text-heading: #fffbf5;
+  --gb-text-title: #fce2cc;
+  --gb-text-body: #f2e2da;
+  --gb-text-muted: rgba(242, 226, 218, 0.78);
+  --gb-text-accent: #f7b77a;
+  --gb-accent: #f28832;
+  --gb-accent-hover: #f7b77a;
+  --gb-on-accent: #32001e;
+  --gb-accent-preorder: #fde047;
+  --gb-accent-preorder-hover: #fef08a;
+  --gb-on-preorder: #32001e;
+  --gb-preorder-badge-bg: rgba(50, 0, 30, 0.85);
+  --gb-preorder-badge-border: rgba(253, 224, 71, 0.4);
+  --gb-btn-sec-bg: #6b1831;
+  --gb-btn-sec-hover: #8c3447;
+  --gb-btn-sec-text: #fce2cc;
+  --gb-card-hover-shadow: 0 0 0 3px #f7b77a, 0 0 28px 6px rgba(253, 224, 71, 0.55), 0 0 12px 2px rgba(242, 136, 50, 0.72), 0 16px 38px rgba(0, 0, 0, 0.5);
+  --gb-card-hover-border: #fde047;
+  --gb-card-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+  --gb-intro-bg: linear-gradient(180deg, #16000d 0%, #32001e 55%, #1d0011 100%);
+  --gb-hero-ghost-fill: rgba(255, 251, 245, 0.24);
+  --gb-hero-ghost-stroke: rgba(253, 224, 71, 0.52);
+  --gb-hero-line2: #f7b77a;
+  --gb-hero-badge-bg: rgba(247, 183, 122, 0.2);
+  --gb-scroll-bar: linear-gradient(90deg, #6b1831, #f28832, #f7b77a);
+  --gb-status-in-bg: rgba(6, 78, 59, 0.72);
+  --gb-status-in-text: #6ee7b7;
+  --gb-status-in-border: rgba(52, 211, 153, 0.35);
+  --gb-status-out-bg: rgba(136, 19, 55, 0.78);
+  --gb-status-out-text: #fecdd3;
+  --gb-status-out-border: rgba(251, 113, 133, 0.45);
+  --gb-focus-ring: #fde047;
+}
+
+[data-gbq7-theme="sakura"] {
+  --gb-mode: light;
+  --gb-bg-page: linear-gradient(135deg, #fff5f8 0%, #fffafb 55%, #fdf2f8 100%);
+  --gb-bg-page-solid: #fff8f8;
+  --gb-bg-header: rgba(255, 255, 255, 0.92);
+  --gb-bg-footer: #f5e2e6;
+  --gb-bg-hero: linear-gradient(135deg, #ffd9e2 0%, #fbebee 52%, #fffbeb 100%);
+  --gb-bg-card: #ffffff;
+  --gb-bg-card-solid: rgba(255, 255, 255, 0.95);
+  --gb-bg-card-alt: #fdf1f3;
+  --gb-bg-modal: linear-gradient(145deg, #ffffff 0%, #fff5f8 100%);
+  --gb-bg-input: #ffffff;
+  --gb-bg-pill: #fbebee;
+  --gb-bg-pill-hover: #f5e2e6;
+  --gb-border-subtle: rgba(213, 194, 198, 0.55);
+  --gb-border-card: rgba(244, 63, 94, 0.22);
+  --gb-border-strong: rgba(185, 29, 87, 0.55);
+  --gb-text-heading: #21191b;
+  --gb-text-title: #b91d57;
+  --gb-text-body: #514347;
+  --gb-text-muted: #75565f;
+  --gb-text-accent: #b91d57;
+  --gb-accent: #b91d57;
+  --gb-accent-hover: #9e1447;
+  --gb-on-accent: #ffffff;
+  --gb-accent-preorder: #7c3aed;
+  --gb-accent-preorder-hover: #6d28d9;
+  --gb-on-preorder: #ffffff;
+  --gb-preorder-badge-bg: #f5f3ff;
+  --gb-preorder-badge-border: #ddd6fe;
+  --gb-btn-sec-bg: #fbebee;
+  --gb-btn-sec-hover: #f5e2e6;
+  --gb-btn-sec-text: #21191b;
+  --gb-card-hover-shadow: 0 0 0 4px #fb7185, 0 0 24px 4px rgba(244, 63, 94, 0.42);
+  --gb-card-hover-border: #f43f5e;
+  --gb-card-shadow: 0 6px 18px rgba(140, 29, 64, 0.08);
+  --gb-intro-bg: linear-gradient(180deg, #fff5f8 0%, #ffd9e2 55%, #fff8fa 100%);
+  --gb-hero-ghost-fill: #21191b;
+  --gb-hero-ghost-stroke: rgba(185, 29, 87, 0.25);
+  --gb-hero-line2: #b91d57;
+  --gb-hero-badge-bg: rgba(255, 255, 255, 0.78);
+  --gb-scroll-bar: linear-gradient(90deg, #f43f5e, #ec4899, #f59e0b);
+  --gb-status-in-bg: #ecfdf5;
+  --gb-status-in-text: #047857;
+  --gb-status-in-border: #a7f3d0;
+  --gb-status-out-bg: #fff1f2;
+  --gb-status-out-text: #be123c;
+  --gb-status-out-border: #fecdd3;
+  --gb-focus-ring: #b91d57;
+}
+
+/* ============================================================================
+   SEMANTIC THEME CLASSES (SHARED ACROSS ALL 6 PAGES)
+   ============================================================================ */
+html,
+body.gb-page {
+  background-color: var(--gb-bg-page-solid);
+  color: var(--gb-text-body);
+}
+
+body.gb-page {
+  background: var(--gb-bg-page) fixed !important;
+  background-color: var(--gb-bg-page-solid) !important;
+  color: var(--gb-text-body) !important;
+}
+
+.gb-header {
+  background: var(--gb-bg-header) !important;
+  border-color: var(--gb-border-subtle) !important;
+}
+
+.gb-footer {
+  background: var(--gb-bg-footer) !important;
+  border-color: var(--gb-border-subtle) !important;
+  color: var(--gb-text-body) !important;
+}
+
+.gb-hero {
+  background: var(--gb-bg-hero) !important;
+  border-color: var(--gb-border-card) !important;
+  color: var(--gb-text-heading) !important;
+}
+
+.gb-card {
+  background: var(--gb-bg-card) !important;
+  border-color: var(--gb-border-card) !important;
+  color: var(--gb-text-heading) !important;
+  box-shadow: var(--gb-card-shadow);
+}
+
+.gb-card-solid {
+  background: var(--gb-bg-card-solid) !important;
+  border-color: var(--gb-border-card) !important;
+  color: var(--gb-text-body) !important;
+}
+
+.gb-card-alt {
+  background: var(--gb-bg-card-alt) !important;
+  border-color: var(--gb-border-subtle) !important;
+  color: var(--gb-text-body) !important;
+}
+
+.gb-modal {
+  background: var(--gb-bg-modal) !important;
+  border-color: var(--gb-border-card) !important;
+  color: var(--gb-text-heading) !important;
+}
+
+.gb-input {
+  background-color: var(--gb-bg-input) !important;
+  color: var(--gb-text-heading) !important;
+  border-color: var(--gb-border-card) !important;
+}
+.gb-input::placeholder {
+  color: var(--gb-text-muted) !important;
+}
+.gb-input:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--gb-focus-ring);
+}
+
+.gb-pill {
+  background-color: var(--gb-bg-pill) !important;
+  color: var(--gb-text-title) !important;
+  border-color: var(--gb-border-card) !important;
+}
+.gb-pill-hover:hover {
+  background-color: var(--gb-bg-pill-hover) !important;
+}
+
+.gb-btn-primary {
+  background-color: var(--gb-accent) !important;
+  color: var(--gb-on-accent) !important;
+}
+.gb-btn-primary:hover {
+  background-color: var(--gb-accent-hover) !important;
+}
+
+.gb-btn-secondary {
+  background-color: var(--gb-btn-sec-bg) !important;
+  color: var(--gb-btn-sec-text) !important;
+  border-color: var(--gb-border-card) !important;
+}
+.gb-btn-secondary:hover {
+  background-color: var(--gb-btn-sec-hover) !important;
+}
+
+.gb-btn-preorder {
+  background-color: var(--gb-accent-preorder) !important;
+  color: var(--gb-on-preorder) !important;
+}
+.gb-btn-preorder:hover {
+  background-color: var(--gb-accent-preorder-hover) !important;
+}
+
+.gb-badge-preorder {
+  background-color: var(--gb-preorder-badge-bg) !important;
+  color: var(--gb-accent-preorder) !important;
+  border-color: var(--gb-preorder-badge-border) !important;
+}
+
+.gb-status-in {
+  background-color: var(--gb-status-in-bg) !important;
+  color: var(--gb-status-in-text) !important;
+  border-color: var(--gb-status-in-border) !important;
+}
+
+.gb-status-out {
+  background-color: var(--gb-status-out-bg) !important;
+  color: var(--gb-status-out-text) !important;
+  border-color: var(--gb-status-out-border) !important;
+}
+
+.gb-text-heading { color: var(--gb-text-heading) !important; }
+.gb-text-title   { color: var(--gb-text-title) !important; }
+.gb-text-body    { color: var(--gb-text-body) !important; }
+.gb-text-muted   { color: var(--gb-text-muted) !important; }
+.gb-text-accent  { color: var(--gb-text-accent) !important; }
+.gb-text-preorder { color: var(--gb-accent-preorder) !important; }
+.gb-border-subtle { border-color: var(--gb-border-subtle) !important; }
+.gb-border-card   { border-color: var(--gb-border-card) !important; }
+.gb-border-strong { border-color: var(--gb-border-strong) !important; }
+
+.gb-scroll-progress {
+  background: var(--gb-scroll-bar) !important;
+}
+
+/* ============================================================================
+   ADMIN CARDS / MODALS / CHECKBOX PEERS COMPATIBILITY
+   ============================================================================ */
+.glass-card {
+  background: var(--gb-bg-card-solid) !important;
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--gb-border-card) !important;
+  box-shadow: var(--gb-card-shadow);
+  color: var(--gb-text-body) !important;
+}
+.glass-card h1,
+.glass-card h2,
+.glass-card h3,
+.glass-card .gb-text-heading {
+  color: var(--gb-text-heading) !important;
+}
+.glass-card input:not([type="checkbox"]):not([type="range"]),
+.glass-card textarea,
+.glass-card select,
+#editorModal input:not([type="checkbox"]):not([type="range"]),
+#editorModal textarea,
+#editorModal select {
+  background-color: var(--gb-bg-input) !important;
+  color: var(--gb-text-heading) !important;
+  border-color: var(--gb-border-card) !important;
+}
+.glass-card label:not([class*="gb-btn-"]),
+#editorModal label:not([class*="gb-btn-"]) {
+  color: var(--gb-text-title) !important;
+}
+
+/* Disable CSS transitions momentarily during instant theme switch to avoid laggy sticky/blur repaints */
+html.gb-theme-switching *,
+html.gb-theme-switching *::before,
+html.gb-theme-switching *::after {
+  transition: none !important;
+}
+
+.gb-thumb-active {
+  border-color: var(--gb-card-hover-border) !important;
+  box-shadow: 0 0 0 3px var(--gb-accent) !important;
+  opacity: 1 !important;
+  transform: scale(1.06);
+}
+
+/* Multi-category checkboxes in store-settings.html */
+.ed-cat-pill {
+  background-color: var(--gb-bg-pill);
+  color: var(--gb-text-title);
+  border-color: var(--gb-border-card);
+}
+.peer:checked + .ed-cat-pill {
+  background-color: var(--gb-accent) !important;
+  color: var(--gb-on-accent) !important;
+  border-color: var(--gb-border-strong) !important;
+}
+.peer:checked + .ed-cat-pill-preorder {
+  background-color: var(--gb-accent-preorder) !important;
+  color: var(--gb-on-preorder) !important;
+  border-color: var(--gb-accent-preorder-hover) !important;
+}
+
+/* ============================================================================
+   SAKURA THEME SUBPAGE & SECTION OVERRIDES
+   (Applies cleanly whenever [data-gbq7-theme="sakura"] is active)
+   ============================================================================ */
+[data-gbq7-theme="sakura"] #heroBanner #heroTitleLine2 {
+  color: var(--gb-hero-line2) !important;
+}
+[data-gbq7-theme="sakura"] #heroBanner .noel-ghost-base {
+  fill: var(--gb-hero-ghost-fill) !important;
+  stroke: var(--gb-hero-ghost-stroke) !important;
+}
+[data-gbq7-theme="sakura"] .card-popout-sakura {
+  background: var(--gb-bg-card) !important;
+  border-color: var(--gb-border-card) !important;
+  color: var(--gb-text-heading) !important;
+  box-shadow: var(--gb-card-shadow) !important;
+}
+@media (hover: hover) {
+  .card-popout-sakura:hover {
+    border-color: var(--gb-card-hover-border) !important;
+    box-shadow: var(--gb-card-hover-shadow) !important;
+  }
+}
+
+/* Sakura settings dark-class neutralization */
+[data-gbq7-theme="noel"] .gb-sub-light-fix .text-slate-900,
+[data-gbq7-theme="noel"] .gb-sub-light-fix .text-slate-800 {
+  color: var(--gb-text-heading) !important;
+}
+[data-gbq7-theme="noel"] .gb-sub-light-fix .text-slate-700,
+[data-gbq7-theme="noel"] .gb-sub-light-fix .text-slate-600,
+[data-gbq7-theme="noel"] .gb-sub-light-fix .text-slate-500 {
+  color: var(--gb-text-body) !important;
+}

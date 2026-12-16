@@ -1,10 +1,16 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <meta name="gbq7-ver" content="v2026.12.15-01" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Thống Kê & Phân Tích Chi Tiết - Gấu Bông Q7</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%238c1d40'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle'%3E🧸%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2332001e'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle'%3E🎄%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="themes/gbq7-theme.css?v=2026.12.15-01" />
+  <script src="themes/gbq7-themes.js?v=2026.12.15-01"></script>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
@@ -13,168 +19,166 @@
   <style>
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background: linear-gradient(135deg, #fff5f8 0%, #fffafb 55%, #fdf2f8 100%);
-      color: #1f1a1b;
-    }
-    .glass-card {
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(251, 113, 133, 0.22);
-      box-shadow: 0 10px 30px -10px rgba(140, 29, 64, 0.08);
     }
   </style>
 </head>
-<body class="min-h-screen pb-16">
+<body class="gb-page min-h-screen pb-16">
   <!-- 🔒 Màn hình khoá mật khẩu Admin (080219) -->
-  <div id="adminLockOverlay" class="fixed inset-0 z-[100] bg-rose-50/95 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-sm w-full p-6 sm:p-7 shadow-2xl border border-rose-100 text-center space-y-4">
-      <div class="w-14 h-14 mx-auto rounded-full bg-rose-100 text-rose-600 flex items-center justify-center text-2xl shadow-xs">📊</div>
+  <div id="adminLockOverlay" style="background:var(--gb-bg-page);" class="fixed inset-0 z-[100] backdrop-blur-md flex items-center justify-center p-4">
+    <div class="gb-modal rounded-3xl max-w-sm w-full p-6 sm:p-7 shadow-2xl border text-center space-y-4">
+      <div class="gb-pill w-14 h-14 mx-auto rounded-full border flex items-center justify-center text-2xl shadow-xs">📊</div>
       <div>
-        <h2 class="text-lg font-extrabold text-slate-900">Thống Kê Gấu Bông Q7</h2>
-        <p class="text-xs text-slate-500 mt-1">Nhập mật khẩu quản trị viên để xem phân tích chi tiết</p>
+        <h2 class="text-lg font-extrabold gb-text-heading">Thống Kê Gấu Bông Q7</h2>
+        <p class="text-xs gb-text-muted mt-1">Nhập mật khẩu quản trị viên để xem phân tích chi tiết</p>
       </div>
       <form onsubmit="unlockAnalytics(event)" class="space-y-3">
-        <input id="adminPassInput" type="password" inputmode="numeric" autofocus placeholder="Nhập mật khẩu..." class="w-full px-4 py-2.5 rounded-full border border-rose-200 text-center text-sm font-bold tracking-widest focus:outline-none focus:ring-2 focus:ring-rose-400">
-        <p id="adminPassErr" class="text-xs font-bold text-rose-600 hidden">Mật khẩu chưa đúng, vui lòng thử lại!</p>
-        <button type="submit" class="w-full py-2.5 rounded-full text-sm font-bold bg-rose-600 text-white hover:bg-rose-700 transition-colors shadow-sm cursor-pointer">
+        <input id="adminPassInput" type="password" inputmode="numeric" autofocus placeholder="Nhập mật khẩu..." class="gb-input w-full px-4 py-2.5 rounded-full border text-center text-sm font-bold tracking-widest">
+        <p id="adminPassErr" class="text-xs font-bold gb-text-accent hidden">Mật khẩu chưa đúng, vui lòng thử lại!</p>
+        <button type="submit" class="gb-btn-primary w-full py-2.5 rounded-full text-sm font-bold transition-colors shadow-sm cursor-pointer">
           🔓 Mở Khoá Thống Kê
         </button>
       </form>
-      <a href="index.html" class="inline-block text-xs font-semibold text-slate-500 hover:text-rose-600">← Quay lại Cửa Hàng</a>
+      <a href="index.html" class="inline-block text-xs font-semibold gb-text-muted hover:opacity-80">← Quay lại Cửa Hàng</a>
     </div>
   </div>
 
   <!-- Header -->
-  <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-rose-100">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <a href="index.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-rose-50 text-rose-700 hover:bg-rose-100 transition-colors">
-          <span class="material-symbols-outlined text-base">arrow_back</span>
-          Quay lại Cửa Hàng
+  <header class="gb-header sticky top-0 z-40 backdrop-blur-md border-b">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 min-h-14 py-2 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+        <a href="index.html" class="gb-pill gb-pill-hover inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-bold border transition-colors shrink-0">
+          <span class="material-symbols-outlined text-sm sm:text-base">arrow_back</span>
+          <span class="hidden sm:inline">Quay lại Cửa Hàng</span>
+          <span class="sm:hidden">Cửa Hàng</span>
         </a>
-        <div class="hidden sm:block">
-          <h1 class="text-base sm:text-lg font-extrabold text-slate-900 flex items-center gap-2">
-            📊 Trung Tâm Phân Tích & Thống Kê — Gấu Bông Q7
+        <div class="hidden md:block min-w-0">
+          <h1 class="text-base sm:text-lg font-extrabold gb-text-heading flex items-center gap-2 truncate">
+            📊 Trung Tâm Phân Tích &amp; Thống Kê — Gấu Bông Q7
           </h1>
         </div>
       </div>
 
-      <div class="flex items-center gap-2">
-        <span id="liveSyncBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
-          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-          Đang đồng bộ dữ liệu...
+      <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap justify-end">
+        <span id="liveSyncBadge" class="gb-status-in inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-bold border">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span class="hidden sm:inline">Đang đồng bộ dữ liệu...</span>
+          <span class="sm:hidden">Live</span>
         </span>
-        <button onclick="loadAllAnalytics()" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-bold bg-rose-600 text-white hover:bg-rose-700 transition-colors cursor-pointer">
-          <span class="material-symbols-outlined text-sm">refresh</span>
-          Làm mới
+        <button id="themeSwitchBtn" onclick="GBQ7Theme.toggle()" title="Đổi giao diện Web" class="gb-pill gb-pill-hover inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-[11px] sm:text-xs font-bold border transition-colors cursor-pointer">
+          <span id="themeSwitchIcon">🎄</span>
+          <span id="themeSwitchLabel">Noel</span>
         </button>
-        <button onclick="lockAnalytics()" title="Khoá lại trang thống kê" class="px-2.5 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors cursor-pointer">
+        <button onclick="loadAllAnalytics()" class="gb-btn-primary inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-bold transition-colors cursor-pointer whitespace-nowrap">
+          <span class="material-symbols-outlined text-sm">refresh</span>
+          <span class="hidden sm:inline">Làm mới</span>
+        </button>
+        <button onclick="lockAnalytics()" title="Khoá lại trang thống kê" class="gb-pill gb-pill-hover px-2.5 py-1.5 rounded-full text-[11px] sm:text-xs font-bold border transition-colors cursor-pointer">
           🔒
         </button>
       </div>
     </div>
   </header>
 
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 space-y-6">
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-6 space-y-6 overflow-x-hidden">
 
     <!-- 1. KPI Summary Row -->
     <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
       <div class="glass-card rounded-3xl p-5">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Tổng Lượt Xem Web</span>
-          <span class="w-9 h-9 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center">
+          <span class="text-xs font-bold uppercase tracking-wider gb-text-muted">Tổng Lượt Xem Web</span>
+          <span class="gb-pill w-9 h-9 rounded-2xl border gb-text-accent flex items-center justify-center">
             <span class="material-symbols-outlined text-lg">trending_up</span>
           </span>
         </div>
-        <div id="kpiPageviews" class="text-3xl font-extrabold text-slate-900 mt-2">...</div>
-        <p class="text-xs text-emerald-600 font-semibold mt-1">Ghi nhận trực tiếp theo thời gian thực</p>
+        <div id="kpiPageviews" class="text-3xl font-extrabold gb-text-heading mt-2">...</div>
+        <p class="text-xs gb-text-accent font-semibold mt-1">Ghi nhận trực tiếp theo thời gian thực</p>
       </div>
 
       <div class="glass-card rounded-3xl p-5">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Tổng Bấm Chốt Đơn (CTA)</span>
-          <span class="w-9 h-9 rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center">
+          <span class="text-xs font-bold uppercase tracking-wider gb-text-muted">Tổng Bấm Chốt Đơn (CTA)</span>
+          <span class="gb-pill w-9 h-9 rounded-2xl border gb-text-accent flex items-center justify-center">
             <span class="material-symbols-outlined text-lg">chat</span>
           </span>
         </div>
-        <div id="kpiTotalActions" class="text-3xl font-extrabold text-slate-900 mt-2">...</div>
-        <p id="kpiActionBreakdown" class="text-xs text-slate-500 font-medium mt-1">Zalo + Maps + Gọi Hotline</p>
+        <div id="kpiTotalActions" class="text-3xl font-extrabold gb-text-heading mt-2">...</div>
+        <p id="kpiActionBreakdown" class="text-xs gb-text-muted font-medium mt-1">Zalo + Maps + Gọi Hotline</p>
       </div>
 
       <div class="glass-card rounded-3xl p-5">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Tỷ Lệ Chuyển Đổi</span>
-          <span class="w-9 h-9 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center">
+          <span class="text-xs font-bold uppercase tracking-wider gb-text-muted">Tỷ Lệ Chuyển Đổi</span>
+          <span class="gb-status-in w-9 h-9 rounded-2xl border flex items-center justify-center">
             <span class="material-symbols-outlined text-lg">ads_click</span>
           </span>
         </div>
-        <div id="kpiConvRate" class="text-3xl font-extrabold text-emerald-600 mt-2">...</div>
-        <p class="text-xs text-slate-500 font-medium mt-1">Khách bấm liên hệ / Tổng lượt xem</p>
+        <div id="kpiConvRate" class="text-3xl font-extrabold gb-text-accent mt-2">...</div>
+        <p class="text-xs gb-text-muted font-medium mt-1">Khách bấm liên hệ / Tổng lượt xem</p>
       </div>
 
       <div class="glass-card rounded-3xl p-5">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Thiết Bị Truy Cập</span>
-          <span class="w-9 h-9 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center">
+          <span class="text-xs font-bold uppercase tracking-wider gb-text-muted">Thiết Bị Truy Cập</span>
+          <span class="gb-pill w-9 h-9 rounded-2xl border gb-text-preorder flex items-center justify-center">
             <span class="material-symbols-outlined text-lg">smartphone</span>
           </span>
         </div>
-        <div id="kpiMobileRatio" class="text-3xl font-extrabold text-slate-900 mt-2">...</div>
-        <p id="kpiDeviceDetail" class="text-xs text-slate-500 font-medium mt-1">Mobile vs Desktop</p>
+        <div id="kpiMobileRatio" class="text-3xl font-extrabold gb-text-heading mt-2">...</div>
+        <p id="kpiDeviceDetail" class="text-xs gb-text-muted font-medium mt-1">Mobile vs Desktop</p>
       </div>
     </section>
 
     <!-- 2. Charts Row: Nguồn khách & Hành động Click -->
-    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-      <div class="glass-card rounded-3xl p-6">
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6 min-w-0">
+      <div class="glass-card rounded-3xl p-4 sm:p-6 min-w-0 overflow-hidden">
         <div class="flex items-center justify-between mb-4">
           <div>
-            <h2 class="text-base font-extrabold text-slate-900">🧭 Khách Hàng Đến Từ Đâu? (Traffic Sources)</h2>
-            <p class="text-xs text-slate-500">Tự động nhận diện qua Referrer & UTM Link (Facebook, Google, TikTok, Zalo, QR...)</p>
+            <h2 class="text-base font-extrabold gb-text-heading">🧭 Khách Hàng Đến Từ Đâu? (Traffic Sources)</h2>
+            <p class="text-xs gb-text-muted">Tự động nhận diện qua Referrer &amp; UTM Link (Facebook, Google, TikTok, Zalo, QR...)</p>
           </div>
         </div>
-        <div class="h-64 flex items-center justify-center">
+        <div class="relative w-full min-w-0 h-64 flex items-center justify-center overflow-hidden">
           <canvas id="sourceChart"></canvas>
         </div>
       </div>
 
-      <div class="glass-card rounded-3xl p-6">
+      <div class="glass-card rounded-3xl p-4 sm:p-6 min-w-0 overflow-hidden">
         <div class="flex items-center justify-between mb-4">
           <div>
-            <h2 class="text-base font-extrabold text-slate-900">🎯 Khách Click Vào Gì Nhiều Nhất?</h2>
-            <p class="text-xs text-slate-500">Đo lường chi tiết từng nút tương tác mua hàng & chỉ đường</p>
+            <h2 class="text-base font-extrabold gb-text-heading">🎯 Khách Click Vào Gì Nhiều Nhất?</h2>
+            <p class="text-xs gb-text-muted">Đo lường chi tiết từng nút tương tác mua hàng &amp; chỉ đường</p>
           </div>
         </div>
-        <div class="h-64">
+        <div class="relative w-full min-w-0 h-64 overflow-hidden">
           <canvas id="actionChart"></canvas>
         </div>
       </div>
     </section>
 
     <!-- 3. Peak Hours & Top Products -->
-    <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <section class="grid grid-cols-1 lg:grid-cols-3 gap-6 min-w-0">
       <!-- Peak Hours -->
-      <div class="glass-card rounded-3xl p-6 lg:col-span-1">
-        <h2 class="text-base font-extrabold text-slate-900 mb-1">⏰ Khung Giờ Vàng Truy Cập</h2>
-        <p class="text-xs text-slate-500 mb-4">Giờ Việt Nam (UTC+7) — Giúp bố trí nhân sự trực Zalo</p>
-        <div class="h-64">
+      <div class="glass-card rounded-3xl p-4 sm:p-6 lg:col-span-1 min-w-0 overflow-hidden">
+        <h2 class="text-base font-extrabold gb-text-heading mb-1">⏰ Khung Giờ Vàng Truy Cập</h2>
+        <p class="text-xs gb-text-muted mb-4">Giờ Việt Nam (UTC+7) — Giúp bố trí nhân sự trực Zalo</p>
+        <div class="relative w-full min-w-0 h-64 overflow-hidden">
           <canvas id="hourChart"></canvas>
         </div>
       </div>
 
       <!-- Top Viewed Products Table -->
-      <div class="glass-card rounded-3xl p-6 lg:col-span-2">
+      <div class="glass-card rounded-3xl p-4 sm:p-6 lg:col-span-2 min-w-0 overflow-hidden">
         <div class="flex items-center justify-between mb-4">
           <div>
-            <h2 class="text-base font-extrabold text-slate-900">🧸 Top Mẫu Gấu Được Bấm Xem Nhiều Nhất</h2>
-            <p class="text-xs text-slate-500">Xếp hạng dựa trên lượt click mở xem chi tiết từng sản phẩm trên web</p>
+            <h2 class="text-base font-extrabold gb-text-heading">🧸 Top Mẫu Gấu Được Bấm Xem Nhiều Nhất</h2>
+            <p class="text-xs gb-text-muted">Xếp hạng dựa trên lượt click mở xem chi tiết từng sản phẩm trên web</p>
           </div>
-          <span id="productCountBadge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-700">Đang tải...</span>
+          <span id="productCountBadge" class="gb-pill border px-2.5 py-1 rounded-full text-xs font-bold gb-text-accent">Đang tải...</span>
         </div>
 
         <div class="overflow-x-auto max-h-80 overflow-y-auto pr-1">
           <table class="w-full text-left border-collapse">
-            <thead class="sticky top-0 bg-white/95 text-[11px] uppercase text-slate-500 border-b border-rose-100">
+            <thead class="gb-card-alt sticky top-0 text-[11px] uppercase gb-text-muted border-b gb-border-subtle">
               <tr>
                 <th class="py-2.5 px-2">Hạng</th>
                 <th class="py-2.5 px-2">Mẫu Gấu Bông</th>
@@ -182,8 +186,8 @@
                 <th class="py-2.5 px-2 text-right">Lượt Xem Chi Tiết</th>
               </tr>
             </thead>
-            <tbody id="topProductsBody" class="divide-y divide-rose-50 text-sm">
-              <tr><td colspan="4" class="py-8 text-center text-slate-400">Đang tổng hợp dữ liệu từng mẫu gấu...</td></tr>
+            <tbody id="topProductsBody" class="divide-y gb-border-subtle text-sm">
+              <tr><td colspan="4" class="py-8 text-center gb-text-muted">Đang tổng hợp dữ liệu từng mẫu gấu...</td></tr>
             </tbody>
           </table>
         </div>
@@ -192,39 +196,39 @@
 
     <!-- 4. Trạng thái 3 Công Cụ Miễn Phí (Built-in + Microsoft Clarity + Google Analytics 4) -->
     <section class="glass-card rounded-3xl p-6">
-      <h2 class="text-base font-extrabold text-slate-900 mb-1">🔌 Trạng Thái Hệ Thống Đo Lường 3-Trong-1 (100% Miễn Phí)</h2>
-      <p class="text-xs text-slate-500 mb-4">Hệ thống đã được tích hợp sẵn bộ khung của cả 3 nền tảng miễn phí tốt nhất hiện nay.</p>
+      <h2 class="text-base font-extrabold gb-text-heading mb-1">🔌 Trạng Thái Hệ Thống Đo Lường 3-Trong-1 (100% Miễn Phí)</h2>
+      <p class="text-xs gb-text-muted mb-4">Hệ thống đã được tích hợp sẵn bộ khung của cả 3 nền tảng miễn phí tốt nhất hiện nay.</p>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
         <!-- Tool 1 -->
-        <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200">
+        <div class="gb-card-alt p-4 rounded-2xl border">
           <div class="flex items-center justify-between mb-2">
-            <span class="font-bold text-sm text-emerald-900">1. Bộ Đếm Nội Bộ (Live)</span>
-            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-600 text-white">ĐANG CHẠY</span>
+            <span class="font-bold text-sm gb-text-heading">1. Bộ Đếm Nội Bộ (Live)</span>
+            <span class="gb-status-in border px-2 py-0.5 rounded-full text-[10px] font-bold">ĐANG CHẠY</span>
           </div>
-          <p class="text-xs text-emerald-800">Tự động đếm lượt xem, nguồn Facebook/Google/TikTok, click Zalo/Maps/Hotline & từng mẫu gấu theo thời gian thực ngay tại trang này.</p>
+          <p class="text-xs gb-text-body">Tự động đếm lượt xem, nguồn Facebook/Google/TikTok, click Zalo/Maps/Hotline &amp; từng mẫu gấu theo thời gian thực ngay tại trang này.</p>
         </div>
 
         <!-- Tool 2: Clarity -->
-        <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200">
+        <div class="gb-card-alt p-4 rounded-2xl border">
           <div class="flex items-center justify-between mb-2">
-            <span class="font-bold text-sm text-emerald-900">2. Microsoft Clarity</span>
-            <span id="clarityStatusBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-600 text-white">ĐANG CHẠY (zkita9udlg)</span>
+            <span class="font-bold text-sm gb-text-heading">2. Microsoft Clarity</span>
+            <span id="clarityStatusBadge" class="gb-status-in border px-2 py-0.5 rounded-full text-[10px] font-bold">ĐANG CHẠY (zkita9udlg)</span>
           </div>
-          <p class="text-xs text-emerald-800 mb-2">Đã kết nối! Tự động quay video màn hình khách lướt web & Bản đồ nhiệt Heatmap (100% miễn phí).</p>
-          <a href="https://clarity.microsoft.com/projects/view/zkita9udlg/dashboard" target="_blank" class="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 underline">
+          <p class="text-xs gb-text-body mb-2">Đã kết nối! Tự động quay video màn hình khách lướt web &amp; Bản đồ nhiệt Heatmap (100% miễn phí).</p>
+          <a href="https://clarity.microsoft.com/projects/view/zkita9udlg/dashboard" target="_blank" class="inline-flex items-center gap-1 text-xs font-bold gb-text-accent underline">
             Mở Microsoft Clarity Dashboard ↗
           </a>
         </div>
 
         <!-- Tool 3: GA4 -->
-        <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200">
+        <div class="gb-card-alt p-4 rounded-2xl border">
           <div class="flex items-center justify-between mb-2">
-            <span class="font-bold text-sm text-emerald-900">3. Google Analytics 4</span>
-            <span id="ga4StatusBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-600 text-white">ĐANG CHẠY (G-TX0DMCYJCY)</span>
+            <span class="font-bold text-sm gb-text-heading">3. Google Analytics 4</span>
+            <span id="ga4StatusBadge" class="gb-status-in border px-2 py-0.5 rounded-full text-[10px] font-bold">ĐANG CHẠY (G-TX0DMCYJCY)</span>
           </div>
-          <p class="text-xs text-emerald-800 mb-2">Đã kết nối! Xem nhân khẩu học (Quận/Huyện TP.HCM), thiết bị & sự kiện chuyển đổi thời gian thực.</p>
-          <a href="https://analytics.google.com/analytics/web/#/p566074648/reports/intelligenthome" target="_blank" class="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 underline">
+          <p class="text-xs gb-text-body mb-2">Đã kết nối! Xem nhân khẩu học (Quận/Huyện TP.HCM), thiết bị &amp; sự kiện chuyển đổi thời gian thực.</p>
+          <a href="https://analytics.google.com/analytics/web/#/p566074648/reports/intelligenthome" target="_blank" class="inline-flex items-center gap-1 text-xs font-bold gb-text-accent underline">
             Mở Google Analytics 4 Dashboard ↗
           </a>
         </div>
@@ -383,26 +387,36 @@
         tbody.innerHTML = ranked.map((p, idx) => {
           const rankBadge = idx === 0 ? '🥇 #1' : idx === 1 ? '🥈 #2' : idx === 2 ? '🥉 #3' : `#${idx + 1}`;
           return `
-            <tr class="hover:bg-rose-50/50 transition-colors">
-              <td class="py-2.5 px-2 font-bold text-xs ${idx < 3 ? 'text-rose-600' : 'text-slate-400'}">${rankBadge}</td>
+            <tr class="hover:opacity-95 transition-colors">
+              <td class="py-2.5 px-2 font-bold text-xs ${idx < 3 ? 'gb-text-accent' : 'gb-text-muted'}">${rankBadge}</td>
               <td class="py-2.5 px-2">
                 <div class="flex items-center gap-2.5">
-                  <img src="${p.image}" alt="${p.name}" class="w-10 h-10 rounded-xl object-cover bg-rose-50 flex-shrink-0 border border-rose-100" onerror="this.style.display='none'">
-                  <span class="font-semibold text-slate-800 text-xs sm:text-sm line-clamp-1">${p.name}</span>
+                  <img src="${p.image}" alt="${p.name}" class="gb-card-alt w-10 h-10 rounded-xl object-cover flex-shrink-0 border gb-border-subtle" onerror="this.style.display='none'">
+                  <span class="font-semibold gb-text-heading text-xs sm:text-sm line-clamp-1">${p.name}</span>
                 </div>
               </td>
-              <td class="py-2.5 px-2 hidden sm:table-cell text-xs text-slate-500">${p.category_name}</td>
-              <td class="py-2.5 px-2 text-right font-extrabold text-rose-700">${p.views.toLocaleString('vi-VN')}</td>
+              <td class="py-2.5 px-2 hidden sm:table-cell text-xs gb-text-muted">${p.category_name}</td>
+              <td class="py-2.5 px-2 text-right font-extrabold gb-text-accent">${p.views.toLocaleString('vi-VN')}</td>
             </tr>
           `;
         }).join('');
       }
 
       const now = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
-      badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Đã cập nhật lúc ${now}`;
+      badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> <span class="hidden sm:inline">Đã cập nhật lúc </span>${now}`;
+    }
+
+    let lastChartDatasets = null;
+    function getActiveChartTheme() {
+      return window.GBQ7Theme
+        ? window.GBQ7Theme.getTheme(window.GBQ7Theme.getThemeId())
+        : { chartText: '#fce2cc', chartGrid: 'rgba(247,183,122,0.16)', chartBorder: '#4d0929', chartLineColor: '#f28832', chartLineFill: 'rgba(242,136,50,0.22)' };
     }
 
     function renderSourceChart(data) {
+      if (!lastChartDatasets) lastChartDatasets = {};
+      lastChartDatasets.source = data;
+      const t = getActiveChartTheme();
       const ctx = document.getElementById('sourceChart').getContext('2d');
       if (sourceChartInstance) sourceChartInstance.destroy();
       const total = data.reduce((a, b) => a + b, 0);
@@ -414,20 +428,23 @@
             data: total === 0 ? [0, 0, 0, 0, 1] : data,
             backgroundColor: ['#1877F2', '#EA4335', '#000000', '#0068FF', '#f43f5e'],
             borderWidth: 2,
-            borderColor: '#ffffff'
+            borderColor: t.chartBorder
           }]
         },
         options: {
           responsive: true,
           maintainAspectRatio: false,
           plugins: {
-            legend: { position: 'right', labels: { font: { family: 'Plus Jakarta Sans', size: 12 } } }
+            legend: { position: window.innerWidth < 640 ? 'bottom' : 'right', labels: { color: t.chartText, boxWidth: 12, font: { family: 'Plus Jakarta Sans', size: 11 } } }
           }
         }
       });
     }
 
     function renderActionChart(data) {
+      if (!lastChartDatasets) lastChartDatasets = {};
+      lastChartDatasets.action = data;
+      const t = getActiveChartTheme();
       const ctx = document.getElementById('actionChart').getContext('2d');
       if (actionChartInstance) actionChartInstance.destroy();
       actionChartInstance = new Chart(ctx, {
@@ -445,12 +462,18 @@
           responsive: true,
           maintainAspectRatio: false,
           plugins: { legend: { display: false } },
-          scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
+          scales: {
+            x: { ticks: { color: t.chartText }, grid: { color: t.chartGrid } },
+            y: { beginAtZero: true, ticks: { precision: 0, color: t.chartText }, grid: { color: t.chartGrid } }
+          }
         }
       });
     }
 
     function renderHourChart(data) {
+      if (!lastChartDatasets) lastChartDatasets = {};
+      lastChartDatasets.hour = data;
+      const t = getActiveChartTheme();
       const ctx = document.getElementById('hourChart').getContext('2d');
       if (hourChartInstance) hourChartInstance.destroy();
       hourChartInstance = new Chart(ctx, {
@@ -460,22 +483,32 @@
           datasets: [{
             label: 'Lượt truy cập',
             data: data,
-            borderColor: '#e11d48',
-            backgroundColor: 'rgba(244, 63, 94, 0.14)',
+            borderColor: t.chartLineColor,
+            backgroundColor: t.chartLineFill,
             fill: true,
             tension: 0.4,
             pointRadius: 4,
-            pointBackgroundColor: '#e11d48'
+            pointBackgroundColor: t.chartLineColor
           }]
         },
         options: {
           responsive: true,
           maintainAspectRatio: false,
           plugins: { legend: { display: false } },
-          scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
+          scales: {
+            x: { ticks: { color: t.chartText }, grid: { color: t.chartGrid } },
+            y: { beginAtZero: true, ticks: { precision: 0, color: t.chartText }, grid: { color: t.chartGrid } }
+          }
         }
       });
     }
+
+    window.onGbq7ThemeChange = function () {
+      if (!lastChartDatasets) return;
+      if (lastChartDatasets.source) renderSourceChart(lastChartDatasets.source);
+      if (lastChartDatasets.action) renderActionChart(lastChartDatasets.action);
+      if (lastChartDatasets.hour) renderHourChart(lastChartDatasets.hour);
+    };
 
     const ADMIN_AUTH_KEY = 'gbq7_admin_unlocked';
     let analyticsLoaded = false;

@@ -19,10 +19,13 @@
   <meta property="og:type" content="article" />
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2332001e'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle'%3E🎄%3C/text%3E%3C/svg%3E" />
+  <meta name="gbq7-ver" content="v2026.12.15-01" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="themes/gbq7-theme.css?v=2026.12.15-01" />
+  <script src="themes/gbq7-themes.js?v=2026.12.15-01"></script>
   <script>
     tailwind.config = {
       theme: {
@@ -56,68 +59,74 @@
     }
   </style>
 </head>
-<body class="bg-gradient-to-b from-[#32001e] via-[#450625] to-[#581227] text-[#fce2cc] min-h-screen flex flex-col">
+<body class="gb-page min-h-screen flex flex-col">
 
   <!-- Header -->
-  <header class="sticky top-0 z-40 bg-[#32001e]/92 backdrop-blur-md border-b border-[#f7b77a]/20 shadow-md">
+  <header class="gb-header sticky top-0 z-40 backdrop-blur-md shadow-md">
     <div class="max-w-5xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2">
-        <a href="index.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-[#4d0929] text-[#fce2cc] border border-[#f7b77a]/30 hover:bg-[#6b1831] transition-colors">
+        <a href="index.html" class="gb-pill gb-pill-hover inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition-colors">
           ← Trang Chủ
         </a>
-        <a href="blog.html" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-bold bg-[#4d0929] text-[#f7b77a] border border-[#f7b77a]/25 hover:bg-[#6b1831] transition-colors">
+        <a href="blog.html" class="gb-pill gb-pill-hover inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-bold transition-colors">
           📝 Blog Q7
         </a>
       </div>
-      <a href="https://zalo.me/0333870846" target="_blank" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#f28832] text-[#32001e] hover:bg-[#f7b77a] transition-colors shadow-sm">
-        📲 Zalo 0333.870.846
-      </a>
+      <div class="flex items-center gap-2">
+        <button id="themeSwitchBtn" type="button" onclick="window.GBQ7Theme && window.GBQ7Theme.toggle()" class="gb-pill gb-pill-hover inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition-colors cursor-pointer" title="Đổi giao diện Noel / Sakura">
+          <span id="themeSwitchIcon">❄️</span>
+          <span id="themeSwitchLabel" class="hidden sm:inline">Noel</span>
+        </button>
+        <a href="https://zalo.me/0333870846" target="_blank" class="gb-btn-primary px-3.5 py-1.5 rounded-full text-xs font-bold transition-colors shadow-sm">
+          📲 Zalo 0333.870.846
+        </a>
+      </div>
     </div>
   </header>
 
   <main class="max-w-5xl mx-auto px-3 sm:px-6 py-7 space-y-8 flex-grow">
 
     <!-- Hero Title -->
-    <section class="rounded-3xl bg-gradient-to-br from-[#6b1831]/90 via-[#4d0929] to-[#32001e] p-6 sm:p-8 border border-[#f7b77a]/30 shadow-xl space-y-3">
+    <section class="gb-hero rounded-3xl p-6 sm:p-8 shadow-xl space-y-3">
       <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
-        <span class="px-3 py-1 rounded-full bg-[#f28832] text-[#32001e]">🎄 HƯỚNG DẪN TÌM ĐƯỜNG &amp; MUA GẤU 24/7</span>
-        <time datetime="2026-11-30" class="px-3 py-1 rounded-full bg-[#32001e]/80 text-[#f7b77a] border border-[#f7b77a]/30">📅 30/11/2026</time>
+        <span class="gb-btn-primary px-3 py-1 rounded-full">🎄 HƯỚNG DẪN TÌM ĐƯỜNG &amp; MUA GẤU 24/7</span>
+        <time datetime="2026-11-30" class="gb-pill px-3 py-1 rounded-full">📅 30/11/2026</time>
       </div>
-      <h1 class="text-2xl sm:text-4xl font-cute font-bold text-[#fffbf5] leading-tight">
+      <h1 class="text-2xl sm:text-4xl font-cute font-bold gb-text-heading leading-tight">
         Tìm Đường Đến Gấu Bông Quận 7 &amp; Cách Nhận Gấu Nhanh Trong 1 Nốt Nhạc
       </h1>
-      <p class="text-sm sm:text-base text-[#fce2cc]/90 leading-relaxed max-w-3xl">
-        Địa chỉ tiệm tại <strong class="text-[#f7b77a]">90 Đường 77, Phường Tân Quy, Quận 7, TP.HCM</strong> (ngay góc ngã tư Đ. Số 30 × Đ. Số 77, gần Lotte Mart Nam Sài Gòn &amp; Nguyễn Thị Thập). Xem bản đồ mũi tên chỉ đường, mốc nhận biết bên ngoài và lưu ý trước khi ghé hoặc đặt ship gấp ban đêm!
+      <p class="text-sm sm:text-base gb-text-body leading-relaxed max-w-3xl">
+        Địa chỉ tiệm tại <strong class="gb-text-accent">90 Đường 77, Phường Tân Quy, Quận 7, TP.HCM</strong> (ngay góc ngã tư Đ. Số 30 × Đ. Số 77, gần Lotte Mart Nam Sài Gòn &amp; Nguyễn Thị Thập). Xem bản đồ mũi tên chỉ đường, mốc nhận biết bên ngoài và lưu ý trước khi ghé hoặc đặt ship gấp ban đêm!
       </p>
       <div class="flex flex-wrap gap-2 pt-1">
-        <a href="https://www.google.com/maps/dir/?api=1&destination=10.7413342,106.7056507&travelmode=driving" target="_blank" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold bg-[#f28832] text-[#32001e] hover:bg-[#f7b77a] shadow-sm transition-colors">
+        <a href="https://www.google.com/maps/dir/?api=1&destination=10.7413342,106.7056507&travelmode=driving" target="_blank" class="gb-btn-primary inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold shadow-sm transition-colors">
           🧭 Chỉ Đường Từ Vị Trí Của Bạn (Google Maps)
         </a>
-        <a href="tel:0333870846" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold bg-[#32001e]/85 text-[#fce2cc] border border-[#f7b77a]/35 hover:bg-[#6b1831] transition-colors">
+        <a href="tel:0333870846" class="gb-pill gb-pill-hover inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold transition-colors">
           📞 Gọi Shop: 0333.870.846
         </a>
-        <a href="https://www.facebook.com/gaubongq7" target="_blank" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold bg-[#32001e]/85 text-[#f7b77a] border border-[#f7b77a]/35 hover:bg-[#6b1831] transition-colors">
+        <a href="https://www.facebook.com/gaubongq7" target="_blank" class="gb-pill gb-pill-hover inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold transition-colors">
           📘 Inbox fb.com/gaubongq7
         </a>
       </div>
     </section>
 
     <!-- 1. BẢN ĐỒ HÌNH CHỤP GOOGLE MAP VỚI ĐƯỜNG MŨI TÊN CHẠY -->
-    <section class="bg-[#4d0929]/95 rounded-3xl p-5 sm:p-7 border border-[#f7b77a]/25 shadow-lg space-y-4">
+    <section class="gb-card-solid rounded-3xl p-5 sm:p-7 shadow-lg space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <span class="text-xs font-bold text-[#f7b77a] uppercase tracking-wider">Bước 1 · Chọn đúng tuyến cho Xe máy hoặc Ô tô</span>
-          <h2 class="text-xl sm:text-2xl font-cute font-bold text-[#fffbf5]">
+          <span class="text-xs font-bold gb-text-accent uppercase tracking-wider">Bước 1 · Chọn đúng tuyến cho Xe máy hoặc Ô tô</span>
+          <h2 class="text-xl sm:text-2xl font-cute font-bold gb-text-heading">
             🗺️ Bản Đồ 2 Tuyến Đường Vào 90 Đường 77 (Xe Máy &amp; Xe Hơi)
           </h2>
         </div>
-        <span class="text-[11px] font-bold px-3 py-1 rounded-full bg-[#32001e]/80 text-[#f7b77a] border border-[#f7b77a]/30">
+        <span class="gb-pill text-[11px] font-bold px-3 py-1 rounded-full">
           ✨ Mũi tên vàng chỉ 2 hướng vào shop
         </span>
       </div>
 
       <!-- Animated Route Map Container (Zoom rộng đủ cả 2 tuyến đường) -->
-      <div class="relative w-full rounded-2xl overflow-hidden border-2 border-[#f7b77a]/40 shadow-md bg-[#32001e]">
+      <div class="relative w-full rounded-2xl overflow-hidden border-2 gb-border shadow-md">
         <img src="images/guide/map-route-q7.jpg" alt="Bản đồ 2 tuyến đường vào Gấu Bông Quận 7: Xe máy từ Lê Văn Lương và Ô tô từ Nguyễn Thị Thập qua Đ. Số 32" class="w-full h-auto block select-none">
         <!-- SVG Đường Mũi Tên Vàng Gold Chuyển Động -->
         <svg viewBox="0 0 1024 469" class="absolute inset-0 w-full h-full pointer-events-none" preserveAspectRatio="none">
@@ -156,196 +165,196 @@
         </svg>
 
         <!-- Nhãn chú thích 2 đường gọn trên góc -->
-        <div class="hidden sm:flex flex-col gap-1 absolute top-2.5 left-2.5 bg-[#32001e]/90 backdrop-blur-xs px-3 py-2 rounded-xl border border-[#f7b77a]/35 shadow-sm text-[11px] font-bold text-[#fffbf5]">
-          <div>🛵 <span class="text-[#f7b77a]">Xe máy:</span> Lê Văn Lương ➔ Hẻm 355/358 ➔ Đ. Số 77 <span class="text-[#f28832]">(Không cho xe hơi)</span></div>
-          <div>🚗 <span class="text-[#f7b77a]">Xe hơi / Ô tô:</span> Nguyễn Thị Thập ➔ HASAKI ➔ Đ. Số 32 ➔ Đ. Số 77</div>
+        <div class="hidden sm:flex flex-col gap-1 absolute top-2.5 left-2.5 gb-card-solid backdrop-blur-xs px-3 py-2 rounded-xl shadow-sm text-[11px] font-bold gb-text-heading">
+          <div>🛵 <span class="gb-text-accent">Xe máy:</span> Lê Văn Lương ➔ Hẻm 355/358 ➔ Đ. Số 77 <span class="gb-text-accent">(Không cho xe hơi)</span></div>
+          <div>🚗 <span class="gb-text-accent">Xe hơi / Ô tô:</span> Nguyễn Thị Thập ➔ HASAKI ➔ Đ. Số 32 ➔ Đ. Số 77</div>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm text-[#fce2cc]">
-        <div class="p-4 rounded-2xl bg-[#32001e]/65 border border-[#f7b77a]/25 space-y-1">
-          <div class="font-extrabold text-[#f7b77a]">🛵 Đường 1 — Xe máy (Từ Lê Văn Lương vào, KHÔNG cho xe hơi):</div>
-          <p>Từ Nguyễn Thị Thập (phía Lotte Mart) rẽ lên <strong class="text-[#fffbf5]">Đường Lê Văn Lương</strong>, rẽ phải vào <strong class="text-[#fffbf5]">Hẻm 355/358 Lê Văn Lương</strong>, chạy thẳng qua <strong class="text-[#fffbf5]">Đường số 28</strong> vào <strong class="text-[#fffbf5]">Đ. Số 77</strong> là tới 90 Đ. Số 77. <em>(Lưu ý: Đường này hẹp, không cho xe hơi đi vào).</em></p>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm gb-text-body">
+        <div class="p-4 rounded-2xl gb-card-alt space-y-1">
+          <div class="font-extrabold gb-text-accent">🛵 Đường 1 — Xe máy (Từ Lê Văn Lương vào, KHÔNG cho xe hơi):</div>
+          <p>Từ Nguyễn Thị Thập (phía Lotte Mart) rẽ lên <strong class="gb-text-heading">Đường Lê Văn Lương</strong>, rẽ phải vào <strong class="gb-text-heading">Hẻm 355/358 Lê Văn Lương</strong>, chạy thẳng qua <strong class="gb-text-heading">Đường số 28</strong> vào <strong class="gb-text-heading">Đ. Số 77</strong> là tới 90 Đ. Số 77. <em>(Lưu ý: Đường này hẹp, không cho xe hơi đi vào).</em></p>
         </div>
-        <div class="p-4 rounded-2xl bg-[#32001e]/65 border border-[#f7b77a]/25 space-y-1">
-          <div class="font-extrabold text-[#f7b77a]">🚗 Đường 2 — Ô tô / Xe hơi (Đi đường Nguyễn Thị Thập ➔ Đ. Số 32):</div>
-          <p>Xe hơi vui lòng chạy thẳng <strong class="text-[#fffbf5]">Nguyễn Thị Thập</strong> tới <strong class="text-[#fffbf5]">ngã tư Đ. Số 32</strong> (ngay khúc <strong class="text-[#fffbf5]">HASAKI</strong>) rồi rẽ vào <strong class="text-[#fffbf5]">Đ. Số 32</strong>, chạy thẳng lên gặp <strong class="text-[#fffbf5]">Đ. Số 77</strong> rẽ trái là tới ngay trước cổng shop (đường rộng, đỗ xe thoải mái).</p>
+        <div class="p-4 rounded-2xl gb-card-alt space-y-1">
+          <div class="font-extrabold gb-text-accent">🚗 Đường 2 — Ô tô / Xe hơi (Đi đường Nguyễn Thị Thập ➔ Đ. Số 32):</div>
+          <p>Xe hơi vui lòng chạy thẳng <strong class="gb-text-heading">Nguyễn Thị Thập</strong> tới <strong class="gb-text-heading">ngã tư Đ. Số 32</strong> (ngay khúc <strong class="gb-text-heading">HASAKI</strong>) rồi rẽ vào <strong class="gb-text-heading">Đ. Số 32</strong>, chạy thẳng lên gặp <strong class="gb-text-heading">Đ. Số 77</strong> rẽ trái là tới ngay trước cổng shop (đường rộng, đỗ xe thoải mái).</p>
         </div>
       </div>
     </section>
 
     <!-- 2. VỊ TRÍ NHÌN TỪ NGOÀI THẤY GÌ LÀ MỐC -->
-    <section class="bg-[#4d0929]/95 rounded-3xl p-5 sm:p-7 border border-[#f7b77a]/25 shadow-lg space-y-4">
+    <section class="gb-card-solid rounded-3xl p-5 sm:p-7 shadow-lg space-y-4">
       <div>
-        <span class="text-xs font-bold text-[#f7b77a] uppercase tracking-wider">Bước 2 · Mốc nhận biết bên ngoài</span>
-        <h2 class="text-xl sm:text-2xl font-cute font-bold text-[#fffbf5]">
+        <span class="text-xs font-bold gb-text-accent uppercase tracking-wider">Bước 2 · Mốc nhận biết bên ngoài</span>
+        <h2 class="text-xl sm:text-2xl font-cute font-bold gb-text-heading">
           🏢 Nhìn Từ Ngoài Đường Thấy Gì Để Không Đi Lố?
         </h2>
-        <p class="text-xs sm:text-sm text-[#fce2cc]/90 mt-1">
-          Tới đúng <strong class="text-[#f7b77a]">90 Đường 77, P. Tân Quy, Quận 7</strong> (ngay sát góc giao <strong class="text-[#fffbf5]">Đ. Số 30 × Đ. Số 77</strong>), bạn nhìn bên ngoài mặt tiền sẽ thấy ngay 2 dấu hiệu rất dễ nhận ra:
+        <p class="text-xs sm:text-sm gb-text-body mt-1">
+          Tới đúng <strong class="gb-text-accent">90 Đường 77, P. Tân Quy, Quận 7</strong> (ngay sát góc giao <strong class="gb-text-heading">Đ. Số 30 × Đ. Số 77</strong>), bạn nhìn bên ngoài mặt tiền sẽ thấy ngay 2 dấu hiệu rất dễ nhận ra:
         </p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="rounded-2xl overflow-hidden border border-[#f7b77a]/25 bg-[#32001e]/65">
+        <div class="rounded-2xl overflow-hidden gb-card-alt">
           <img src="images/guide/storefront-90-duong77.jpg" alt="Mặt tiền 90 Đường 77 cổng Đồng Kiến Phát và bảng hiệu Xe điện Khánh Chương" class="w-full h-60 sm:h-72 object-cover">
           <div class="p-4 text-xs sm:text-sm space-y-1.5">
-            <div class="font-extrabold text-[#fffbf5]">1️⃣ Cổng "ĐỒNG KIẾN PHÁT" &amp; Bảng "XE ĐIỆN KHÁNH CHƯƠNG"</div>
-            <p class="text-[#fce2cc]/85 leading-relaxed">
-              Bên trái là cổng vào toà nhà có bảng xám chữ vàng <strong class="text-[#f7b77a]">dkp ĐỒNG KIẾN PHÁT</strong>, ngay kế bên là bảng hiệu màu vàng <strong class="text-[#f7b77a]">KHÁNH CHƯƠNG - QUẬN 7 (số 90 Đường 77)</strong>.
+            <div class="font-extrabold gb-text-heading">1️⃣ Cổng "ĐỒNG KIẾN PHÁT" &amp; Bảng "XE ĐIỆN KHÁNH CHƯƠNG"</div>
+            <p class="gb-text-body leading-relaxed">
+              Bên trái là cổng vào toà nhà có bảng xám chữ vàng <strong class="gb-text-accent">dkp ĐỒNG KIẾN PHÁT</strong>, ngay kế bên là bảng hiệu màu vàng <strong class="gb-text-accent">KHÁNH CHƯƠNG - QUẬN 7 (số 90 Đường 77)</strong>.
             </p>
           </div>
         </div>
-        <div class="rounded-2xl overflow-hidden border border-[#f7b77a]/25 bg-[#32001e]/65">
+        <div class="rounded-2xl overflow-hidden gb-card-alt">
           <img src="images/guide/corner-duong30-duong77.jpg" alt="Góc giao lộ Đường Số 30 và Đường Số 77 Tân Quy Quận 7" class="w-full h-60 sm:h-72 object-cover">
           <div class="p-4 text-xs sm:text-sm space-y-1.5">
-            <div class="font-extrabold text-[#fffbf5]">2️⃣ Ngay Góc Ngã Tư Đường Số 30 × Đường Số 77</div>
-            <p class="text-[#fce2cc]/85 leading-relaxed">
-              Đường rộng rãi, đậu xe máy/ô tô thoải mái ngay trước cổng. Khi tới nơi bạn cứ đứng trước cổng <strong class="text-[#f7b77a]">Đồng Kiến Phát (90 Đường 77)</strong> rồi nhắn hoặc gọi cô chủ nhé!
+            <div class="font-extrabold gb-text-heading">2️⃣ Ngay Góc Ngã Tư Đường Số 30 × Đường Số 77</div>
+            <p class="gb-text-body leading-relaxed">
+              Đường rộng rãi, đậu xe máy/ô tô thoải mái ngay trước cổng. Khi tới nơi bạn cứ đứng trước cổng <strong class="gb-text-accent">Đồng Kiến Phát (90 Đường 77)</strong> rồi nhắn hoặc gọi cô chủ nhé!
             </p>
           </div>
         </div>
       </div>
 
       <!-- Note nổi bật ngay cuối Bước 2 -->
-      <div class="rounded-2xl bg-[#6b1831] border-2 border-[#f7b77a]/50 p-4 text-xs sm:text-sm text-[#fffbf5] font-semibold flex items-start gap-2.5 shadow-sm">
+      <div class="rounded-2xl gb-hero border-2 p-4 text-xs sm:text-sm gb-text-heading font-semibold flex items-start gap-2.5 shadow-sm">
         <span class="text-lg leading-none">🎄</span>
         <div>
-          <strong class="text-[#f7b77a]">Lưu ý quan trọng:</strong> Shop bán online, <strong>không bày hàng sẵn bên ngoài</strong> nên bạn vui lòng xem <strong>Bước 3</strong> bên dưới để liên hệ shop đặt hàng trước khi ghé nhận gấu nhé!
+          <strong class="gb-text-accent">Lưu ý quan trọng:</strong> Shop bán online, <strong>không bày hàng sẵn bên ngoài</strong> nên bạn vui lòng xem <strong>Bước 3</strong> bên dưới để liên hệ shop đặt hàng trước khi ghé nhận gấu nhé!
         </div>
       </div>
     </section>
 
     <!-- 3. CÁCH MUA GẤU & LƯU Ý SHIP GẤP 24/7 -->
-    <section class="bg-[#4d0929]/95 rounded-3xl p-5 sm:p-7 border border-[#f7b77a]/25 shadow-lg space-y-5">
+    <section class="gb-card-solid rounded-3xl p-5 sm:p-7 shadow-lg space-y-5">
       <div>
-        <span class="text-xs font-bold text-[#f7b77a] uppercase tracking-wider">Bước 3 · Quy trình mua gấu siêu nhanh</span>
-        <h2 class="text-xl sm:text-2xl font-cute font-bold text-[#fffbf5]">
+        <span class="text-xs font-bold gb-text-accent uppercase tracking-wider">Bước 3 · Quy trình mua gấu siêu nhanh</span>
+        <h2 class="text-xl sm:text-2xl font-cute font-bold gb-text-heading">
           🧸 Cách Đặt &amp; Nhận Gấu Bông Tại Shop (Mở 24/7)
         </h2>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
-        <div class="p-4 rounded-2xl bg-[#32001e]/65 border border-[#f7b77a]/25 space-y-2">
-          <div class="w-8 h-8 rounded-full bg-[#f28832] text-[#32001e] font-extrabold flex items-center justify-center">1</div>
-          <h3 class="font-bold text-[#fffbf5] text-base">Chọn mẫu &amp; Nhắn trước khi qua</h3>
-          <p class="text-[#fce2cc]/85 leading-relaxed">
-            Trước khi ghé (hoặc khi vừa tới cổng), bạn vào website <strong class="text-[#f7b77a]">gaubongquan7.com</strong> chọn mẫu, rồi <strong class="text-[#fffbf5]">inbox Zalo (0333.870.846)</strong>, <strong class="text-[#fffbf5]">Facebook (fb.com/gaubongq7)</strong> hoặc <strong class="text-[#fffbf5]">gọi điện trực tiếp</strong> để báo mẫu &amp; size.
+        <div class="p-4 rounded-2xl gb-card-alt space-y-2">
+          <div class="w-8 h-8 rounded-full gb-btn-primary font-extrabold flex items-center justify-center">1</div>
+          <h3 class="font-bold gb-text-heading text-base">Chọn mẫu &amp; Nhắn trước khi qua</h3>
+          <p class="gb-text-body leading-relaxed">
+            Trước khi ghé (hoặc khi vừa tới cổng), bạn vào website <strong class="gb-text-accent">gaubongquan7.com</strong> chọn mẫu, rồi <strong class="gb-text-heading">inbox Zalo (0333.870.846)</strong>, <strong class="gb-text-heading">Facebook (fb.com/gaubongq7)</strong> hoặc <strong class="gb-text-heading">gọi điện trực tiếp</strong> để báo mẫu &amp; size.
           </p>
         </div>
 
-        <div class="p-4 rounded-2xl bg-[#32001e]/65 border border-[#f7b77a]/25 space-y-2">
-          <div class="w-8 h-8 rounded-full bg-[#f28832] text-[#32001e] font-extrabold flex items-center justify-center">2</div>
-          <h3 class="font-bold text-[#fffbf5] text-base">Cô chủ đem gấu xuống tận nơi</h3>
-          <p class="text-[#fce2cc]/85 leading-relaxed">
-            Cô chủ sẽ gói sẵn gấu kèm <strong class="text-[#f7b77a]">túi quà xinh xắn &amp; thiệp viết tay</strong> rồi <strong class="text-[#fffbf5]">mang xuống tận cổng</strong> giao trực tiếp cho bạn — nhanh gọn, không cần gửi xe hay leo lầu chờ đợi.
+        <div class="p-4 rounded-2xl gb-card-alt space-y-2">
+          <div class="w-8 h-8 rounded-full gb-btn-primary font-extrabold flex items-center justify-center">2</div>
+          <h3 class="font-bold gb-text-heading text-base">Cô chủ đem gấu xuống tận nơi</h3>
+          <p class="gb-text-body leading-relaxed">
+            Cô chủ sẽ gói sẵn gấu kèm <strong class="gb-text-accent">túi quà xinh xắn &amp; thiệp viết tay</strong> rồi <strong class="gb-text-heading">mang xuống tận cổng</strong> giao trực tiếp cho bạn — nhanh gọn, không cần gửi xe hay leo lầu chờ đợi.
           </p>
         </div>
 
-        <div class="p-4 rounded-2xl bg-[#32001e]/65 border border-[#f7b77a]/25 space-y-2">
-          <div class="w-8 h-8 rounded-full bg-[#f7b77a] text-[#32001e] font-extrabold flex items-center justify-center">3</div>
-          <h3 class="font-bold text-[#fffbf5] text-base">Nhận ship gấp kể cả đêm khuya</h3>
-          <p class="text-[#fce2cc]/85 leading-relaxed">
-            Cần tặng quà bất ngờ buổi tối hay đêm khuya? Shop nhận <strong class="text-[#fffbf5]">ship hoả tốc 24/7</strong> qua Grab/Ahamove. <strong class="text-[#f7b77a]">Lưu ý: Khách đặt ship vui lòng chuyển khoản trước</strong> để shop lên đơn giao ngay nhé!
+        <div class="p-4 rounded-2xl gb-card-alt space-y-2">
+          <div class="w-8 h-8 rounded-full gb-btn-primary font-extrabold flex items-center justify-center">3</div>
+          <h3 class="font-bold gb-text-heading text-base">Nhận ship gấp kể cả đêm khuya</h3>
+          <p class="gb-text-body leading-relaxed">
+            Cần tặng quà bất ngờ buổi tối hay đêm khuya? Shop nhận <strong class="gb-text-heading">ship hoả tốc 24/7</strong> qua Grab/Ahamove. <strong class="gb-text-accent">Lưu ý: Khách đặt ship vui lòng chuyển khoản trước</strong> để shop lên đơn giao ngay nhé!
           </p>
         </div>
       </div>
 
-      <div class="rounded-2xl bg-gradient-to-r from-[#6b1831] to-[#a80008] text-[#fffbf5] p-4 sm:p-5 border border-[#f7b77a]/40 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+      <div class="rounded-2xl gb-hero gb-text-heading p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
         <div class="text-xs sm:text-sm">
-          <div class="font-extrabold text-sm sm:text-base text-[#f7b77a]">⚠️ Lưu ý nhỏ khi đặt Ship Hoả Tốc (đặc biệt đơn đêm khuya):</div>
-          <div class="opacity-95 mt-0.5">Để tránh đơn ảo và kịp tài xế giao gấp trong 15–30 phút, khách đặt ship vui lòng <strong>chuyển khoản trước</strong> giúp shop nha.</div>
+          <div class="font-extrabold text-sm sm:text-base gb-text-accent">⚠️ Lưu ý nhỏ khi đặt Ship Hoả Tốc (đặc biệt đơn đêm khuya):</div>
+          <div class="gb-text-body opacity-95 mt-0.5">Để tránh đơn ảo và kịp tài xế giao gấp trong 15–30 phút, khách đặt ship vui lòng <strong>chuyển khoản trước</strong> giúp shop nha.</div>
         </div>
-        <a href="https://zalo.me/0333870846" target="_blank" class="px-4 py-2 rounded-full bg-[#f28832] text-[#32001e] font-extrabold text-xs whitespace-nowrap hover:bg-[#f7b77a] shadow-sm transition-colors">
+        <a href="https://zalo.me/0333870846" target="_blank" class="gb-btn-primary px-4 py-2 rounded-full font-extrabold text-xs whitespace-nowrap shadow-sm transition-colors">
           Nhắn Zalo Chốt Đơn Ngay →
         </a>
       </div>
     </section>
 
     <!-- 4. GRID IMAGES HÌNH THẬT GIAO GẤU CHO KHÁCH -->
-    <section id="anh-that-tai-tiem" class="bg-[#4d0929]/95 rounded-3xl p-5 sm:p-7 border border-[#f7b77a]/25 shadow-lg space-y-4 scroll-mt-20">
+    <section id="anh-that-tai-tiem" class="gb-card-solid rounded-3xl p-5 sm:p-7 shadow-lg space-y-4 scroll-mt-20">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <span class="text-xs font-bold text-[#f7b77a] uppercase tracking-wider">Ảnh thật 100% tại tiệm</span>
-          <h2 class="text-xl sm:text-2xl font-cute font-bold text-[#fffbf5]">
+          <span class="text-xs font-bold gb-text-accent uppercase tracking-wider">Ảnh thật 100% tại tiệm</span>
+          <h2 class="text-xl sm:text-2xl font-cute font-bold gb-text-heading">
             📸 Hình Thật Giao Gấu &amp; Đóng Túi Xinh Cho Khách Quận 7
           </h2>
         </div>
         <div class="flex flex-wrap items-center gap-2">
-          <span id="driveGalleryBadge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#32001e] text-[#f7b77a] border border-[#f7b77a]/30">
+          <span id="driveGalleryBadge" class="gb-pill text-[11px] font-bold px-2.5 py-1 rounded-full">
             🔄 Tự động đồng bộ từ Google Drive
           </span>
-          <a href="index.html" class="text-xs font-bold text-[#f7b77a] hover:underline">Xem toàn bộ 60+ mẫu gấu →</a>
+          <a href="index.html" class="text-xs font-bold gb-text-accent hover:underline">Xem toàn bộ 60+ mẫu gấu →</a>
         </div>
       </div>
 
       <div id="liveDriveGalleryGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
-        <figure class="rounded-2xl overflow-hidden border border-[#f7b77a]/25 bg-[#32001e]/60">
+        <figure class="rounded-2xl overflow-hidden gb-card-alt">
           <img src="images/guide/delivery-5.jpg" alt="Gấu bông đóng túi quà Happy Life giao tận tay khách" class="w-full aspect-square object-cover hover:scale-105 transition-transform duration-300">
-          <figcaption class="p-2 text-[11px] font-semibold text-[#fce2cc] text-center">Đóng túi quà xinh mang xuống giao khách</figcaption>
+          <figcaption class="p-2 text-[11px] font-semibold gb-text-body text-center">Đóng túi quà xinh mang xuống giao khách</figcaption>
         </figure>
-        <figure class="rounded-2xl overflow-hidden border border-[#f7b77a]/25 bg-[#32001e]/60">
+        <figure class="rounded-2xl overflow-hidden gb-card-alt">
           <img src="images/guide/delivery-3.jpg" alt="Capybara size lớn bọc túi giao khách Quận 7" class="w-full aspect-square object-cover hover:scale-105 transition-transform duration-300">
-          <figcaption class="p-2 text-[11px] font-semibold text-[#fce2cc] text-center">Capybara size đại bọc kín sạch sẽ</figcaption>
+          <figcaption class="p-2 text-[11px] font-semibold gb-text-body text-center">Capybara size đại bọc kín sạch sẽ</figcaption>
         </figure>
-        <figure class="rounded-2xl overflow-hidden border border-[#f7b77a]/25 bg-[#32001e]/60">
+        <figure class="rounded-2xl overflow-hidden gb-card-alt">
           <img src="images/guide/delivery-2.jpg" alt="Cặp gấu bông mặc áo len giao cho khách" class="w-full aspect-square object-cover hover:scale-105 transition-transform duration-300">
-          <figcaption class="p-2 text-[11px] font-semibold text-[#fce2cc] text-center">Cặp gấu áo len chuẩn bị ship cho khách</figcaption>
+          <figcaption class="p-2 text-[11px] font-semibold gb-text-body text-center">Cặp gấu áo len chuẩn bị ship cho khách</figcaption>
         </figure>
-        <figure class="rounded-2xl overflow-hidden border border-[#f7b77a]/25 bg-[#32001e]/60">
+        <figure class="rounded-2xl overflow-hidden gb-card-alt">
           <img src="images/guide/delivery-1.jpg" alt="Cặp thỏ trắng tai dài mềm mịn tại shop" class="w-full aspect-square object-cover hover:scale-105 transition-transform duration-300">
-          <figcaption class="p-2 text-[11px] font-semibold text-[#fce2cc] text-center">Thỏ trắng tai dài chuẩn bị giao TDTU</figcaption>
+          <figcaption class="p-2 text-[11px] font-semibold gb-text-body text-center">Thỏ trắng tai dài chuẩn bị giao TDTU</figcaption>
         </figure>
-        <figure class="rounded-2xl overflow-hidden border border-[#f7b77a]/25 bg-[#32001e]/60">
+        <figure class="rounded-2xl overflow-hidden gb-card-alt">
           <img src="images/guide/delivery-4.jpg" alt="Thỏ nâu lông mịn sẵn sàng đóng gói" class="w-full aspect-square object-cover hover:scale-105 transition-transform duration-300">
-          <figcaption class="p-2 text-[11px] font-semibold text-[#fce2cc] text-center">Thỏ nâu Jellycat chụp thật trước khi gói</figcaption>
+          <figcaption class="p-2 text-[11px] font-semibold gb-text-body text-center">Thỏ nâu Jellycat chụp thật trước khi gói</figcaption>
         </figure>
-        <figure class="rounded-2xl overflow-hidden border border-[#f7b77a]/25 bg-[#32001e]/60">
+        <figure class="rounded-2xl overflow-hidden gb-card-alt">
           <img src="images/fb/THU-BOHOA_1.jpg" alt="Bó hoa gấu bông gói sẵn giao tận tay" class="w-full aspect-square object-cover hover:scale-105 transition-transform duration-300">
-          <figcaption class="p-2 text-[11px] font-semibold text-[#fce2cc] text-center">Bó hoa gấu bông gói sẵn đi tặng liền</figcaption>
+          <figcaption class="p-2 text-[11px] font-semibold gb-text-body text-center">Bó hoa gấu bông gói sẵn đi tặng liền</figcaption>
         </figure>
-        <figure class="rounded-2xl overflow-hidden border border-[#f7b77a]/25 bg-[#32001e]/60">
+        <figure class="rounded-2xl overflow-hidden gb-card-alt">
           <img src="images/IMG_3374.JPG" alt="Gấu bông tại shop Gấu Bông Q7" class="w-full aspect-square object-cover hover:scale-105 transition-transform duration-300">
-          <figcaption class="p-2 text-[11px] font-semibold text-[#fce2cc] text-center">Mẫu có sẵn tại tiệm 90 Đường 77</figcaption>
+          <figcaption class="p-2 text-[11px] font-semibold gb-text-body text-center">Mẫu có sẵn tại tiệm 90 Đường 77</figcaption>
         </figure>
-        <figure class="rounded-2xl overflow-hidden border border-[#f7b77a]/25 bg-[#32001e]/60">
+        <figure class="rounded-2xl overflow-hidden gb-card-alt">
           <img src="images/IMG_3375.JPG" alt="Thú nhồi bông cao cấp Gấu Bông Q7" class="w-full aspect-square object-cover hover:scale-105 transition-transform duration-300">
-          <figcaption class="p-2 text-[11px] font-semibold text-[#fce2cc] text-center">Kiểm tra kỹ đường may trước khi giao</figcaption>
+          <figcaption class="p-2 text-[11px] font-semibold gb-text-body text-center">Kiểm tra kỹ đường may trước khi giao</figcaption>
         </figure>
       </div>
     </section>
 
     <!-- Từ khoá SEO thu gọn mặc định -->
-    <details id="seo-keywords-footer" class="group rounded-2xl bg-[#4d0929]/80 border border-[#f7b77a]/20 px-4 py-3 text-xs text-[#fce2cc]/75">
-      <summary class="cursor-pointer select-none font-semibold flex items-center justify-between gap-2 list-none hover:text-[#f7b77a] transition-colors">
+    <details id="seo-keywords-footer" class="group rounded-2xl gb-card px-4 py-3 text-xs gb-text-muted">
+      <summary class="cursor-pointer select-none font-semibold flex items-center justify-between gap-2 list-none transition-colors">
         <span>🔎 Từ khoá tìm nhanh shop &amp; khu vực giao hoả tốc tại Quận 7</span>
-        <span class="text-[11px] text-[#f7b77a] group-open:hidden">Xem thêm ▾</span>
-        <span class="text-[11px] text-[#f7b77a] hidden group-open:inline">Thu gọn ▴</span>
+        <span class="text-[11px] gb-text-accent group-open:hidden">Xem thêm ▾</span>
+        <span class="text-[11px] gb-text-accent hidden group-open:inline">Thu gọn ▴</span>
       </summary>
-      <div class="pt-3 mt-2.5 border-t border-[#f7b77a]/15 flex flex-wrap gap-1.5 text-[11px] font-medium">
-        <span class="px-2.5 py-1 rounded-full bg-[#32001e] border border-[#f7b77a]/30 text-[#f7b77a]">fb.com/gaubongq7</span>
-        <span class="px-2.5 py-1 rounded-full bg-[#32001e] border border-[#f7b77a]/30 text-[#f7b77a]">gaubongquan7.com</span>
-        <span class="px-2.5 py-1 rounded-full bg-[#32001e]/70 border border-[#f7b77a]/15 text-[#fce2cc]">gấu bông quận 7</span>
-        <span class="px-2.5 py-1 rounded-full bg-[#32001e]/70 border border-[#f7b77a]/15 text-[#fce2cc]">gau bong quan 7</span>
-        <span class="px-2.5 py-1 rounded-full bg-[#32001e]/70 border border-[#f7b77a]/15 text-[#fce2cc]">gấu bông tặng bạn gái quận 7</span>
-        <span class="px-2.5 py-1 rounded-full bg-[#32001e]/70 border border-[#f7b77a]/15 text-[#fce2cc]">gấu bông tặng người yêu</span>
-        <span class="px-2.5 py-1 rounded-full bg-[#32001e]/70 border border-[#f7b77a]/15 text-[#fce2cc]">gấu bông tặng quà tốt nghiệp quận 7</span>
-        <span class="px-2.5 py-1 rounded-full bg-[#32001e]/70 border border-[#f7b77a]/15 text-[#fce2cc]">gấu bông đại học tôn đức thắng</span>
-        <span class="px-2.5 py-1 rounded-full bg-[#32001e]/70 border border-[#f7b77a]/15 text-[#fce2cc]">gấu bông tốt nghiệp tôn đức thắng</span>
-        <span class="px-2.5 py-1 rounded-full bg-[#32001e]/70 border border-[#f7b77a]/15 text-[#fce2cc]">gấu bông rmit</span>
-        <span class="px-2.5 py-1 rounded-full bg-[#32001e]/70 border border-[#f7b77a]/15 text-[#fce2cc]">bó hoa gấu bông tốt nghiệp q7</span>
-        <span class="px-2.5 py-1 rounded-full bg-[#32001e]/70 border border-[#f7b77a]/15 text-[#fce2cc]">gấu bông tân hưng quận 7</span>
-        <span class="px-2.5 py-1 rounded-full bg-[#32001e]/70 border border-[#f7b77a]/15 text-[#fce2cc]">gấu bông tân quy</span>
-        <span class="px-2.5 py-1 rounded-full bg-[#32001e]/70 border border-[#f7b77a]/15 text-[#fce2cc]">gấu bông lotte nam sài gòn</span>
-        <span class="px-2.5 py-1 rounded-full bg-[#32001e]/70 border border-[#f7b77a]/15 text-[#fce2cc]">gấu bông nguyễn thị thập</span>
-        <span class="px-2.5 py-1 rounded-full bg-[#32001e]/70 border border-[#f7b77a]/15 text-[#fce2cc]">gấu bông phú mỹ hưng</span>
+      <div class="pt-3 mt-2.5 border-t gb-border flex flex-wrap gap-1.5 text-[11px] font-medium">
+        <span class="gb-pill px-2.5 py-1 rounded-full">fb.com/gaubongq7</span>
+        <span class="gb-pill px-2.5 py-1 rounded-full">gaubongquan7.com</span>
+        <span class="gb-pill px-2.5 py-1 rounded-full">gấu bông quận 7</span>
+        <span class="gb-pill px-2.5 py-1 rounded-full">gau bong quan 7</span>
+        <span class="gb-pill px-2.5 py-1 rounded-full">gấu bông tặng bạn gái quận 7</span>
+        <span class="gb-pill px-2.5 py-1 rounded-full">gấu bông tặng người yêu</span>
+        <span class="gb-pill px-2.5 py-1 rounded-full">gấu bông tặng quà tốt nghiệp quận 7</span>
+        <span class="gb-pill px-2.5 py-1 rounded-full">gấu bông đại học tôn đức thắng</span>
+        <span class="gb-pill px-2.5 py-1 rounded-full">gấu bông tốt nghiệp tôn đức thắng</span>
+        <span class="gb-pill px-2.5 py-1 rounded-full">gấu bông rmit</span>
+        <span class="gb-pill px-2.5 py-1 rounded-full">bó hoa gấu bông tốt nghiệp q7</span>
+        <span class="gb-pill px-2.5 py-1 rounded-full">gấu bông tân hưng quận 7</span>
+        <span class="gb-pill px-2.5 py-1 rounded-full">gấu bông tân quy</span>
+        <span class="gb-pill px-2.5 py-1 rounded-full">gấu bông lotte nam sài gòn</span>
+        <span class="gb-pill px-2.5 py-1 rounded-full">gấu bông nguyễn thị thập</span>
+        <span class="gb-pill px-2.5 py-1 rounded-full">gấu bông phú mỹ hưng</span>
       </div>
     </details>
   </main>
 
-  <footer class="bg-[#32001e] border-t border-[#f7b77a]/20 py-6 text-center text-xs text-[#fce2cc]/75">
-    <p><strong class="text-[#fffbf5]">Gấu Bông Q7</strong> — Toà Đồng Kiến Phát, 90 Đường 77, P. Tân Quy, Quận 7, TP.HCM · Hotline/Zalo: <a href="https://zalo.me/0333870846" class="text-[#f7b77a] font-bold">0333.870.846</a></p>
-    <p class="mt-1"><a href="index.html" class="underline hover:text-[#f7b77a]">Trang chủ (gaubongquan7.com)</a> · <a href="blog.html" class="underline hover:text-[#f7b77a]">Blog Gấu Bông Q7</a></p>
+  <footer class="gb-footer py-6 text-center text-xs">
+    <p><strong class="gb-text-heading">Gấu Bông Q7</strong> — Toà Đồng Kiến Phát, 90 Đường 77, P. Tân Quy, Quận 7, TP.HCM · Hotline/Zalo: <a href="https://zalo.me/0333870846" class="gb-text-accent font-bold">0333.870.846</a></p>
+    <p class="mt-1"><a href="index.html" class="underline hover:opacity-80">Trang chủ (gaubongquan7.com)</a> · <a href="blog.html" class="underline hover:opacity-80">Blog Gấu Bông Q7</a></p>
   </footer>
 
   <!-- Lightbox xem ảnh thật phóng to -->
@@ -380,14 +389,14 @@
         if (!data || !Array.isArray(data.photos) || data.photos.length === 0) return;
 
         grid.innerHTML = data.photos.map((p, idx) => {
-          const thumbUrl = `https://lh3.googleusercontent.com/d/${p.id}=w700`;
+          const thumbUrl = `https://drive.google.com/thumbnail?id=${p.id}&sz=w800`;
+          const altThumbUrl = `https://lh3.googleusercontent.com/d/${p.id}=w700`;
           const fullUrl = `https://lh3.googleusercontent.com/d/${p.id}=w1400`;
-          const fallbackUrl = `https://drive.google.com/thumbnail?id=${p.id}&sz=w800`;
           const alt = `Ảnh thật tại tiệm Gấu Bông Quận 7 #${idx + 1}`;
           return `
-            <figure onclick="openGuidePhoto('${fullUrl}','${alt}')" class="group cursor-pointer rounded-2xl overflow-hidden border border-[#f7b77a]/25 bg-[#32001e]/60 shadow-xs hover:shadow-md hover:border-[#f7b77a]/60 transition-all">
-              <div class="relative overflow-hidden aspect-square bg-[#32001e]">
-                <img src="${thumbUrl}" onerror="this.onerror=null;this.src='${fallbackUrl}'" loading="lazy" alt="${alt}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+            <figure onclick="openGuidePhoto('${fullUrl}','${alt}')" class="group cursor-pointer rounded-2xl overflow-hidden gb-card-alt border shadow-xs hover:shadow-md transition-all">
+              <div class="relative overflow-hidden aspect-square">
+                <img src="${thumbUrl}" referrerpolicy="no-referrer" onerror="if(!this.dataset.triedFallback){this.dataset.triedFallback='1';this.src='${altThumbUrl}';}else{var fig=this.closest('figure');if(fig)fig.style.display='none';}" loading="lazy" alt="${alt}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
               </div>
             </figure>
           `;

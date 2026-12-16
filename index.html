@@ -6,8 +6,11 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <meta name="gbq7-ver" content="v2026.12.04-03" />
-  <style>html, body { background-color: #32001e; color: #fffbf5; margin: 0; }</style>
+  <meta name="gbq7-ver" content="v2026.12.15-01" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2332001e'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle'%3E🎄%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="themes/gbq7-theme.css?v=2026.12.15-01" />
+  <script src="themes/gbq7-themes.js?v=2026.12.15-01"></script>
+  <style>html, body { background-color: var(--gb-bg-page-solid, #32001e); color: var(--gb-text-heading, #fffbf5); margin: 0; }</style>
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -91,9 +94,9 @@
       overflow-x: hidden;
     }
     body {
-      background: linear-gradient(160deg, #32001e 0%, #581227 48%, #3a0720 100%) fixed;
-      background-color: #32001e;
-      color: #fffbf5;
+      background: var(--gb-bg-page) fixed;
+      background-color: var(--gb-bg-page-solid);
+      color: var(--gb-text-heading);
       font-family: 'Plus Jakarta Sans', sans-serif;
       overflow-x: hidden;
       width: 100%;
@@ -108,8 +111,8 @@
       letter-spacing: 1px;
     }
     .noel-ghost-base {
-      fill: rgba(255, 251, 245, 0.24);
-      stroke: rgba(253, 224, 71, 0.52);
+      fill: var(--gb-hero-ghost-fill, rgba(255, 251, 245, 0.24));
+      stroke: var(--gb-hero-ghost-stroke, rgba(253, 224, 71, 0.52));
       stroke-width: 1.6;
     }
     .noel-dash {
@@ -193,69 +196,48 @@
       animation: btnWiggleHover 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
     }
 
-    /* 🌸 Live Theme Switcher Override: Sakura Pastel Mode (when body.theme-sakura is active) */
-    body.theme-sakura {
-      background: #fff8f8 !important;
-      color: #21191b !important;
+    /* 🎨 Live Theme Switcher Compatibility (delegated to themes/gbq7-theme.css CSS tokens) */
+    [data-gbq7-theme="sakura"] header a,
+    [data-gbq7-theme="sakura"] header button {
+      border-color: var(--gb-border-card) !important;
     }
-    body.theme-sakura header {
-      background-color: rgba(255, 255, 255, 0.92) !important;
-      border-color: rgba(213, 194, 198, 0.4) !important;
+    [data-gbq7-theme="sakura"] #heroBanner > div {
+      background: var(--gb-bg-hero) !important;
+      border-color: var(--gb-border-card) !important;
+      color: var(--gb-text-heading) !important;
     }
-    body.theme-sakura header .text-\[\#fce2cc\] { color: #b91d57 !important; }
-    body.theme-sakura header .text-\[\#f2e2da\]\/85 { color: #514347 !important; }
-    body.theme-sakura #heroBanner > div {
-      background: linear-gradient(135deg, #ffd9e2 0%, #fbebee 52%, #fffbeb 100%) !important;
-      border-color: rgba(213, 194, 198, 0.45) !important;
-      color: #21191b !important;
+    [data-gbq7-theme="sakura"] #heroBanner #heroDescText,
+    [data-gbq7-theme="sakura"] #heroBanner #heroDescText strong { color: var(--gb-text-body) !important; }
+    [data-gbq7-theme="sakura"] .card-popout-sakura h3 { color: var(--gb-text-heading) !important; }
+    [data-gbq7-theme="sakura"] #aboutShopSection,
+    [data-gbq7-theme="sakura"] #cua-hang-thuc-te > div {
+      background: var(--gb-bg-card-solid) !important;
+      color: var(--gb-text-heading) !important;
+      border-color: var(--gb-border-card) !important;
     }
-    body.theme-sakura #heroBanner .noel-ghost-base {
-      fill: #21191b !important;
-      stroke: rgba(185, 29, 87, 0.25) !important;
+    [data-gbq7-theme="sakura"] #aboutShopSection h2,
+    [data-gbq7-theme="sakura"] #aboutShopSection h3,
+    [data-gbq7-theme="sakura"] #aboutShopSection details summary,
+    [data-gbq7-theme="sakura"] #cua-hang-thuc-te h2,
+    [data-gbq7-theme="sakura"] #cua-hang-thuc-te h3 { color: var(--gb-text-heading) !important; }
+    [data-gbq7-theme="sakura"] #aboutShopSection p,
+    [data-gbq7-theme="sakura"] #cua-hang-thuc-te p { color: var(--gb-text-body) !important; }
+    [data-gbq7-theme="sakura"] #aboutShopSection .feature-box,
+    [data-gbq7-theme="sakura"] #aboutShopSection details,
+    [data-gbq7-theme="sakura"] #cua-hang-thuc-te .grid > div {
+      background-color: var(--gb-bg-card-alt) !important;
+      border-color: var(--gb-border-subtle) !important;
     }
-    body.theme-sakura #heroBanner #heroTitleLine2 { color: #b91d57 !important; }
-    body.theme-sakura #heroBanner #heroDescText,
-    body.theme-sakura #heroBanner #heroDescText strong { color: #514347 !important; }
-    body.theme-sakura .card-popout-sakura {
-      background: #ffffff !important;
-      border-color: rgba(213, 194, 198, 0.45) !important;
-      color: #21191b !important;
-      box-shadow: 0 4px 14px rgba(140, 29, 64, 0.08) !important;
+    [data-gbq7-theme="sakura"] footer {
+      background: var(--gb-bg-footer) !important;
+      color: var(--gb-text-body) !important;
+      border-color: var(--gb-border-subtle) !important;
     }
-    body.theme-sakura .card-popout-sakura h3 { color: #21191b !important; }
-    body.theme-sakura .card-popout-sakura:hover {
-      border-color: #f43f5e !important;
-      box-shadow: 0 0 0 4px #fb7185, 0 0 24px 4px rgba(244, 63, 94, 0.45) !important;
-    }
-    body.theme-sakura #aboutShopSection,
-    body.theme-sakura #cua-hang-thuc-te > div {
-      background: rgba(255, 255, 255, 0.96) !important;
-      color: #21191b !important;
-      border-color: rgba(244, 63, 94, 0.25) !important;
-    }
-    body.theme-sakura #aboutShopSection h2,
-    body.theme-sakura #aboutShopSection h3,
-    body.theme-sakura #aboutShopSection details summary,
-    body.theme-sakura #cua-hang-thuc-te h2,
-    body.theme-sakura #cua-hang-thuc-te h3 { color: #21191b !important; }
-    body.theme-sakura #aboutShopSection p,
-    body.theme-sakura #cua-hang-thuc-te p { color: #514347 !important; }
-    body.theme-sakura #aboutShopSection .feature-box,
-    body.theme-sakura #aboutShopSection details,
-    body.theme-sakura #cua-hang-thuc-te .grid > div {
-      background-color: #fdf1f3 !important;
-      border-color: rgba(213, 194, 198, 0.45) !important;
-    }
-    body.theme-sakura footer {
-      background: #f5e2e6 !important;
-      color: #514347 !important;
-      border-color: rgba(213, 194, 198, 0.5) !important;
-    }
-    body.theme-sakura footer h4,
-    body.theme-sakura footer p,
-    body.theme-sakura footer span { color: #514347 !important; }
-    body.theme-sakura footer a,
-    body.theme-sakura footer strong { color: #b91d57 !important; }
+    [data-gbq7-theme="sakura"] footer h4,
+    [data-gbq7-theme="sakura"] footer p,
+    [data-gbq7-theme="sakura"] footer span { color: var(--gb-text-body) !important; }
+    [data-gbq7-theme="sakura"] footer a,
+    [data-gbq7-theme="sakura"] footer strong { color: var(--gb-text-accent) !important; }
     @keyframes noelDashArray {
       0% { stroke-dasharray: 0 1 359 0; }
       50% { stroke-dasharray: 0 359 1 0; }
@@ -348,104 +330,78 @@
       font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
     }
     .chip-active {
-      background-color: #f28832 !important;
-      color: #32001e !important;
+      background-color: var(--gb-accent) !important;
+      color: var(--gb-on-accent) !important;
       font-weight: 800;
-      border-color: #fce2cc !important;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35) !important;
+      border-color: var(--gb-border-strong) !important;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25) !important;
     }
     .filter-chip:not(.chip-active) {
-      background-color: #4d0929 !important;
-      color: #fce2cc !important;
-      border-color: rgba(247, 183, 122, 0.3) !important;
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3) !important;
+      background-color: var(--gb-bg-pill) !important;
+      color: var(--gb-text-title) !important;
+      border-color: var(--gb-border-card) !important;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16) !important;
     }
     .filter-chip:not(.chip-active):hover {
-      background-color: #6b1831 !important;
-      color: #ffffff !important;
+      background-color: var(--gb-bg-pill-hover) !important;
+      color: var(--gb-text-heading) !important;
     }
     .qfilter-inactive {
-      background-color: rgba(77, 9, 41, 0.92);
-      color: #fce2cc;
-      border: 1px solid rgba(247, 183, 122, 0.3);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+      background-color: var(--gb-bg-pill) !important;
+      color: var(--gb-text-title) !important;
+      border: 1px solid var(--gb-border-card) !important;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14) !important;
     }
     .qfilter-inactive:hover {
-      background-color: #6b1831;
-      color: #fffbf5;
-      border-color: rgba(253, 224, 71, 0.6);
+      background-color: var(--gb-bg-pill-hover) !important;
+      color: var(--gb-text-heading) !important;
+      border-color: var(--gb-border-strong) !important;
     }
-    body.theme-sakura .filter-chip:not(.chip-active) {
-      background-color: #fbebee !important;
-      color: #514347 !important;
-      border-color: rgba(213, 194, 198, 0.6) !important;
-      box-shadow: 0 2px 6px rgba(140, 29, 64, 0.08) !important;
+    #sortFilterBar label {
+      color: var(--gb-text-title) !important;
     }
-    body.theme-sakura .chip-active {
-      background-color: #b91d57 !important;
-      color: #ffffff !important;
-      border-color: #b91d57 !important;
+    #sortFilterBar label .material-symbols-outlined {
+      color: var(--gb-text-accent) !important;
     }
-    body.theme-sakura .qfilter-inactive {
-      background-color: #ffffff !important;
-      color: #514347 !important;
-      border-color: rgba(213, 194, 198, 0.7) !important;
-      box-shadow: 0 2px 6px rgba(140, 29, 64, 0.06) !important;
+    #sortSelect {
+      background-color: var(--gb-bg-pill) !important;
+      color: var(--gb-text-heading) !important;
+      border-color: var(--gb-border-card) !important;
     }
-    body.theme-sakura #sortFilterBar label {
-      color: #514347 !important;
+    #preOrderSection h2,
+    #bigSizeSection h2,
+    #outOfStockSection h2 {
+      color: var(--gb-text-title) !important;
     }
-    body.theme-sakura #sortFilterBar label .material-symbols-outlined {
-      color: #b91d57 !important;
+    #preOrderSection p,
+    #bigSizeSection p,
+    #outOfStockSection p {
+      color: var(--gb-text-muted) !important;
     }
-    body.theme-sakura #sortSelect {
-      background-color: #ffffff !important;
-      color: #21191b !important;
-      border-color: rgba(213, 194, 198, 0.7) !important;
-    }
-    body.theme-sakura #preOrderSection h2,
-    body.theme-sakura #bigSizeSection h2,
-    body.theme-sakura #outOfStockSection h2 {
-      color: #21191b !important;
-    }
-    body.theme-sakura #preOrderSection p,
-    body.theme-sakura #bigSizeSection p,
-    body.theme-sakura #outOfStockSection p {
-      color: #514347 !important;
-    }
-            /* High-contrast Tab Switcher */
+    /* High-contrast Tab Switcher */
     .tab-active {
-      background: #f28832 !important;
-      color: #32001e !important;
+      background: var(--gb-accent) !important;
+      color: var(--gb-on-accent) !important;
       font-weight: 800 !important;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4) !important;
-      border: 1px solid #fce2cc !important;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25) !important;
+      border: 1px solid var(--gb-border-strong) !important;
     }
     .tab-inactive {
       background: transparent !important;
-      color: #fce2cc !important;
+      color: var(--gb-text-title) !important;
       font-weight: 700 !important;
       border: 1px solid transparent !important;
     }
     .tab-inactive:hover {
-      color: #f7b77a !important;
-      background: rgba(247, 183, 122, 0.16) !important;
+      color: var(--gb-text-accent) !important;
+      background: var(--gb-bg-pill-hover) !important;
     }
     /* old */
     .old-tab {
-      background-color: #f28832 !important;
-      color: #32001e !important;
+      background-color: var(--gb-accent) !important;
+      color: var(--gb-on-accent) !important;
       font-weight: 800 !important;
-      box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.35) !important;
-    }
-    .tab-inactive {
-      background-color: transparent !important;
-      color: #fce2cc !important;
-      font-weight: 700 !important;
-    }
-    .tab-inactive:hover {
-      color: #f7b77a !important;
-      background-color: rgba(247, 183, 122, 0.16) !important;
+      box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.25) !important;
     }
     .no-scrollbar::-webkit-scrollbar {
       display: none;
@@ -455,34 +411,34 @@
       scrollbar-width: none;
     }
 
-    /* Về Tiệm Gấu Bông Q7 & FAQ section (Costa UK Plum Noel) */
+    /* Về Tiệm Gấu Bông Q7 & FAQ section */
     #aboutShopSection {
-      background: linear-gradient(135deg, rgba(77, 9, 41, 0.94) 0%, rgba(50, 0, 30, 0.96) 100%) !important;
-      color: #f2e2da !important;
-      border-color: rgba(247, 183, 122, 0.35) !important;
-      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.5) !important;
+      background: var(--gb-bg-card-solid) !important;
+      color: var(--gb-text-body) !important;
+      border-color: var(--gb-border-card) !important;
+      box-shadow: var(--gb-card-shadow) !important;
     }
     #aboutShopSection h2 {
-      color: #fce2cc !important;
+      color: var(--gb-text-title) !important;
     }
     #aboutShopSection h3 {
-      color: #f7b77a !important;
+      color: var(--gb-text-accent) !important;
     }
     #aboutShopSection p,
     #aboutShopSection span.text-m3-on-surface-variant {
-      color: #f2e2da !important;
+      color: var(--gb-text-body) !important;
     }
     #aboutShopSection strong {
-      color: #f7b77a !important;
+      color: var(--gb-text-accent) !important;
     }
     #aboutShopSection .feature-box,
     #aboutShopSection details {
-      background-color: rgba(50, 0, 30, 0.72) !important;
-      border-color: rgba(247, 183, 122, 0.28) !important;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3) !important;
+      background-color: var(--gb-bg-card-alt) !important;
+      border-color: var(--gb-border-subtle) !important;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16) !important;
     }
     #aboutShopSection details summary {
-      color: #fce2cc !important;
+      color: var(--gb-text-title) !important;
     }
   
     /* ==============================================================
@@ -665,12 +621,8 @@
     }
     @media (hover: hover) {
       .card-popout-sakura:hover {
-        border-color: #fde047 !important;
-        box-shadow:
-          0 0 0 3px #f7b77a,
-          0 0 28px 6px rgba(253, 224, 71, 0.55),
-          0 0 12px 2px rgba(242, 136, 50, 0.72),
-          0 16px 38px rgba(0, 0, 0, 0.5) !important;
+        border-color: var(--gb-card-hover-border) !important;
+        box-shadow: var(--gb-card-hover-shadow) !important;
         z-index: 25 !important;
       }
     }
@@ -743,23 +695,6 @@
       pointer-events: none;
     }
 
-    /* 🫧 FX 12: Pastel Soft Neumorphism 2.0 (Showcase 12) */
-    .neu-pastel-pill {
-      background: #fdf1f3;
-      box-shadow: 3px 3px 7px rgba(185, 29, 87, 0.08), -3px -3px 7px rgba(255, 255, 255, 0.95);
-      border: 1px solid rgba(255, 217, 226, 0.5);
-      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .neu-pastel-pill:hover {
-      box-shadow: 4px 4px 10px rgba(185, 29, 87, 0.12), -4px -4px 10px rgba(255, 255, 255, 1);
-    }
-    .neu-pastel-pill.chip-active {
-      background: #ffd9e2 !important;
-      color: #3e001d !important;
-      box-shadow: inset 2px 2px 4px rgba(185, 29, 87, 0.15), inset -2px -2px 4px rgba(255, 255, 255, 0.8) !important;
-      border-color: #b91d57 !important;
-    }
-
     /* 🔤 E13: Proximity Variable Typography (Expanded 13) */
     .prox-char {
       display: inline-block;
@@ -768,13 +703,6 @@
       user-select: none;
     }
 
-    
-
-    
-      to { transform: scaleY(1); opacity: 1; }
-    }
-
-  
     /* 🍃 Scroll Velocity Wind Tilt Physics */
     .wind-tilt-item {
       will-change: transform;
@@ -921,24 +849,24 @@
   <canvas id="sakuraMidCanvas"></canvas>
   <canvas id="sakuraFrontCanvas"></canvas>
 
-  <body class="min-h-screen flex flex-col w-full overflow-x-hidden selection:bg-m3-primary selection:text-white">
-  <!-- 🎄✨ Intro Transition: Màn Dây Đèn Đom Đóm + Loading % (Chỉ mở màn sau khi Web sẵn sàng) -->
-  <div id="sakuraPartingIntro" aria-hidden="true" style="position:fixed; inset:0; z-index:99998; pointer-events:auto; overflow:hidden; display:block; background:linear-gradient(180deg, #16000d 0%, #32001e 55%, #1d0011 100%);">
+  <body class="gb-page min-h-screen flex flex-col w-full overflow-x-hidden selection:bg-m3-primary selection:text-white">
+  <!-- ✨ Intro Transition: Màn Dây Đèn & Loading % (Tự đổi theo theme đang chọn) -->
+  <div id="sakuraPartingIntro" aria-hidden="true" style="position:fixed; inset:0; z-index:99998; pointer-events:auto; overflow:hidden; display:block; background:var(--gb-intro-bg);">
     <canvas id="sakuraPartingCanvas" style="width:100%; height:100%; display:block; position:absolute; inset:0;"></canvas>
     <div id="introLoaderBox" style="position:relative; z-index:2; width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:24px; transition:opacity 0.35s ease, transform 0.35s ease;">
       <div style="text-align:center; max-width:300px; width:100%;">
-        <div style="font-size:36px; line-height:1; margin-bottom:10px; filter:drop-shadow(0 0 14px rgba(253,224,71,0.85));">🎄</div>
-        <div style="font-family:'Quicksand',sans-serif; font-weight:700; font-size:20px; color:#fffbf5; letter-spacing:0.4px; margin-bottom:4px;">Gấu Bông Quận 7</div>
-        <div id="introLoadStatus" style="font-size:12px; color:#fce2cc; opacity:0.88; margin-bottom:14px;">Đang chuẩn bị góc Giáng Sinh...</div>
-        <div style="width:100%; height:6px; border-radius:999px; background:rgba(255,255,255,0.12); overflow:hidden; border:1px solid rgba(247,183,122,0.3);">
-          <div id="introLoadBar" style="width:12%; height:100%; border-radius:999px; background:linear-gradient(90deg, #f28832, #fde047, #fffbeb); transition:width 0.28s ease-out;"></div>
+        <div id="introThemeEmoji" style="font-size:36px; line-height:1; margin-bottom:10px; filter:drop-shadow(0 0 14px rgba(253,224,71,0.65));">🎄</div>
+        <div style="font-family:'Quicksand',sans-serif; font-weight:700; font-size:20px; color:var(--gb-text-heading); letter-spacing:0.4px; margin-bottom:4px;">Gấu Bông Quận 7</div>
+        <div id="introLoadStatus" style="font-size:12px; color:var(--gb-text-title); opacity:0.9; margin-bottom:14px;">Đang chuẩn bị góc Gấu Bông Q7...</div>
+        <div style="width:100%; height:6px; border-radius:999px; background:var(--gb-border-subtle); overflow:hidden; border:1px solid var(--gb-border-card);">
+          <div id="introLoadBar" style="width:12%; height:100%; border-radius:999px; background:var(--gb-scroll-bar); transition:width 0.28s ease-out;"></div>
         </div>
-        <div id="introLoadPct" style="margin-top:8px; font-size:13px; font-weight:800; color:#fde047; font-variant-numeric:tabular-nums;">12%</div>
+        <div id="introLoadPct" style="margin-top:8px; font-size:13px; font-weight:800; color:var(--gb-text-accent); font-variant-numeric:tabular-nums;">12%</div>
       </div>
     </div>
   </div>
   <!-- Reading Scroll Progress Bar -->
-  <div id="scrollProgress" class="fixed top-0 left-0 h-1 bg-gradient-to-r from-[#6b1831] via-[#f28832] to-[#f7b77a] z-[100] w-0 transition-all duration-75 pointer-events-none"></div>
+  <div id="scrollProgress" class="gb-scroll-progress fixed top-0 left-0 h-1 z-[100] w-0 transition-all duration-75 pointer-events-none"></div>
 
   <!-- 🐧🦆 3D GLB RUNNING & WALKING MASCOT MOUSE COMPANION -->
   <div id="cursorPenguin" class="pointer-events-none fixed z-[99999] transition-opacity duration-200 select-none" style="top: 0; left: 0; opacity: 0; will-change: transform;">
@@ -952,25 +880,25 @@
     </div>
   </div>
 
-  <!-- Top App Bar (Material 3 Elevated Header — Costa UK Plum Noel Theme) -->
-  <header class="sticky top-0 z-40 w-full bg-[#32001e]/90 backdrop-blur-md border-b border-[#f7b77a]/25 transition-all shadow-[0_8px_24px_rgba(0,0,0,0.38)]">
+  <!-- Top App Bar (Plug-and-Play Theme Header) -->
+  <header class="gb-header sticky top-0 z-40 w-full backdrop-blur-md border-b transition-all shadow-[0_8px_24px_rgba(0,0,0,0.18)]">
     <div class="w-full max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8 h-14 sm:h-18 py-2 sm:py-2.5 flex items-center justify-between gap-2 sm:gap-4">
       
       <!-- Brand Logo & Title -->
       <div class="flex items-center gap-2 sm:gap-3 flex-1 min-w-0">
         <!-- 🐾 Bấm vào biểu tượng chân chó để vào Cài đặt Thứ tự & Nhãn Sản phẩm -->
-        <a href="store-settings.html" title="Cài đặt thứ tự & gắn nhãn Best Seller / New" class="w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-[#6b1831] border border-[#f7b77a]/40 flex-shrink-0 flex items-center justify-center text-[#fce2cc] shadow-md hover:scale-105 hover:bg-[#8c3447] transition-all">
+        <a href="store-settings.html" title="Cài đặt thứ tự & gắn nhãn Best Seller / New" class="gb-btn-secondary w-9 h-9 sm:w-11 sm:h-11 rounded-full border flex-shrink-0 flex items-center justify-center shadow-md hover:scale-105 transition-all">
           <span class="material-symbols-outlined text-xl sm:text-2xl fill">pets</span>
         </a>
         <a href="#" class="min-w-0 flex-1 group">
           <div class="flex items-center gap-2 min-w-0">
-            <span class="font-cute font-bold text-[15px] sm:text-xl tracking-tight text-[#fce2cc] whitespace-nowrap truncate group-hover:opacity-85 transition-opacity">Gấu Bông Q7</span>
-            <span class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#4d0929] text-[#f7b77a] border border-[#f7b77a]/35 flex-shrink-0">
-              <span class="w-1.5 h-1.5 rounded-full bg-[#f28832] animate-pulse"></span> Mở 24/7
+            <span class="font-cute font-bold text-[15px] sm:text-xl tracking-tight gb-text-title whitespace-nowrap truncate group-hover:opacity-85 transition-opacity">Gấu Bông Q7</span>
+            <span class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold gb-pill gb-text-accent border flex-shrink-0">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Mở 24/7
             </span>
           </div>
-          <p class="text-[10px] sm:text-xs text-[#f2e2da]/85 font-medium truncate leading-tight mt-0.5">
-            <span class="sm:hidden inline-flex items-center gap-1 text-[#f7b77a] font-bold"><span class="w-1.5 h-1.5 rounded-full bg-[#f28832] animate-pulse"></span>24/7 ·</span>
+          <p class="text-[10px] sm:text-xs gb-text-muted font-medium truncate leading-tight mt-0.5">
+            <span class="sm:hidden inline-flex items-center gap-1 gb-text-accent font-bold"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>24/7 ·</span>
             90 Đường 77, Tân Quy, Q7
           </p>
         </a>
@@ -978,34 +906,34 @@
 
       <!-- Quick Action Pill Cluster & CTA -->
       <div class="flex items-center gap-1.5 sm:gap-2.5 flex-shrink-0">
-        <div class="inline-flex items-center gap-0.5 sm:gap-1 p-0.5 sm:p-1 rounded-full bg-[#4d0929]/90 border border-[#f7b77a]/30 shadow-md">
+        <div class="gb-pill inline-flex items-center gap-0.5 sm:gap-1 p-0.5 sm:p-1 rounded-full border shadow-md">
           <!-- 🐧/🦆 Đổi Linh Vật 3D -->
-          <button id="mascotToggleBtn" onclick="toggleMascotModel()" title="Đổi linh vật 3D theo chuột (Cánh cụt / Vịt ngỗng)" class="inline-flex items-center justify-center gap-1 h-7 sm:h-8 px-2 sm:px-2.5 rounded-full text-xs font-bold bg-[#6b1831] text-[#fce2cc] hover:bg-[#8c3447] transition-colors cursor-pointer">
+          <button id="mascotToggleBtn" onclick="toggleMascotModel()" title="Đổi linh vật 3D theo chuột (Cánh cụt / Vịt ngỗng)" class="gb-btn-secondary inline-flex items-center justify-center gap-1 h-7 sm:h-8 px-2 sm:px-2.5 rounded-full text-xs font-bold transition-colors cursor-pointer">
             <span id="mascotToggleIcon">🐧</span>
             <span class="hidden lg:inline">Đổi thú</span>
           </button>
           <!-- 📊 Thống Kê Lượt Xem Trang (Bảo vệ bằng mật khẩu) -->
-          <a href="analytics.html" id="visitorStatsBtn" title="Xem báo cáo phân tích & thống kê chi tiết" class="inline-flex items-center gap-1 h-7 sm:h-8 px-2 sm:px-2.5 rounded-full text-[11px] sm:text-xs font-bold bg-[#32001e]/80 text-[#fce2cc] hover:bg-[#6b1831] transition-colors">
-            <span class="w-1.5 h-1.5 rounded-full bg-[#f28832] animate-pulse flex-shrink-0"></span>
+          <a href="analytics.html" id="visitorStatsBtn" title="Xem báo cáo phân tích & thống kê chi tiết" class="gb-card-alt inline-flex items-center gap-1 h-7 sm:h-8 px-2 sm:px-2.5 rounded-full text-[11px] sm:text-xs font-bold gb-text-title hover:opacity-90 transition-colors">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse flex-shrink-0"></span>
             <span id="visitorStatsNum">...</span>
             <span class="hidden md:inline">lượt xem</span>
           </a>
           <!-- 🎨 Chuyển Theme Noel 🎄 ↔ Sakura 🌸 -->
-          <button id="themeSwitchBtn" onclick="toggleSiteTheme()" title="Chuyển giao diện: Giáng Sinh 🎄 / Hoa Anh Đào 🌸" class="inline-flex items-center justify-center gap-1 h-7 sm:h-8 px-2 sm:px-2.5 rounded-full text-xs font-bold bg-[#32001e]/80 text-[#fce2cc] hover:bg-[#6b1831] transition-colors cursor-pointer">
+          <button id="themeSwitchBtn" onclick="toggleSiteTheme()" title="Chuyển giao diện: Giáng Sinh 🎄 / Hoa Anh Đào 🌸" class="gb-card-alt inline-flex items-center justify-center gap-1 h-7 sm:h-8 px-2 sm:px-2.5 rounded-full text-xs font-bold gb-text-title hover:opacity-90 transition-colors cursor-pointer">
             <span id="themeSwitchIcon">🎄</span>
             <span class="hidden xl:inline" id="themeSwitchLabel">Noel</span>
           </button>
           <!-- ⚙️ Cài Đặt Tuyết Rơi / Hoa Rơi 3D -->
-          <a href="sakura-settings.html" id="toggleSakuraBtn" title="Cài đặt hiệu ứng Tuyết Rơi / Hoa Rơi 3D (Số lượng, Kích thước, Tốc độ)" class="inline-flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-full text-xs bg-[#32001e]/80 hover:bg-[#6b1831] transition-colors cursor-pointer">
+          <a href="sakura-settings.html" id="toggleSakuraBtn" title="Cài đặt hiệu ứng Tuyết Rơi / Hoa Rơi 3D (Số lượng, Kích thước, Tốc độ)" class="gb-card-alt inline-flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-full text-xs hover:opacity-90 transition-colors cursor-pointer">
             ❄️
           </a>
         </div>
 
-        <a href="https://maps.app.goo.gl/eLYNVKUNGd8gYN2K9" target="_blank" onclick="trackGaubongEvent('gaubongq7-click-maps', 'click_maps')" class="hidden md:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-m3-full text-xs font-semibold bg-[#4d0929] text-[#fce2cc] border border-[#f7b77a]/30 hover:bg-[#6b1831] transition-colors shadow-sm">
-          <span class="material-symbols-outlined text-sm text-[#f7b77a]">location_on</span>
+        <a href="https://maps.app.goo.gl/eLYNVKUNGd8gYN2K9" target="_blank" onclick="trackGaubongEvent('gaubongq7-click-maps', 'click_maps')" class="gb-pill gb-pill-hover hidden md:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-m3-full text-xs font-semibold border transition-colors shadow-sm">
+          <span class="material-symbols-outlined text-sm gb-text-accent">location_on</span>
           Chỉ đường
         </a>
-        <a href="https://zalo.me/0333870846" target="_blank" onclick="trackGaubongEvent('gaubongq7-click-zalo-quick', 'click_zalo', {location:'header'})" class="btn-tactile inline-flex items-center gap-1 sm:gap-2 px-2.5 sm:px-4 h-8 sm:h-9 rounded-m3-full text-xs sm:text-sm font-bold bg-[#f28832] text-[#32001e] hover:bg-[#f7b77a] shadow-md transition-all">
+        <a href="https://zalo.me/0333870846" target="_blank" onclick="trackGaubongEvent('gaubongq7-click-zalo-quick', 'click_zalo', {location:'header'})" class="gb-btn-primary btn-tactile inline-flex items-center gap-1 sm:gap-2 px-2.5 sm:px-4 h-8 sm:h-9 rounded-m3-full text-xs sm:text-sm font-bold shadow-md transition-all">
           <span class="material-symbols-outlined text-[15px] sm:text-base">chat</span>
           <span class="hidden sm:inline">Hỏi Giá Zalo 0333.870.846</span>
           <span class="sm:hidden font-bold">Zalo</span>
@@ -1015,23 +943,23 @@
     </div>
   </header>
 
-  <!-- Hero Banner (Costa UK Plum Noel Expressive Card) -->
+  <!-- Hero Banner (Plug-and-Play Expressive Card) -->
   <section id="heroBanner" class="relative z-10 w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-2 min-w-0">
-    <div style="background: linear-gradient(135deg, #32001e 0%, #6b1831 52%, #4d0929 100%);" class="relative w-full overflow-hidden rounded-m3-xl p-4 sm:p-8 lg:p-10 border border-[#f7b77a]/35 shadow-lg text-[#fffbf5]">
-      <!-- 🎨 FX 2: Fluid Costa Plum & Caramel Mesh Gradient Canvas -->
+    <div class="gb-hero relative w-full overflow-hidden rounded-m3-xl p-4 sm:p-8 lg:p-10 border shadow-lg">
+      <!-- 🎨 FX 2: Fluid Mesh Gradient Canvas -->
       <canvas id="heroMeshCanvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-55 rounded-m3-xl"></canvas>
-      <!-- ❄️ Hero Snowflake Particle Canvas -->
+      <!-- ❄️ Hero Seasonal Particle Canvas -->
       <canvas id="heroSnowCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-20 rounded-m3-xl"></canvas>
       <div class="w-full relative z-10 space-y-3 sm:space-y-4">
-        <div class="noel-hover-ring inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#f7b77a]/20 backdrop-blur-xs text-[11px] sm:text-xs font-bold text-[#fce2cc] border border-[#f7b77a]/40 cursor-default">
-          <span>🎄</span> <span>Giáng Sinh Ấm Áp · Gấu Bông Quận 7</span> <span>❄️</span>
+        <div style="background:var(--gb-hero-badge-bg);" class="noel-hover-ring inline-flex items-center gap-2 px-3 py-1 rounded-full backdrop-blur-xs text-[11px] sm:text-xs font-bold gb-text-title border gb-border-card cursor-default">
+          <span id="heroBadgeLeft">🎄</span> <span id="heroBadgeText">Giáng Sinh Ấm Áp · Gấu Bông Quận 7</span> <span id="heroBadgeRight">❄️</span>
         </div>
 
         <h1 id="proxStage" class="select-none w-full space-y-1">
           <span class="sr-only" id="heroTitleLine1">Gấu Bông Quận 7</span>
           <div class="flex flex-wrap items-center gap-2.5 sm:gap-3.5">
-            <!-- Golden Blinking Christmas Light Bulb (Synced 2.2s with text dash rhythm) -->
-            <svg width="46" height="46" viewBox="0 0 100 100" fill="none" class="shrink-0 sm:w-[54px] sm:h-[54px] overflow-visible" aria-hidden="true">
+            <!-- Golden Blinking Christmas Light Bulb (auto hidden in non-bulb themes) -->
+            <svg id="heroNoelBulbSvg" width="46" height="46" viewBox="0 0 100 100" fill="none" class="shrink-0 sm:w-[54px] sm:h-[54px] overflow-visible" aria-hidden="true">
               <defs>
                 <radialGradient id="noelBulbRadial" cx="50%" cy="45%" r="55%">
                   <stop offset="0%" stop-color="#ffffff" />
@@ -1081,21 +1009,21 @@
               </svg>
             </div>
           </div>
-          <span id="heroTitleLine2" style="font-size: clamp(1.15rem, 2.2vw, 1.95rem); text-shadow: 0 2px 14px rgba(253, 224, 71, 0.35);" class="font-cute font-bold text-[#fef08a] block leading-snug">Quà Tặng Giáng Sinh, Người Yêu &amp; Tốt Nghiệp 🎁</span>
+          <span id="heroTitleLine2" style="font-size: clamp(1.15rem, 2.2vw, 1.95rem); color: var(--gb-hero-line2); text-shadow: 0 2px 14px rgba(253, 224, 71, 0.25);" class="font-cute font-bold block leading-snug">Quà Tặng Giáng Sinh, Người Yêu &amp; Tốt Nghiệp 🎁</span>
         </h1>
-        <p id="heroDescText" style="font-size: clamp(0.875rem, 1.15vw, 1.1rem);" class="w-full text-[#f2e2da] font-medium leading-relaxed">
-          Gửi gắm hơi ấm mùa đông qua từng bé gấu lông mềm mịn chuẩn xịn — món quà Noel ngọt ngào dành tặng <strong class="text-[#fce2cc]">người yêu, bạn gái</strong> hay <strong class="text-[#fce2cc]">mừng lễ tốt nghiệp ĐH Tôn Đức Thắng, RMIT</strong>. Ghé tiệm hoặc nhắn Zalo để được tư vấn chọn mẫu &amp; <strong class="text-[#fce2cc]">giao hỏa tốc 1–2h tận tay tại Quận 7!</strong>
+        <p id="heroDescText" style="font-size: clamp(0.875rem, 1.15vw, 1.1rem);" class="w-full gb-text-body font-medium leading-relaxed">
+          Gửi gắm hơi ấm mùa đông qua từng bé gấu lông mềm mịn chuẩn xịn — món quà Noel ngọt ngào dành tặng <strong class="gb-text-title">người yêu, bạn gái</strong> hay <strong class="gb-text-title">mừng lễ tốt nghiệp ĐH Tôn Đức Thắng, RMIT</strong>. Ghé tiệm hoặc nhắn Zalo để được tư vấn chọn mẫu &amp; <strong class="gb-text-title">giao hỏa tốc 1–2h tận tay tại Quận 7!</strong>
         </p>
         
         <!-- Value Propositions Chips -->
         <div class="flex flex-wrap items-center gap-2 pt-1">
-          <div class="noel-hover-ring inline-flex items-center gap-1.5 px-3 py-1.5 rounded-m3-lg bg-[#fffbf5]/15 backdrop-blur-xs text-xs font-semibold text-[#fce2cc] border border-[#f7b77a]/30 shadow-xs cursor-default">
-            <span class="material-symbols-outlined text-base text-[#f7b77a] fill">verified</span> 100% Gòn sạch tinh khiết
+          <div style="background:var(--gb-hero-badge-bg);" class="noel-hover-ring inline-flex items-center gap-1.5 px-3 py-1.5 rounded-m3-lg backdrop-blur-xs text-xs font-semibold gb-text-title border gb-border-card shadow-xs cursor-default">
+            <span class="material-symbols-outlined text-base gb-text-accent fill">verified</span> 100% Gòn sạch tinh khiết
           </div>
-          <div class="noel-hover-ring inline-flex items-center gap-1.5 px-3 py-1.5 rounded-m3-lg bg-[#fffbf5]/15 backdrop-blur-xs text-xs font-semibold text-[#fce2cc] border border-[#f7b77a]/30 shadow-xs cursor-default">
-            <span class="material-symbols-outlined text-base text-[#f7b77a] fill">bolt</span> Ship hỏa tốc Q7 trong 1-2h
+          <div style="background:var(--gb-hero-badge-bg);" class="noel-hover-ring inline-flex items-center gap-1.5 px-3 py-1.5 rounded-m3-lg backdrop-blur-xs text-xs font-semibold gb-text-title border gb-border-card shadow-xs cursor-default">
+            <span class="material-symbols-outlined text-base gb-text-accent fill">bolt</span> Ship hỏa tốc Q7 trong 1-2h
           </div>
-          <a href="https://gaubongquan7.com/huong-dan-mua-va-tim-duong" class="noel-hover-ring inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-m3-lg bg-[#f28832] hover:bg-[#e07620] text-[#fffbf5] text-xs font-bold shadow-xs hover:shadow-m3-1 transition-all cursor-pointer active:scale-95">
+          <a href="https://gaubongquan7.com/huong-dan-mua-va-tim-duong" class="gb-btn-primary noel-hover-ring inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-m3-lg text-xs font-bold shadow-xs hover:shadow-m3-1 transition-all cursor-pointer active:scale-95">
             <span class="material-symbols-outlined text-base">directions</span> Click hướng dẫn đường đi tới shop
           </a>
         </div>
@@ -1115,30 +1043,30 @@
     <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 min-w-0">
       
       <!-- View Switcher Tabs (Responsive 2x2 on mobile, inline on desktop) -->
-      <div class="w-full md:w-auto grid grid-cols-2 sm:grid-cols-4 md:inline-flex p-1 rounded-m3-full bg-[#4d0929]/90 border border-[#f7b77a]/30 shadow-[0_10px_24px_rgba(0,0,0,0.38)] text-center min-w-0">
+      <div class="gb-pill w-full md:w-auto grid grid-cols-2 sm:grid-cols-4 md:inline-flex p-1 rounded-m3-full border shadow-[0_10px_24px_rgba(0,0,0,0.18)] text-center min-w-0">
         <button id="tabModels" onclick="switchView('models')" class="tab-active noel-hover-ring marshmallow-btn px-2.5 sm:px-4 py-2 rounded-m3-full text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer">
           <span>🧸</span> <span>Sản Phẩm</span> (<span id="modelCount">...</span>)
         </button>
         <button id="tabAllPhotos" onclick="switchView('photos')" class="tab-inactive noel-hover-ring marshmallow-btn px-2.5 sm:px-4 py-2 rounded-m3-full text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer">
           <span>📷</span> <span id="allPhotosLabelDesktop" class="hidden sm:inline">Ảnh Gấu Bông</span><span id="allPhotosLabelMobile" class="sm:hidden">Ảnh Gấu</span>
         </button>
-        <a href="blog.html" title="Blog Gấu Bông Q7 - Quà tặng người yêu & tốt nghiệp TDTU, RMIT" class="tab-inactive noel-hover-ring marshmallow-btn px-2.5 sm:px-4 py-2 rounded-m3-full text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer hover:text-[#f7b77a]">
+        <a href="blog.html" title="Blog Gấu Bông Q7 - Quà tặng người yêu & tốt nghiệp TDTU, RMIT" class="tab-inactive noel-hover-ring marshmallow-btn px-2.5 sm:px-4 py-2 rounded-m3-full text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer">
           <span>📝</span> <span class="hidden sm:inline">Blog Quà Tặng</span><span class="sm:hidden">Blog</span>
         </a>
-        <a href="https://gaubongquan7.com/huong-dan-mua-va-tim-duong#anh-that-tai-tiem" title="Xem ảnh giao hàng & ảnh thật 100% tại tiệm" class="tab-inactive noel-hover-ring marshmallow-btn px-2.5 sm:px-4 py-2 rounded-m3-full text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer hover:text-[#f7b77a]">
+        <a href="https://gaubongquan7.com/huong-dan-mua-va-tim-duong#anh-that-tai-tiem" title="Xem ảnh giao hàng & ảnh thật 100% tại tiệm" class="tab-inactive noel-hover-ring marshmallow-btn px-2.5 sm:px-4 py-2 rounded-m3-full text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer">
           <span>🛵</span> <span>Ảnh Giao Hàng</span>
         </a>
       </div>
 
       <!-- Search Bar -->
       <div class="relative flex-1 max-w-md w-full min-w-0">
-        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#f7b77a]">
+        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none gb-text-accent">
           <span class="material-symbols-outlined text-lg">search</span>
         </span>
         <input type="text" id="searchInput" placeholder="Tìm kiếm mẫu gấu bông..." 
-               class="w-full pl-10 pr-9 py-2.5 rounded-m3-full bg-[#4d0929]/90 border border-[#f7b77a]/30 text-[#fffbf5] text-xs sm:text-sm font-medium shadow-[0_10px_24px_rgba(0,0,0,0.35)] focus:outline-none focus:ring-2 focus:ring-[#f7b77a] focus:bg-[#32001e] transition-all placeholder:text-[#f2e2da]/65"
+               class="gb-input w-full pl-10 pr-9 py-2.5 rounded-m3-full border text-xs sm:text-sm font-medium shadow-[0_8px_20px_rgba(0,0,0,0.16)] transition-all"
                oninput="handleSearch()">
-        <button id="clearSearch" onclick="clearSearchInput()" class="hidden absolute inset-y-0 right-0 pr-3 flex items-center text-[#f7b77a] hover:text-white">
+        <button id="clearSearch" onclick="clearSearchInput()" class="hidden absolute inset-y-0 right-0 pr-3 flex items-center gb-text-accent hover:opacity-80 cursor-pointer">
           <span class="material-symbols-outlined text-base">cancel</span>
         </button>
       </div>
@@ -1167,10 +1095,10 @@
           🐼 Thú Ngộ Nghĩnh
         </button>
         <button id="chipPreOrder" onclick="filterCategory('pre-order', this)" class="filter-chip noel-hover-ring neu-pastel-pill marshmallow-btn shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-m3-lg text-xs font-semibold bg-m3-surface-container border border-m3-outline-variant/50 hover:bg-m3-surface-container-high transition-colors whitespace-nowrap">
-          📦 Pre-Order <span id="preOrderChipCount" class="hidden px-1.5 py-0.5 rounded-full text-[10px] font-extrabold bg-[#fde047] text-[#32001e] leading-none">0</span>
+          📦 Pre-Order <span id="preOrderChipCount" class="gb-btn-preorder hidden px-1.5 py-0.5 rounded-full text-[10px] font-extrabold leading-none">0</span>
         </button>
         <button id="chipBigSize" onclick="filterCategory('big-size', this)" class="filter-chip noel-hover-ring neu-pastel-pill marshmallow-btn shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-m3-lg text-xs font-semibold bg-m3-surface-container border border-m3-outline-variant/50 hover:bg-m3-surface-container-high transition-colors whitespace-nowrap">
-          🧸 Big Size 90cm+ <span id="bigSizeChipCount" class="hidden px-1.5 py-0.5 rounded-full text-[10px] font-extrabold bg-[#f28832] text-[#32001e] leading-none">0</span>
+          🧸 Big Size 90cm+ <span id="bigSizeChipCount" class="gb-btn-primary hidden px-1.5 py-0.5 rounded-full text-[10px] font-extrabold leading-none">0</span>
         </button>
       </div>
     </div>
@@ -1179,7 +1107,7 @@
     <div id="sortFilterBar" class="relative z-20 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pt-0.5 min-w-0">
       <div class="w-full sm:w-auto min-w-0 overflow-hidden">
         <div id="quickFilterPills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 w-full">
-          <button type="button" data-qfilter="all" onclick="setQuickFilter('all', this)" class="qfilter-chip noel-hover-ring shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-m3-full text-xs font-extrabold bg-[#f28832] text-[#32001e] border border-[#fce2cc] shadow-md transition-all cursor-pointer whitespace-nowrap">
+          <button type="button" data-qfilter="all" onclick="setQuickFilter('all', this)" class="qfilter-chip gb-btn-primary noel-hover-ring shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-m3-full text-xs font-extrabold border gb-border-strong shadow-md transition-all cursor-pointer whitespace-nowrap">
             ✨ Tất cả
           </button>
           <button type="button" data-qfilter="ready" onclick="setQuickFilter('ready', this)" class="qfilter-chip qfilter-inactive noel-hover-ring shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-m3-full text-xs font-semibold transition-all cursor-pointer whitespace-nowrap">
@@ -1195,11 +1123,11 @@
       </div>
 
       <div class="flex items-center gap-2 shrink-0 self-start sm:self-auto">
-        <label for="sortSelect" class="text-[11px] font-bold text-[#fce2cc] flex items-center gap-1 whitespace-nowrap">
-          <span class="material-symbols-outlined text-base text-[#f7b77a]">swap_vert</span>
+        <label for="sortSelect" class="text-[11px] font-bold flex items-center gap-1 whitespace-nowrap">
+          <span class="material-symbols-outlined text-base">swap_vert</span>
           <span>Sắp xếp:</span>
         </label>
-        <select id="sortSelect" onchange="setSortOrder(this.value)" class="px-3.5 py-1.5 rounded-m3-full bg-[#4d0929]/95 border border-[#f7b77a]/35 text-xs font-bold text-[#fffbf5] shadow-md focus:outline-none focus:ring-2 focus:ring-[#fde047] cursor-pointer">
+        <select id="sortSelect" onchange="setSortOrder(this.value)" class="gb-input px-3.5 py-1.5 rounded-m3-full border text-xs font-bold shadow-md cursor-pointer">
           <option value="default">Mặc định của Shop</option>
           <option value="price-desc">Giá: Cao → Thấp</option>
           <option value="price-asc">Giá: Thấp → Cao</option>
@@ -1217,7 +1145,7 @@
       <!-- Rendered dynamically via JavaScript -->
     </div>
     <div id="productLoadSentinel" class="hidden py-6 flex items-center justify-center">
-      <button id="loadMoreProductsBtn" onclick="appendNextProductBatch()" class="px-5 py-2.5 rounded-full text-xs font-bold bg-[#4d0929] text-[#fde047] border border-[#f7b77a]/40 hover:bg-[#6b1831] transition-colors shadow-md cursor-pointer">
+      <button id="loadMoreProductsBtn" onclick="appendNextProductBatch()" class="gb-pill gb-pill-hover px-5 py-2.5 rounded-full text-xs font-bold border transition-colors shadow-md cursor-pointer">
         ✨ Xem thêm mẫu gấu (<span id="remainingProductsCount">0</span> mẫu nữa)
       </button>
     </div>
@@ -1227,26 +1155,26 @@
       <!-- Rendered dynamically via JavaScript -->
     </div>
     <div id="photosLoadSentinel" class="hidden py-6 flex items-center justify-center">
-      <button id="loadMorePhotosBtn" onclick="appendNextPhotosBatch()" class="px-5 py-2.5 rounded-full text-xs font-bold bg-[#4d0929] text-[#fde047] border border-[#f7b77a]/40 hover:bg-[#6b1831] transition-colors shadow-md cursor-pointer">
+      <button id="loadMorePhotosBtn" onclick="appendNextPhotosBatch()" class="gb-pill gb-pill-hover px-5 py-2.5 rounded-full text-xs font-bold border transition-colors shadow-md cursor-pointer">
         📸 Xem thêm ảnh thật (<span id="remainingPhotosCount">0</span> ảnh nữa)
       </button>
     </div>
 
     <!-- Pre-Order Section: Các mẫu Đặt Trước / Sắp Về -->
-    <div id="preOrderSection" class="hidden mt-12 sm:mt-14 pt-8 sm:pt-10 border-t border-[#fde047]/30 min-w-0">
+    <div id="preOrderSection" class="hidden mt-12 sm:mt-14 pt-8 sm:pt-10 border-t gb-border-subtle min-w-0">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-[#f28832] to-[#fde047] text-[#32001e] flex items-center justify-center shrink-0 shadow-md">
+          <div class="gb-btn-preorder w-10 h-10 rounded-full flex items-center justify-center shrink-0 shadow-md">
             <span class="material-symbols-outlined text-xl">event_available</span>
           </div>
           <div>
-            <h2 class="font-cute text-xl font-bold text-[#fef08a] flex items-center gap-2">
-              Mẫu Đặt Trước (Pre-Order) <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#fde047]/20 text-[#fde047] border border-[#fde047]/40">✨ Nhận giữ suất</span>
+            <h2 class="font-cute text-xl font-bold flex items-center gap-2">
+              Mẫu Đặt Trước (Pre-Order) <span class="gb-badge-preorder text-xs font-bold px-2.5 py-0.5 rounded-full border">✨ Nhận giữ suất</span>
             </h2>
-            <p class="text-xs text-[#fce2cc]/90 font-medium">Các mẫu hot sắp về hoặc làm riêng theo yêu cầu. Nhắn Zalo để đặt cọc giữ mẫu &amp; ưu tiên giao ngay khi hàng về!</p>
+            <p class="text-xs font-medium">Các mẫu hot sắp về hoặc làm riêng theo yêu cầu. Nhắn Zalo để đặt cọc giữ mẫu &amp; ưu tiên giao ngay khi hàng về!</p>
           </div>
         </div>
-        <span id="preOrderCount" class="text-xs font-bold text-[#32001e] bg-[#fde047] px-3 py-1 rounded-full self-start sm:self-auto shadow-xs">
+        <span id="preOrderCount" class="gb-btn-preorder text-xs font-bold px-3 py-1 rounded-full self-start sm:self-auto shadow-xs">
           0 mẫu
         </span>
       </div>
@@ -1256,20 +1184,20 @@
     </div>
 
     <!-- Big Size Section: Tự động tổng hợp tất cả mẫu >= 90cm vào mục Big Size -->
-    <section id="bigSizeSection" class="hidden mt-10 sm:mt-14 pt-8 sm:pt-10 border-t border-[#f7b77a]/30 min-w-0">
+    <section id="bigSizeSection" class="hidden mt-10 sm:mt-14 pt-8 sm:pt-10 border-t gb-border-subtle min-w-0">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-[#f28832] to-[#fb7185] text-[#32001e] flex items-center justify-center shrink-0 shadow-md">
+          <div class="gb-btn-primary w-10 h-10 rounded-full flex items-center justify-center shrink-0 shadow-md">
             <span class="material-symbols-outlined text-xl">straighten</span>
           </div>
           <div>
-            <h2 class="font-cute text-xl font-bold text-[#fce2cc] flex items-center gap-2 flex-wrap">
-              Mẫu Gấu Bông Big Size <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#f28832]/20 text-[#f7b77a] border border-[#f7b77a]/40">Từ 90cm trở lên</span>
+            <h2 class="font-cute text-xl font-bold flex items-center gap-2 flex-wrap">
+              Mẫu Gấu Bông Big Size <span class="gb-pill text-xs font-bold px-2.5 py-0.5 rounded-full border">Từ 90cm trở lên</span>
             </h2>
-            <p class="text-xs text-[#f2e2da]/85 font-medium">Các bé gấu bông cỡ đại từ 90cm – 1m2+ ôm cực đã, tự động tổng hợp từ toàn bộ danh mục (kể cả hàng có sẵn &amp; Pre-Order).</p>
+            <p class="text-xs font-medium">Các bé gấu bông cỡ đại từ 90cm – 1m2+ ôm cực đã, tự động tổng hợp từ toàn bộ danh mục (kể cả hàng có sẵn &amp; Pre-Order).</p>
           </div>
         </div>
-        <span id="bigSizeCount" class="text-xs font-bold text-[#32001e] bg-[#f28832] px-3 py-1 rounded-full self-start sm:self-auto shadow-xs">
+        <span id="bigSizeCount" class="gb-btn-primary text-xs font-bold px-3 py-1 rounded-full self-start sm:self-auto shadow-xs">
           0 mẫu
         </span>
       </div>
@@ -1280,20 +1208,20 @@
     </section>
 
         <!-- Out of Stock Section: Tự động gom các mẫu có Tồn Kho = 0 xuống đây -->
-    <div id="outOfStockSection" class="hidden mt-12 sm:mt-16 pt-8 sm:pt-10 border-t border-[#f7b77a]/25 min-w-0">
+    <div id="outOfStockSection" class="hidden mt-12 sm:mt-16 pt-8 sm:pt-10 border-t gb-border-subtle min-w-0">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-full bg-[#4d0929] border border-[#f7b77a]/35 text-[#f7b77a] flex items-center justify-center shrink-0 shadow-md">
-            <span class="material-symbols-outlined text-xl">inventory_2</span>
+          <div class="gb-pill w-10 h-10 rounded-full border flex items-center justify-center shrink-0 shadow-md">
+            <span class="material-symbols-outlined text-xl gb-text-accent">inventory_2</span>
           </div>
           <div>
-            <h2 class="font-cute text-xl font-bold text-[#fce2cc] flex items-center gap-2">
-              Mẫu Tạm Hết Hàng <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-[#f28832]/20 text-[#f7b77a] border border-[#f7b77a]/30">Đang về thêm</span>
+            <h2 class="font-cute text-xl font-bold flex items-center gap-2">
+              Mẫu Tạm Hết Hàng <span class="gb-pill text-xs font-semibold px-2 py-0.5 rounded-full border">Đang về thêm</span>
             </h2>
-            <p class="text-xs text-[#f2e2da]/85 font-medium">Các mẫu tạm thời hết sẵn tại tiệm. Quý khách có thể nhắn Zalo để đặt trước đợt hàng về kế tiếp!</p>
+            <p class="text-xs font-medium">Các mẫu tạm thời hết sẵn tại tiệm. Quý khách có thể nhắn Zalo để đặt trước đợt hàng về kế tiếp!</p>
           </div>
         </div>
-        <span id="outOfStockCount" class="text-xs font-bold text-[#fce2cc] bg-[#4d0929] border border-[#f7b77a]/35 px-3 py-1 rounded-full self-start sm:self-auto shadow-xs">
+        <span id="outOfStockCount" class="gb-pill text-xs font-bold border px-3 py-1 rounded-full self-start sm:self-auto shadow-xs">
           0 mẫu
         </span>
       </div>
@@ -1306,12 +1234,12 @@
 
     <!-- Empty State -->
     <div id="emptyState" class="hidden text-center py-16 space-y-3">
-      <div class="w-14 h-14 rounded-full bg-[#4d0929] mx-auto flex items-center justify-center text-[#f7b77a] shadow-md">
-        <span class="material-symbols-outlined text-2xl">sentiment_dissatisfied</span>
+      <div class="gb-pill w-14 h-14 rounded-full mx-auto flex items-center justify-center border shadow-md">
+        <span class="material-symbols-outlined text-2xl gb-text-accent">sentiment_dissatisfied</span>
       </div>
-      <h3 class="font-bold text-base text-[#fffbf5]">Không tìm thấy mẫu gấu bông nào</h3>
-      <p class="text-xs text-[#f2e2da]/80 max-w-sm mx-auto">Thử gõ từ khóa khác hoặc bấm "Tất cả" để xem toàn bộ bộ sưu tập nhé!</p>
-      <button onclick="resetFilters()" class="px-4 py-2 rounded-m3-full bg-[#f28832] text-[#32001e] text-xs font-bold hover:bg-[#f7b77a] shadow-md">
+      <h3 class="font-bold text-base gb-text-heading">Không tìm thấy mẫu gấu bông nào</h3>
+      <p class="text-xs gb-text-muted max-w-sm mx-auto">Thử gõ từ khóa khác hoặc bấm "Tất cả" để xem toàn bộ bộ sưu tập nhé!</p>
+      <button onclick="resetFilters()" class="gb-btn-primary px-4 py-2 rounded-m3-full text-xs font-bold shadow-md cursor-pointer">
         Xem toàn bộ mẫu gấu bông
       </button>
     </div>
@@ -1319,20 +1247,20 @@
     <!-- SEO Content Section: Giới thiệu & Câu hỏi thường gặp -->
     <section id="aboutShopSection" class="w-full mt-12 sm:mt-20 rounded-m3-xl p-4 sm:p-8 lg:p-10 border shadow-m3-1 transition-colors duration-300 min-w-0">
       <div class="max-w-4xl mx-auto w-full min-w-0">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#6b1831] text-[#f7b77a] border border-[#f7b77a]/35 text-xs font-bold mb-4">
-          <span class="material-symbols-outlined text-sm">verified</span>
+        <div class="gb-pill inline-flex items-center gap-2 px-3 py-1 rounded-full border text-xs font-bold mb-4">
+          <span class="material-symbols-outlined text-sm gb-text-accent">verified</span>
           Về Tiệm Gấu Bông Q7
         </div>
-        <h2 class="font-cute text-2xl sm:text-3xl font-bold text-[#fce2cc] mb-3">
+        <h2 class="font-cute text-2xl sm:text-3xl font-bold mb-3">
           Shop Gấu Bông Quận 7 - Thiên Đường Thú Nhồi Bông Đẹp, Cao Cấp & Quà Tặng Ý Nghĩa
         </h2>
         <!-- Hot link tới bài hướng dẫn tìm đường & mua gấu -->
-        <a href="huong-dan-mua-va-tim-duong.html" class="group flex flex-wrap items-center justify-between gap-2 p-3 sm:px-4 sm:py-2.5 mb-4 rounded-m3-lg bg-gradient-to-r from-[#6b1831] via-[#4d0929] to-[#32001e] border border-[#f7b77a]/40 hover:border-[#f7b77a] hover:shadow-md transition-all">
-          <div class="flex items-center gap-2 text-xs sm:text-sm font-bold text-[#fce2cc]">
-            <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-[#f28832] text-[#32001e] animate-pulse">HOT</span>
+        <a href="huong-dan-mua-va-tim-duong.html" class="gb-card-alt gb-border-card group flex flex-wrap items-center justify-between gap-2 p-3 sm:px-4 sm:py-2.5 mb-4 rounded-m3-lg border hover:shadow-md transition-all">
+          <div class="flex items-center gap-2 text-xs sm:text-sm font-bold gb-text-title">
+            <span class="gb-btn-primary px-2 py-0.5 rounded-full text-[10px] font-extrabold animate-pulse">HOT</span>
             <span>📍 Tìm Đường Đến Gấu Bông Quận 7 &amp; Cách Cô Chủ Mang Gấu Xuống Tận Nơi (24/7)</span>
           </div>
-          <span class="text-xs font-extrabold text-rose-600 group-hover:translate-x-0.5 transition-transform">Xem hướng dẫn chi tiết →</span>
+          <span class="text-xs font-extrabold gb-text-accent group-hover:translate-x-0.5 transition-transform">Xem hướng dẫn chi tiết →</span>
         </a>
         <div class="space-y-4 text-m3-on-surface-variant text-sm sm:text-base leading-relaxed">
           <p>
@@ -1398,20 +1326,20 @@
 
   </main>
 
-  <!-- Shop Location & Route Map Section (Costa UK Plum Noel + Deep Shadow) -->
+  <!-- Shop Location & Route Map Section -->
   <section id="cua-hang-thuc-te" class="relative z-20 w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-8 min-w-0 scroll-mt-20">
-    <div style="background: linear-gradient(135deg, rgba(77, 9, 41, 0.95) 0%, rgba(50, 0, 30, 0.96) 100%);" class="w-full rounded-m3-xl backdrop-blur-md border border-[#f7b77a]/35 shadow-[0_20px_48px_rgba(0,0,0,0.5)] p-4 sm:p-8 space-y-4 sm:space-y-6 min-w-0 text-[#fffbf5]">
+    <div class="gb-card-solid w-full rounded-m3-xl backdrop-blur-md border shadow-[0_20px_48px_rgba(0,0,0,0.28)] p-4 sm:p-8 space-y-4 sm:space-y-6 min-w-0">
       <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div class="space-y-1">
-          <span class="text-xs font-bold text-[#f7b77a] uppercase tracking-wider">Cửa Hàng Thực Tế</span>
-          <h2 class="text-2xl font-cute font-bold text-[#fce2cc]">Ghé Shop Ôm Thử Gấu Tại Quận 7</h2>
-          <p class="text-sm text-[#f2e2da]/90 font-medium">90 Đường 77, P. Tân Quy, Quận 7, TP. Hồ Chí Minh (Mốc: Cổng Đồng Kiến Phát &amp; Xe điện Khánh Chương)</p>
+          <span class="text-xs font-bold gb-text-accent uppercase tracking-wider">Cửa Hàng Thực Tế</span>
+          <h2 class="text-2xl font-cute font-bold gb-text-title">Ghé Shop Ôm Thử Gấu Tại Quận 7</h2>
+          <p class="text-sm gb-text-body font-medium">90 Đường 77, P. Tân Quy, Quận 7, TP. Hồ Chí Minh (Mốc: Cổng Đồng Kiến Phát &amp; Xe điện Khánh Chương)</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
-          <a href="huong-dan-mua-va-tim-duong.html" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-m3-full bg-[#6b1831] text-[#fce2cc] border border-[#f7b77a]/40 text-sm font-bold shadow-md hover:bg-[#8c3447] transition-all">
-            <span class="material-symbols-outlined text-lg text-[#f7b77a]">menu_book</span> Hướng dẫn chi tiết
+          <a href="huong-dan-mua-va-tim-duong.html" class="gb-btn-secondary inline-flex items-center gap-1.5 px-4 py-2.5 rounded-m3-full border text-sm font-bold shadow-md transition-all">
+            <span class="material-symbols-outlined text-lg gb-text-accent">menu_book</span> Hướng dẫn chi tiết
           </a>
-          <a href="https://www.google.com/maps/dir/?api=1&destination=10.7413342,106.7056507&travelmode=driving" target="_blank" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-m3-full bg-[#f28832] text-[#32001e] text-sm font-bold shadow-md hover:bg-[#f7b77a] transition-all">
+          <a href="https://www.google.com/maps/dir/?api=1&destination=10.7413342,106.7056507&travelmode=driving" target="_blank" class="gb-btn-primary inline-flex items-center gap-2 px-5 py-2.5 rounded-m3-full text-sm font-bold shadow-md transition-all">
             <span class="material-symbols-outlined text-lg">near_me</span> Chỉ Đường Từ Vị Trí Của Bạn
           </a>
         </div>
@@ -1455,31 +1383,31 @@
 
       <!-- Local Landmarks & Delivery Coverage (Local SEO) -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
-        <div class="bg-[#32001e]/75 rounded-m3-lg p-4 border border-[#f7b77a]/25 space-y-1.5 shadow-md">
-          <h3 class="text-sm font-bold text-[#fce2cc] flex items-center gap-1.5">
-            <span class="material-symbols-outlined text-[#f7b77a] text-base">signpost</span>
+        <div class="gb-card-alt rounded-m3-lg p-4 border space-y-1.5 shadow-md">
+          <h3 class="text-sm font-bold gb-text-title flex items-center gap-1.5">
+            <span class="material-symbols-outlined gb-text-accent text-base">signpost</span>
             Trục Đường & Phường Sát Bên
           </h3>
-          <p class="text-xs text-[#f2e2da]/90 leading-relaxed">
-            Shop nằm ngay <strong class="text-[#f7b77a]">90 Đường 77, P. Tân Quy, Quận 7</strong> — sát trục <strong class="text-[#f7b77a]">Nguyễn Thị Thập</strong>, <strong class="text-[#f7b77a]">Lâm Văn Bền</strong>, thuận tiện ghé từ <strong class="text-[#f7b77a]">Lê Văn Lương</strong>, <strong class="text-[#f7b77a]">Trần Xuân Soạn</strong>, <strong class="text-[#f7b77a]">Huỳnh Tấn Phát</strong>, <strong class="text-[#f7b77a]">Tân Phong</strong>, <strong class="text-[#f7b77a]">Tân Kiểng</strong>, <strong class="text-[#f7b77a]">Tân Hưng</strong>.
+          <p class="text-xs gb-text-body leading-relaxed">
+            Shop nằm ngay <strong class="gb-text-accent">90 Đường 77, P. Tân Quy, Quận 7</strong> — sát trục <strong class="gb-text-accent">Nguyễn Thị Thập</strong>, <strong class="gb-text-accent">Lâm Văn Bền</strong>, thuận tiện ghé từ <strong class="gb-text-accent">Lê Văn Lương</strong>, <strong class="gb-text-accent">Trần Xuân Soạn</strong>, <strong class="gb-text-accent">Huỳnh Tấn Phát</strong>, <strong class="gb-text-accent">Tân Phong</strong>, <strong class="gb-text-accent">Tân Kiểng</strong>, <strong class="gb-text-accent">Tân Hưng</strong>.
           </p>
         </div>
-        <div class="bg-[#32001e]/75 rounded-m3-lg p-4 border border-[#f7b77a]/25 space-y-1.5 shadow-md">
-          <h3 class="text-sm font-bold text-[#fce2cc] flex items-center gap-1.5">
-            <span class="material-symbols-outlined text-[#f7b77a] text-base">school</span>
+        <div class="gb-card-alt rounded-m3-lg p-4 border space-y-1.5 shadow-md">
+          <h3 class="text-sm font-bold gb-text-title flex items-center gap-1.5">
+            <span class="material-symbols-outlined gb-text-accent text-base">school</span>
             Gần Trường ĐH & TTTM Quận 7
           </h3>
-          <p class="text-xs text-[#f2e2da]/90 leading-relaxed">
-            Cách <strong class="text-[#f7b77a]">Lotte Mart Quận 7</strong> &amp; <strong class="text-[#f7b77a]">ĐH Tôn Đức Thắng (TDTU)</strong> chỉ 5 phút; gần <strong class="text-[#f7b77a]">ĐH Tài chính - Marketing (UFM)</strong>, <strong class="text-[#f7b77a]">RMIT Nam Sài Gòn</strong>, <strong class="text-[#f7b77a]">SC VivoCity</strong>, <strong class="text-[#f7b77a]">Crescent Mall</strong> và khu <strong class="text-[#f7b77a]">Phú Mỹ Hưng</strong>.
+          <p class="text-xs gb-text-body leading-relaxed">
+            Cách <strong class="gb-text-accent">Lotte Mart Quận 7</strong> &amp; <strong class="gb-text-accent">ĐH Tôn Đức Thắng (TDTU)</strong> chỉ 5 phút; gần <strong class="gb-text-accent">ĐH Tài chính - Marketing (UFM)</strong>, <strong class="gb-text-accent">RMIT Nam Sài Gòn</strong>, <strong class="gb-text-accent">SC VivoCity</strong>, <strong class="gb-text-accent">Crescent Mall</strong> và khu <strong class="gb-text-accent">Phú Mỹ Hưng</strong>.
           </p>
         </div>
-        <div class="bg-[#32001e]/75 rounded-m3-lg p-4 border border-[#f7b77a]/25 space-y-1.5 shadow-md">
-          <h3 class="text-sm font-bold text-[#fce2cc] flex items-center gap-1.5">
-            <span class="material-symbols-outlined text-[#f7b77a] text-base">local_shipping</span>
+        <div class="gb-card-alt rounded-m3-lg p-4 border space-y-1.5 shadow-md">
+          <h3 class="text-sm font-bold gb-text-title flex items-center gap-1.5">
+            <span class="material-symbols-outlined gb-text-accent text-base">local_shipping</span>
             Ship Hỏa Tốc & Gói Quà Lấy Liền
           </h3>
-          <p class="text-xs text-[#f2e2da]/90 leading-relaxed">
-            Giao nhanh 15–30 phút nội khu Quận 7 và 1–2h đi <strong class="text-[#f7b77a]">Nhà Bè</strong>, <strong class="text-[#f7b77a]">Quận 4</strong>, <strong class="text-[#f7b77a]">Quận 8</strong>. Hỗ trợ hút chân không, gói túi quà &amp; viết thiệp tay miễn phí.
+          <p class="text-xs gb-text-body leading-relaxed">
+            Giao nhanh 15–30 phút nội khu Quận 7 và 1–2h đi <strong class="gb-text-accent">Nhà Bè</strong>, <strong class="gb-text-accent">Quận 4</strong>, <strong class="gb-text-accent">Quận 8</strong>. Hỗ trợ hút chân không, gói túi quà &amp; viết thiệp tay miễn phí.
           </p>
         </div>
       </div>
@@ -1492,55 +1420,55 @@
     <canvas id="auroraCanvas"></canvas>
   </div>
   <!-- Footer -->
-  <footer class="relative z-10 w-full bg-[#240015] border-t border-[#f7b77a]/25 py-8 sm:py-10 mt-auto min-w-0 shadow-[0_-12px_36px_rgba(0,0,0,0.45)] text-[#f2e2da]">
+  <footer class="gb-footer relative z-10 w-full border-t py-8 sm:py-10 mt-auto min-w-0 shadow-[0_-12px_36px_rgba(0,0,0,0.2)]">
     <div class="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 space-y-6 text-center sm:text-left min-w-0">
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
         <div class="space-y-2">
           <div class="flex items-center justify-center sm:justify-start gap-2">
-            <span class="font-cute font-bold text-lg text-[#f7b77a]">Gấu Bông Q7</span>
+            <span class="font-cute font-bold text-lg gb-text-accent">Gấu Bông Q7</span>
           </div>
-          <p class="text-xs text-[#f2e2da]/85 font-medium leading-relaxed">
+          <p class="text-xs gb-text-muted font-medium leading-relaxed">
             Chuyên các dòng gấu bông cao cấp, gối ôm dáng dài và quà tặng sinh nhật, kỷ niệm tinh tế. Luôn online 24/7 để tư vấn báo giá theo size và ship hỏa tốc cho quý khách!
           </p>
         </div>
         <div class="space-y-2">
-          <h4 class="text-xs font-bold uppercase tracking-wider text-[#fce2cc]">Liên Hệ Nhanh</h4>
-          <p class="text-xs text-[#f2e2da]/85 font-medium">📍 90 Đường 77, P. Tân Quy, Quận 7, TP.HCM</p>
-          <p class="text-xs text-[#f2e2da]/85 font-medium">📲 Hotline/Zalo: <strong class="text-[#f7b77a]">0333.870.846</strong></p>
-          <p class="text-xs text-[#f2e2da]/85 font-medium">🌐 Fanpage: <a href="https://www.facebook.com/gaubongq7" target="_blank" rel="noopener noreferrer" class="text-[#f7b77a] hover:underline font-semibold">fb.com/gaubongq7</a></p>
-          <p class="text-xs text-[#f2e2da]/85 font-medium">🌍 Website: <a href="https://gaubongquan7.com" class="text-[#f7b77a] hover:underline font-semibold">gaubongquan7.com</a></p>
-          <p class="text-xs text-[#f2e2da]/85 font-medium">📝 Nhật ký mẫu mới: <a href="blog.html" class="text-[#f7b77a] hover:underline font-semibold">Blog Gấu Bông Q7</a></p>
+          <h4 class="text-xs font-bold uppercase tracking-wider gb-text-title">Liên Hệ Nhanh</h4>
+          <p class="text-xs gb-text-body font-medium">📍 90 Đường 77, P. Tân Quy, Quận 7, TP.HCM</p>
+          <p class="text-xs gb-text-body font-medium">📲 Hotline/Zalo: <strong class="gb-text-accent">0333.870.846</strong></p>
+          <p class="text-xs gb-text-body font-medium">🌐 Fanpage: <a href="https://www.facebook.com/gaubongq7" target="_blank" rel="noopener noreferrer" class="gb-text-accent hover:underline font-semibold">fb.com/gaubongq7</a></p>
+          <p class="text-xs gb-text-body font-medium">🌍 Website: <a href="https://gaubongquan7.com" class="gb-text-accent hover:underline font-semibold">gaubongquan7.com</a></p>
+          <p class="text-xs gb-text-body font-medium">📝 Nhật ký mẫu mới: <a href="blog.html" class="gb-text-accent hover:underline font-semibold">Blog Gấu Bông Q7</a></p>
         </div>
         <div class="space-y-2">
-          <h4 class="text-xs font-bold uppercase tracking-wider text-[#fce2cc]">Chính Sách Cửa Hàng</h4>
-          <p class="text-xs text-[#f2e2da]/85 font-medium">✨ Miễn phí thiệp viết tay & túi quà xinh xắn</p>
-          <p class="text-xs text-[#f2e2da]/85 font-medium">🛵 Giao hỏa tốc 1-2h nội thành TP.HCM</p>
-          <p class="text-xs text-[#f2e2da]/85 font-medium">🔄 Đổi trả nếu sản phẩm có lỗi đường may/gòn</p>
+          <h4 class="text-xs font-bold uppercase tracking-wider gb-text-title">Chính Sách Cửa Hàng</h4>
+          <p class="text-xs gb-text-body font-medium">✨ Miễn phí thiệp viết tay & túi quà xinh xắn</p>
+          <p class="text-xs gb-text-body font-medium">🛵 Giao hỏa tốc 1-2h nội thành TP.HCM</p>
+          <p class="text-xs gb-text-body font-medium">🔄 Đổi trả nếu sản phẩm có lỗi đường may/gòn</p>
         </div>
       </div>
-      <div class="pt-6 border-t border-[#f7b77a]/20 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#f2e2da]/70">
+      <div class="pt-6 border-t gb-border-subtle flex flex-col sm:flex-row items-center justify-between gap-2 text-xs gb-text-muted">
         <span>© 2026 Gấu Bông Q7 (gaubongquan7.com). Thiết kế chuẩn Google Material 3. Báo giá trực tiếp qua Zalo / Fanpage.</span>
-        <span id="siteVersionBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#4d0929] text-[11px] font-mono font-bold text-[#f7b77a] border border-[#f7b77a]/30">v2026.12.04-03</span>
+        <span id="siteVersionBadge" class="gb-pill border inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold gb-text-accent">v2026.12.15-01</span>
       </div>
     </div>
   </footer>
 
-  <!-- Product Details Dialog Modal (Costa UK Plum Noel) -->
+  <!-- Product Details Dialog Modal -->
   <div id="productModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
-    <div style="background: linear-gradient(145deg, #4d0929 0%, #32001e 100%);" class="relative w-full max-w-2xl rounded-m3-xl shadow-[0_24px_60px_rgba(0,0,0,0.6)] overflow-hidden border border-[#f7b77a]/40 modal-spring text-[#fffbf5]">
+    <div class="gb-modal relative w-full max-w-2xl rounded-m3-xl shadow-[0_24px_60px_rgba(0,0,0,0.45)] overflow-hidden border modal-spring">
       <!-- 🔮 FX 4: Ambient Caustic Glow Orbs (Showcase 4) -->
       <div class="caustic-orb w-64 h-64 -top-20 -left-20 bg-[#f28832]/25"></div>
       <div class="caustic-orb w-64 h-64 -bottom-20 -right-20 bg-[#f7b77a]/20" style="animation-delay: -3s;"></div>
       
       <!-- Close Button -->
-      <button onclick="closeModal()" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-[#6b1831] text-[#fce2cc] border border-[#f7b77a]/35 flex items-center justify-center hover:bg-[#8c3447] shadow-md transition-colors cursor-pointer">
+      <button onclick="closeModal()" class="gb-btn-secondary absolute top-4 right-4 z-10 w-9 h-9 rounded-full border flex items-center justify-center shadow-md transition-colors cursor-pointer">
         <span class="material-symbols-outlined text-xl">close</span>
       </button>
 
       <div class="grid grid-cols-1 sm:grid-cols-2">
         <!-- Image Area with Gallery -->
-        <div class="bg-[#32001e]/75 p-4 flex flex-col items-center justify-center space-y-3 border-b sm:border-b-0 sm:border-r border-[#f7b77a]/20">
-          <div class="relative w-full aspect-square rounded-m3-lg overflow-hidden bg-[#4d0929] shadow-md border border-[#f7b77a]/25">
+        <div class="gb-card-alt p-4 flex flex-col items-center justify-center space-y-3 border-b sm:border-b-0 sm:border-r gb-border-subtle">
+          <div class="gb-pill relative w-full aspect-square rounded-m3-lg overflow-hidden shadow-md border">
             <img id="modalMainImg" src="" alt="" class="w-full h-full object-cover">
           </div>
           <div id="modalGallery" class="flex gap-2 overflow-x-auto w-full no-scrollbar py-1 px-0.5">
@@ -1552,19 +1480,19 @@
         <div class="p-6 flex flex-col justify-between space-y-4">
           <div class="space-y-3">
             <div class="flex items-center gap-2">
-              <span id="modalBadge" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#f28832] text-[#32001e]"></span>
-              <span id="modalCategory" class="text-xs text-[#f7b77a] font-semibold"></span>
+              <span id="modalBadge" class="gb-btn-primary px-2.5 py-0.5 rounded-full text-[10px] font-bold"></span>
+              <span id="modalCategory" class="text-xs gb-text-accent font-semibold"></span>
             </div>
-            <h3 id="modalTitle" class="text-xl font-cute font-bold text-[#fce2cc] leading-snug"></h3>
+            <h3 id="modalTitle" class="text-xl font-cute font-bold gb-text-title leading-snug"></h3>
             
             <!-- Description -->
-            <p id="modalDesc" class="text-xs text-[#f2e2da]/90 font-medium leading-relaxed"></p>
+            <p id="modalDesc" class="text-xs gb-text-body font-medium leading-relaxed"></p>
 
             <!-- Interactive Size Selection & Stock Status -->
-            <div id="modalSizeSection" class="space-y-2 pt-2 border-t border-[#f7b77a]/20 hidden">
+            <div id="modalSizeSection" class="space-y-2 pt-2 border-t gb-border-subtle hidden">
               <div class="flex items-center justify-between text-xs">
-                <span class="font-bold text-[#fce2cc] uppercase tracking-wider flex items-center gap-1">
-                  <span class="material-symbols-outlined text-sm text-[#f7b77a]">straighten</span> Chọn Kích Thước:
+                <span class="font-bold gb-text-title uppercase tracking-wider flex items-center gap-1">
+                  <span class="material-symbols-outlined text-sm gb-text-accent">straighten</span> Chọn Kích Thước:
                 </span>
                 <span id="modalStockStatus" class="font-bold text-xs"></span>
               </div>
@@ -1576,8 +1504,8 @@
           </div>
 
           <!-- Modal Action CTA -->
-          <div class="pt-2 border-t border-[#f7b77a]/20">
-            <a id="modalZaloBtn" href="#" target="_blank" class="marshmallow-btn w-full inline-flex items-center justify-center py-3.5 rounded-m3-full bg-[#f28832] text-[#32001e] font-extrabold text-sm sm:text-base hover:bg-[#f7b77a] shadow-lg transition-all text-center">
+          <div class="pt-2 border-t gb-border-subtle">
+            <a id="modalZaloBtn" href="#" target="_blank" class="gb-btn-primary marshmallow-btn w-full inline-flex items-center justify-center py-3.5 rounded-m3-full font-extrabold text-sm sm:text-base shadow-lg transition-all text-center">
               Nhắn Zalo Tư Vấn & Báo Giá Ưu Đãi
             </a>
           </div>
@@ -1591,14 +1519,14 @@
   <!-- Full Photo Preview Modal -->
   <div id="photoPreviewModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-black/85 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="relative max-w-3xl w-full flex flex-col items-center space-y-4">
-      <button onclick="closePhotoPreview()" class="absolute -top-12 right-0 text-[#fce2cc] hover:text-[#f7b77a] cursor-pointer">
+      <button onclick="closePhotoPreview()" class="absolute -top-12 right-0 text-white hover:opacity-80 cursor-pointer">
         <span class="material-symbols-outlined text-3xl">close</span>
       </button>
-      <div class="relative inline-flex items-center justify-center max-w-full rounded-m3-lg overflow-hidden shadow-2xl border border-[#f7b77a]/35">
+      <div class="relative inline-flex items-center justify-center max-w-full rounded-m3-lg overflow-hidden shadow-2xl border gb-border-card">
         <img id="previewImgSrc" src="" alt="" class="max-h-[80vh] w-auto rounded-m3-lg object-contain">
       </div>
       <div class="flex items-center gap-3">
-        <a id="previewZaloBtn" href="#" target="_blank" class="px-5 py-2.5 rounded-m3-full bg-[#f28832] text-[#32001e] text-xs sm:text-sm font-extrabold shadow-lg hover:bg-[#f7b77a] flex items-center gap-2">
+        <a id="previewZaloBtn" href="#" target="_blank" class="gb-btn-primary px-5 py-2.5 rounded-m3-full text-xs sm:text-sm font-extrabold shadow-lg flex items-center gap-2">
           <span class="material-symbols-outlined text-base">chat</span> Hỏi Giá Bé Này Qua Zalo
         </a>
       </div>
@@ -1980,7 +1908,7 @@
       const hTitle1 = (storeCfg.hero && storeCfg.hero.title1) || 'Gấu Bông Quận 7';
       const hTitle2 = (storeCfg.hero && storeCfg.hero.title2) || 'Quà Tặng Người Yêu & Tốt Nghiệp';
       renderProximityWords(document.getElementById('heroTitleLine1'), hTitle1);
-      renderProximityWords(document.getElementById('heroTitleLine2'), hTitle2, 'text-[#f7b77a]');
+      renderProximityWords(document.getElementById('heroTitleLine2'), hTitle2);
       if (storeCfg.hero && storeCfg.hero.desc) {
         const descEl = document.getElementById('heroDescText');
         if (descEl) descEl.textContent = storeCfg.hero.desc;
@@ -2152,7 +2080,7 @@
     function createInStockCard(p) {
         const card = document.createElement('div');
         const isPre = !!p.isPreOrder;
-        card.className = `perf-card-vis group relative rounded-m3-xl bg-gradient-to-br ${isPre ? 'from-[#581227]/95 via-[#4d0929]/95 to-[#32001e]/95 border-[#fde047]/45' : 'from-[#4d0929]/95 via-[#5d1131]/95 to-[#3a0720]/95 border-[#f7b77a]/35'} border shadow-[0_16px_38px_rgba(0,0,0,0.5)] card-tactile card-popout-sakura wind-tilt-item flex flex-col justify-between pt-2.5 sm:pt-3 text-[#fffbf5]`;
+        card.className = `perf-card-vis gb-card group relative rounded-m3-xl border ${isPre ? 'gb-border-strong' : ''} card-tactile card-popout-sakura wind-tilt-item flex flex-col justify-between pt-2.5 sm:pt-3`;
         
         const zaloPrefix = isPre
           ? 'Chào shop Gấu Bông Q7, mình muốn đặt Pre-Order mẫu: '
@@ -2166,8 +2094,8 @@
             : p.featuredBadge === 'HOT TREND'
               ? 'badge-effect-hottrend'
               : isPre
-                ? 'bg-[#fde047] text-[#32001e]'
-                : 'bg-[#32001e]/90 text-[#f7b77a] border border-[#f7b77a]/40';
+                ? 'gb-btn-preorder border gb-border-strong'
+                : 'gb-pill gb-text-accent border';
         const badgePrefix = p.featuredBadge === 'BEST SELLER'
           ? '🔥 '
           : p.featuredBadge === 'NEW'
@@ -2197,15 +2125,15 @@
 
             <!-- Content Area -->
             <div class="p-2.5 sm:p-3.5 space-y-1.5 sm:space-y-2">
-              <span class="text-[11px] font-semibold ${isPre ? 'text-[#fde047]' : 'text-[#f7b77a]'} uppercase tracking-wider">${catLabel}</span>
-              <h3 class="font-cute font-bold text-sm text-[#fffbf5] line-clamp-2 hover:text-[#fde047] transition-colors cursor-pointer" onclick="openModal('${p.id}')">
+              <span class="text-[11px] font-semibold ${isPre ? 'gb-text-preorder' : 'gb-text-accent'} uppercase tracking-wider">${catLabel}</span>
+              <h3 class="font-cute font-bold text-sm gb-text-heading line-clamp-2 transition-colors cursor-pointer" onclick="openModal('${p.id}')">
                 ${p.name}
               </h3>
               
               <!-- Sizes summary if available -->
               ${p.sizesData && p.sizesData.length > 0 ? `
-                <div class="flex items-center gap-1 text-[11px] text-[#f2e2da]/85 font-medium pt-0.5">
-                  <span class="material-symbols-outlined text-[13px] ${isPre ? 'text-[#fde047]' : 'text-[#f7b77a]'}">straighten</span>
+                <div class="flex items-center gap-1 text-[11px] gb-text-muted font-medium pt-0.5">
+                  <span class="material-symbols-outlined text-[13px] ${isPre ? 'gb-text-preorder' : 'gb-text-accent'}">straighten</span>
                   <span class="truncate">${p.sizesData.map(s => s.name.replace(/size\s*/i, '')).join(' · ')}</span>
                 </div>
               ` : ''}
@@ -2216,14 +2144,14 @@
                   if (!p.show_price) {
                     if (isPre) {
                       return `
-                        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#32001e]/85 text-[#fde047] border border-[#fde047]/35">
-                          <span class="material-symbols-outlined text-xs text-[#fde047]">event_available</span> Nhận đặt trước
+                        <span class="gb-badge-preorder inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold border">
+                          <span class="material-symbols-outlined text-xs">event_available</span> Nhận đặt trước
                         </span>
                       `;
                     }
                     return `
-                      <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#32001e]/80 text-[#fce2cc] border border-[#f7b77a]/25">
-                        <span class="material-symbols-outlined text-xs text-[#f7b77a]">favorite</span> ${p.status === 'Hết Hàng' ? 'Tạm Hết Hàng' : 'Thú bông cao cấp'}
+                      <span class="gb-pill inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border">
+                        <span class="material-symbols-outlined text-xs gb-text-accent">favorite</span> ${p.status === 'Hết Hàng' ? 'Tạm Hết Hàng' : 'Thú bông cao cấp'}
                       </span>
                     `;
                   }
@@ -2245,14 +2173,14 @@
                   if (priceStr) {
                     return `
                       <div class="flex items-baseline gap-2 flex-wrap">
-                        <span class="text-sm font-bold ${isPre ? 'text-[#fde047]' : 'text-[#f7b77a]'}">${priceStr}</span>
-                        ${p.original_price ? `<span class="text-xs text-[#f2e2da]/60 line-through">${formatVND(p.original_price)}</span>` : ''}
+                        <span class="text-sm font-bold ${isPre ? 'gb-text-preorder' : 'gb-text-accent'}">${priceStr}</span>
+                        ${p.original_price ? `<span class="text-xs gb-text-muted line-through">${formatVND(p.original_price)}</span>` : ''}
                       </div>
                     `;
                   }
                   return `
-                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${isPre ? 'bg-[#32001e]/85 text-[#fde047] border border-[#fde047]/35' : 'bg-[#32001e]/80 text-[#fce2cc] border border-[#f7b77a]/25'}">
-                      <span class="material-symbols-outlined text-xs ${isPre ? 'text-[#fde047]' : 'text-[#f7b77a]'}">${isPre ? 'event_available' : 'favorite'}</span> ${isPre ? 'Nhận đặt trước' : 'Còn hàng'}
+                    <span class="${isPre ? 'gb-badge-preorder' : 'gb-pill'} inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border">
+                      <span class="material-symbols-outlined text-xs ${isPre ? '' : 'gb-text-accent'}">${isPre ? 'event_available' : 'favorite'}</span> ${isPre ? 'Nhận đặt trước' : 'Còn hàng'}
                     </span>
                   `;
                 })()}
@@ -2262,11 +2190,11 @@
 
           <!-- Action Buttons (Responsive padding and labels for mobile 2-col cards) -->
           <div class="p-2.5 sm:p-3.5 pt-1 flex items-center gap-1.5 sm:gap-2">
-            <button onclick="openModal('${p.id}')" class="btn-tactile btn-wiggle-hover flex-1 py-1.5 sm:py-2 rounded-m3-full text-[11px] sm:text-xs font-semibold bg-[#6b1831] text-[#fce2cc] border border-[#f7b77a]/30 hover:bg-[#8c3447] transition-colors truncate cursor-pointer">
+            <button onclick="openModal('${p.id}')" class="gb-btn-secondary btn-tactile btn-wiggle-hover flex-1 py-1.5 sm:py-2 rounded-m3-full text-[11px] sm:text-xs font-semibold border transition-colors truncate cursor-pointer">
               <span class="hidden sm:inline">Xem ảnh chi tiết</span>
               <span class="sm:hidden">Chi tiết</span>
             </button>
-            <a href="${zaloDirectLink}" target="_blank" class="btn-tactile btn-wiggle-hover flex-1 py-1.5 sm:py-2 rounded-m3-full text-[11px] sm:text-xs font-extrabold ${isPre ? 'bg-[#fde047] text-[#32001e] hover:bg-[#fef08a]' : 'bg-[#f28832] text-[#32001e] hover:bg-[#f7b77a]'} transition-colors text-center shadow-md flex items-center justify-center gap-1 truncate">
+            <a href="${zaloDirectLink}" target="_blank" class="${isPre ? 'gb-btn-preorder' : 'gb-btn-primary'} btn-tactile btn-wiggle-hover flex-1 py-1.5 sm:py-2 rounded-m3-full text-[11px] sm:text-xs font-extrabold transition-colors text-center shadow-md flex items-center justify-center gap-1 truncate">
               <span class="material-symbols-outlined text-[13px] sm:text-xs">chat</span>
               <span class="hidden sm:inline">${isPre ? 'Pre-Order Zalo' : 'Tư vấn Zalo'}</span>
               <span class="sm:hidden">${isPre ? 'Đặt trước' : 'Zalo'}</span>
@@ -2414,16 +2342,16 @@
 
           outOfStockList.forEach(p => {
             const card = document.createElement('div');
-            card.className = "group relative rounded-m3-xl bg-gradient-to-br from-[#4d0929]/90 to-[#32001e]/95 border border-[#f7b77a]/30 overflow-hidden shadow-[0_14px_34px_rgba(0,0,0,0.45)] hover:border-[#fde047] transition-all duration-200 flex flex-col justify-between opacity-90 hover:opacity-100 text-[#fffbf5]";
+            card.className = "gb-card group relative rounded-m3-xl border overflow-hidden transition-all duration-200 flex flex-col justify-between opacity-90 hover:opacity-100";
             
             const zaloOrderLink = `https://zalo.me/0333870846?text=${encodeURIComponent('Chào shop Gấu Bông Q7, mình muốn đặt trước mẫu đang hết hàng: ' + p.name + ' (khi nào có hàng báo mình nhé)')}`;
 
             card.innerHTML = `
               <div>
                 <!-- Image Area with Out of Stock overlay -->
-                <div class="relative w-full aspect-square overflow-hidden bg-[#32001e] cursor-pointer" onclick="openModal('${p.id}')">
+                <div class="gb-card-alt relative w-full aspect-square overflow-hidden cursor-pointer" onclick="openModal('${p.id}')">
                   <img src="${p.image}" alt="${p.name} - Gấu Bông Quận 7" loading="lazy" class="w-full h-full object-cover grayscale-30 group-hover:scale-105 transition-transform duration-300">
-                  <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-m3-full text-[10px] font-bold bg-[#f28832] text-[#32001e] shadow-xs flex items-center gap-1">
+                  <span class="gb-btn-primary absolute top-2.5 left-2.5 px-2 py-0.5 rounded-m3-full text-[10px] font-bold shadow-xs flex items-center gap-1">
                     <span class="material-symbols-outlined text-[12px]">schedule</span> TẠM HẾT HÀNG
                   </span>
                   <span class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-m3-full text-[10px] font-medium bg-black/60 text-white backdrop-blur-xs flex items-center gap-1">
@@ -2433,14 +2361,14 @@
 
                 <!-- Content Area -->
                 <div class="p-2.5 sm:p-3.5 space-y-1.5 sm:space-y-2">
-                  <span class="text-[11px] font-semibold text-[#f7b77a] uppercase tracking-wider">${p.category_name}</span>
-                  <h3 class="font-cute font-bold text-sm text-[#fffbf5] line-clamp-2 hover:text-[#f7b77a] transition-colors cursor-pointer" onclick="openModal('${p.id}')">
+                  <span class="text-[11px] font-semibold gb-text-accent uppercase tracking-wider">${p.category_name}</span>
+                  <h3 class="font-cute font-bold text-sm gb-text-heading line-clamp-2 transition-colors cursor-pointer" onclick="openModal('${p.id}')">
                     ${p.name}
                   </h3>
                   
                   <div class="pt-0.5">
-                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#32001e]/80 text-[#f7b77a] border border-[#f7b77a]/30">
-                      <span class="material-symbols-outlined text-xs text-[#f7b77a]">hourglass_top</span> Đang về thêm hàng
+                    <span class="gb-pill inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold border">
+                      <span class="material-symbols-outlined text-xs gb-text-accent">hourglass_top</span> Đang về thêm hàng
                     </span>
                   </div>
                 </div>
@@ -2448,10 +2376,10 @@
 
               <!-- Action Buttons -->
               <div class="p-2.5 sm:p-3.5 pt-1 flex items-center gap-1.5 sm:gap-2">
-                <button onclick="openModal('${p.id}')" class="btn-tactile btn-wiggle-hover flex-1 py-1.5 sm:py-2 rounded-m3-full text-[11px] sm:text-xs font-semibold bg-[#6b1831] text-[#fce2cc] border border-[#f7b77a]/30 hover:bg-[#8c3447] transition-colors cursor-pointer">
+                <button onclick="openModal('${p.id}')" class="gb-btn-secondary btn-tactile btn-wiggle-hover flex-1 py-1.5 sm:py-2 rounded-m3-full text-[11px] sm:text-xs font-semibold border transition-colors cursor-pointer">
                   Xem ảnh
                 </button>
-                <a href="${zaloOrderLink}" target="_blank" class="btn-wiggle-hover flex-1 py-1.5 sm:py-2 rounded-m3-full text-[11px] sm:text-xs font-extrabold bg-[#f28832] text-[#32001e] hover:bg-[#f7b77a] transition-colors text-center shadow-md flex items-center justify-center gap-1 truncate">
+                <a href="${zaloOrderLink}" target="_blank" class="gb-btn-primary btn-wiggle-hover flex-1 py-1.5 sm:py-2 rounded-m3-full text-[11px] sm:text-xs font-extrabold transition-colors text-center shadow-md flex items-center justify-center gap-1 truncate">
                   <span class="material-symbols-outlined text-[13px] sm:text-xs">chat</span>
                   <span class="hidden sm:inline">Đặt trước Zalo</span>
                   <span class="sm:hidden">Đặt trước</span>
@@ -2549,13 +2477,13 @@
         const m = b.getAttribute('data-qfilter');
         const isActive = (m === mode);
         if (m === 'all') {
-          b.className = `qfilter-chip noel-hover-ring shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-m3-full text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${isActive ? 'bg-[#f28832] text-[#32001e] border border-[#fce2cc] shadow-md font-extrabold' : 'qfilter-inactive'}`;
+          b.className = `qfilter-chip noel-hover-ring shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-m3-full text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${isActive ? 'gb-btn-primary border gb-border-strong shadow-md font-extrabold' : 'qfilter-inactive'}`;
         } else if (m === 'ready') {
-          b.className = `qfilter-chip noel-hover-ring shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-m3-full text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${isActive ? 'bg-emerald-400 text-[#052e16] border border-emerald-200 shadow-md font-extrabold' : 'qfilter-inactive'}`;
+          b.className = `qfilter-chip noel-hover-ring shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-m3-full text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${isActive ? 'bg-emerald-500 text-white border border-emerald-300 shadow-md font-extrabold' : 'qfilter-inactive'}`;
         } else if (m === 'preorder') {
-          b.className = `qfilter-chip noel-hover-ring shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-m3-full text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${isActive ? 'bg-[#fde047] text-[#32001e] border border-[#fef08a] shadow-md font-extrabold' : 'qfilter-inactive'}`;
+          b.className = `qfilter-chip noel-hover-ring shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-m3-full text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${isActive ? 'gb-btn-preorder border gb-border-strong shadow-md font-extrabold' : 'qfilter-inactive'}`;
         } else if (m === 'bigsize') {
-          b.className = `qfilter-chip noel-hover-ring shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-m3-full text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${isActive ? 'bg-[#fb7185] text-[#32001e] border border-rose-200 shadow-md font-extrabold' : 'qfilter-inactive'}`;
+          b.className = `qfilter-chip noel-hover-ring shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-m3-full text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${isActive ? 'bg-rose-500 text-white border border-rose-300 shadow-md font-extrabold' : 'qfilter-inactive'}`;
         }
       });
     }
@@ -2693,10 +2621,10 @@
         const setActiveThumb = (selectedIdx) => {
           thumbButtons.forEach((btn, i) => {
             if (i === selectedIdx) {
-              btn.className = "relative shrink-0 w-14 h-14 rounded-m3-md overflow-hidden border-2 border-[#fde047] ring-2 ring-[#f28832]/85 opacity-100 scale-105 cursor-pointer transition-all focus:outline-none shadow-md";
+              btn.className = "gb-thumb-active relative shrink-0 w-14 h-14 rounded-m3-md overflow-hidden border-2 opacity-100 scale-105 cursor-pointer transition-all focus:outline-none shadow-md";
               btn.setAttribute('aria-current', 'true');
             } else {
-              btn.className = "relative shrink-0 w-14 h-14 rounded-m3-md overflow-hidden border-2 border-[#f7b77a]/25 opacity-70 hover:opacity-100 hover:border-[#f7b77a] cursor-pointer transition-all focus:outline-none";
+              btn.className = "gb-border-subtle relative shrink-0 w-14 h-14 rounded-m3-md overflow-hidden border-2 opacity-70 hover:opacity-100 cursor-pointer transition-all focus:outline-none";
               btn.removeAttribute('aria-current');
             }
           });
@@ -2739,22 +2667,22 @@
       }
       if (p.show_price && p.price) {
         priceSection.innerHTML = `
-          <div class="inline-flex items-baseline gap-2 px-3 py-1.5 rounded-m3-lg bg-[#32001e]/90 border border-[#f7b77a]/35 my-1">
-            <span class="text-base font-bold text-[#fde047]">${formatVND(p.price)}</span>
-            ${p.original_price ? `<span class="text-xs text-[#f2e2da]/60 line-through">${formatVND(p.original_price)}</span>` : ''}
+          <div class="gb-pill border inline-flex items-baseline gap-2 px-3 py-1.5 rounded-m3-lg my-1">
+            <span class="text-base font-bold gb-text-accent">${formatVND(p.price)}</span>
+            ${p.original_price ? `<span class="text-xs gb-text-muted line-through">${formatVND(p.original_price)}</span>` : ''}
           </div>
         `;
       } else if (p.isPreOrder) {
         priceSection.innerHTML = `
-          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-m3-md bg-[#32001e]/90 text-[#fde047] border border-[#fde047]/40 my-1">
-            <span class="material-symbols-outlined text-sm text-[#fde047]">event_available</span>
+          <div class="gb-badge-preorder border inline-flex items-center gap-1.5 px-3 py-1 rounded-m3-md my-1">
+            <span class="material-symbols-outlined text-sm">event_available</span>
             <span class="text-xs font-bold">Nhận đặt trước (Pre-Order)</span>
           </div>
         `;
       } else {
         priceSection.innerHTML = `
-          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-m3-md bg-emerald-950/70 text-emerald-300 border border-emerald-400/35 my-1">
-            <span class="material-symbols-outlined text-sm text-emerald-400 fill">check_circle</span>
+          <div class="gb-status-in border inline-flex items-center gap-1.5 px-3 py-1 rounded-m3-md my-1">
+            <span class="material-symbols-outlined text-sm fill">check_circle</span>
             <span class="text-xs font-bold">${p.status === 'Hết Hàng' ? 'Tạm hết hàng' : 'Mẫu có sẵn tại tiệm Q7'}</span>
           </div>
         `;
@@ -2788,10 +2716,10 @@
               btn.type = 'button';
               btn.className = `px-3 py-1.5 rounded-m3-lg text-xs font-semibold transition-all border flex items-center gap-1.5 cursor-pointer ${
                 isSelected 
-                  ? 'bg-[#f28832] text-[#32001e] border-[#fde047] font-extrabold shadow-md' 
+                  ? 'gb-btn-primary gb-border-strong font-extrabold shadow-md' 
                   : isOOS 
-                    ? 'bg-[#32001e]/40 text-[#f2e2da]/45 border-[#f7b77a]/15 line-through opacity-70'
-                    : 'bg-[#32001e]/80 text-[#fce2cc] border-[#f7b77a]/30 hover:bg-[#6b1831]'
+                    ? 'gb-card-alt opacity-55 line-through'
+                    : 'gb-pill gb-pill-hover'
               }`;
               btn.innerHTML = `<span>${item.name}</span>` + (item.price && p.show_price ? `<span class="opacity-85 text-[10px] font-normal">(${formatVND(item.price)})</span>` : '');
               btn.onclick = () => selectModalSize(i);
@@ -2803,22 +2731,22 @@
           if (priceSection) {
             if (p.show_price && s.price) {
               priceSection.innerHTML = `
-                <div class="inline-flex items-baseline gap-2 px-3 py-1.5 rounded-m3-lg bg-[#32001e]/90 border border-[#f7b77a]/35 my-1">
-                  <span class="text-base font-bold text-[#fde047]">${formatVND(s.price)}</span>
-                  ${p.original_price ? `<span class="text-xs text-[#f2e2da]/60 line-through">${formatVND(p.original_price)}</span>` : ''}
+                <div class="gb-pill border inline-flex items-baseline gap-2 px-3 py-1.5 rounded-m3-lg my-1">
+                  <span class="text-base font-bold gb-text-accent">${formatVND(s.price)}</span>
+                  ${p.original_price ? `<span class="text-xs gb-text-muted line-through">${formatVND(p.original_price)}</span>` : ''}
                 </div>
               `;
             } else if (p.isPreOrder) {
               priceSection.innerHTML = `
-                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-m3-md bg-[#32001e]/90 text-[#fde047] border border-[#fde047]/40 my-1">
-                  <span class="material-symbols-outlined text-sm text-[#fde047]">event_available</span>
+                <div class="gb-badge-preorder border inline-flex items-center gap-1.5 px-3 py-1 rounded-m3-md my-1">
+                  <span class="material-symbols-outlined text-sm">event_available</span>
                   <span class="text-xs font-bold">Nhận đặt trước (Pre-Order)</span>
                 </div>
               `;
             } else {
               priceSection.innerHTML = `
-                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-m3-md bg-emerald-950/70 text-emerald-300 border border-emerald-400/35 my-1">
-                  <span class="material-symbols-outlined text-sm text-emerald-400 fill">check_circle</span>
+                <div class="gb-status-in border inline-flex items-center gap-1.5 px-3 py-1 rounded-m3-md my-1">
+                  <span class="material-symbols-outlined text-sm fill">check_circle</span>
                   <span class="text-xs font-bold">${s.ton !== null && s.ton <= 0 ? 'Size này tạm hết' : 'Mẫu có sẵn tại tiệm Q7'}</span>
                 </div>
               `;
@@ -2829,21 +2757,21 @@
           if (stockStatusEl) {
             if (p.isPreOrder) {
               stockStatusEl.textContent = '● Nhận đặt trước (Pre-Order)';
-              stockStatusEl.className = 'font-bold text-xs text-[#fde047]';
+              stockStatusEl.className = 'font-bold text-xs gb-text-preorder';
             } else if (s.ton !== null) {
               if (s.ton <= 0) {
                 stockStatusEl.textContent = '● Tạm hết size này';
                 stockStatusEl.className = 'font-bold text-xs text-rose-400';
               } else if (s.ton <= 3) {
                 stockStatusEl.textContent = `● Chỉ còn ${s.ton} bé`;
-                stockStatusEl.className = 'font-bold text-xs text-[#f7b77a]';
+                stockStatusEl.className = 'font-bold text-xs gb-text-accent';
               } else {
                 stockStatusEl.textContent = `● Còn ${s.ton} bé`;
-                stockStatusEl.className = 'font-bold text-xs text-emerald-300';
+                stockStatusEl.className = 'font-bold text-xs text-emerald-500';
               }
             } else {
               stockStatusEl.textContent = '● Còn hàng';
-              stockStatusEl.className = 'font-bold text-xs text-emerald-300';
+              stockStatusEl.className = 'font-bold text-xs text-emerald-500';
             }
           }
 
@@ -3419,28 +3347,14 @@
       requestAnimationFrame(animate);
     }
 
-    let siteTheme = 'noel';
-    try {
-      siteTheme = localStorage.getItem('gbq7_theme') === 'sakura' ? 'sakura' : 'noel';
-    } catch {}
+    let siteTheme = window.GBQ7Theme ? window.GBQ7Theme.getThemeId() : 'noel';
 
-    function applySiteTheme(theme) {
-      siteTheme = theme === 'sakura' ? 'sakura' : 'noel';
-      try { localStorage.setItem('gbq7_theme', siteTheme); } catch {}
-      const isSakura = siteTheme === 'sakura';
-      document.body.classList.toggle('theme-sakura', isSakura);
-
-      const iconEl = document.getElementById('themeSwitchIcon');
-      const labelEl = document.getElementById('themeSwitchLabel');
-      const sakuraBtn = document.getElementById('toggleSakuraBtn');
-      const treeWrap = document.getElementById('sakuraTreeWrap');
-      if (iconEl) iconEl.textContent = isSakura ? '🌸' : '🎄';
-      if (labelEl) labelEl.textContent = isSakura ? 'Sakura' : 'Noel';
-      if (sakuraBtn) sakuraBtn.textContent = isSakura ? '🌸' : '❄️';
-      if (treeWrap) treeWrap.style.display = isSakura ? 'none' : '';
+    function syncSiteThemeEffects(cfg) {
+      siteTheme = (cfg && cfg.id) || siteTheme;
+      const showHat = (cfg && cfg.showMascotHat !== undefined) ? !!cfg.showMascotHat : (siteTheme !== 'sakura');
 
       if (typeof window.updateMascotThemeHat === 'function') {
-        window.updateMascotThemeHat(!isSakura);
+        window.updateMascotThemeHat(showHat);
       }
       if (window._pastelEnginesReady) {
         if (typeof buildSakuraSprites === 'function') {
@@ -3452,8 +3366,19 @@
       }
     }
 
+    window.onGbq7ThemeChange = syncSiteThemeEffects;
+
+    function applySiteTheme(theme) {
+      const cfg = window.GBQ7Theme ? window.GBQ7Theme.apply(theme) : { id: theme === 'sakura' ? 'sakura' : 'noel' };
+      syncSiteThemeEffects(cfg);
+    }
+
     function toggleSiteTheme() {
-      applySiteTheme(siteTheme === 'noel' ? 'sakura' : 'noel');
+      if (window.GBQ7Theme) {
+        window.GBQ7Theme.toggle();
+      } else {
+        applySiteTheme(siteTheme === 'noel' ? 'sakura' : 'noel');
+      }
     }
 
     function startAppEngines() {
@@ -3790,15 +3715,16 @@
         mCtx.clearRect(0, 0, mCanvas.width, mCanvas.height);
         mTime += 0.012;
 
-        const isSakura = (typeof siteTheme !== 'undefined' && siteTheme === 'sakura');
-        const blobs = isSakura ? [
-          { x: mCanvas.width * 0.25 + Math.sin(mTime) * 60, y: mCanvas.height * 0.4 + Math.cos(mTime) * 40, r: 220, color: 'rgba(255, 183, 197, 0.35)' },
-          { x: mCanvas.width * 0.75 + Math.cos(mTime * 0.8) * 70, y: mCanvas.height * 0.6 + Math.sin(mTime * 0.8) * 50, r: 220, color: 'rgba(244, 63, 94, 0.14)' },
-          { x: mCanvas.width * 0.5 + Math.sin(mTime * 1.2) * 80, y: mCanvas.height * 0.3 + Math.cos(mTime * 1.2) * 50, r: 190, color: 'rgba(255, 228, 230, 0.45)' }
-        ] : [
-          { x: mCanvas.width * 0.25 + Math.sin(mTime) * 60, y: mCanvas.height * 0.4 + Math.cos(mTime) * 40, r: 220, color: 'rgba(107, 24, 49, 0.55)' },
-          { x: mCanvas.width * 0.75 + Math.cos(mTime * 0.8) * 70, y: mCanvas.height * 0.6 + Math.sin(mTime * 0.8) * 50, r: 220, color: 'rgba(242, 136, 50, 0.22)' },
-          { x: mCanvas.width * 0.5 + Math.sin(mTime * 1.2) * 80, y: mCanvas.height * 0.3 + Math.cos(mTime * 1.2) * 50, r: 190, color: 'rgba(247, 183, 122, 0.18)' }
+        const themeCfg = window.GBQ7Theme ? window.GBQ7Theme.getTheme(siteTheme) : null;
+        const blobColors = (themeCfg && themeCfg.heroMeshBlobs) || [
+          'rgba(107, 24, 49, 0.55)',
+          'rgba(242, 136, 50, 0.22)',
+          'rgba(247, 183, 122, 0.18)'
+        ];
+        const blobs = [
+          { x: mCanvas.width * 0.25 + Math.sin(mTime) * 60, y: mCanvas.height * 0.4 + Math.cos(mTime) * 40, r: 220, color: blobColors[0] },
+          { x: mCanvas.width * 0.75 + Math.cos(mTime * 0.8) * 70, y: mCanvas.height * 0.6 + Math.sin(mTime * 0.8) * 50, r: 220, color: blobColors[1] },
+          { x: mCanvas.width * 0.5 + Math.sin(mTime * 1.2) * 80, y: mCanvas.height * 0.3 + Math.cos(mTime * 1.2) * 50, r: 190, color: blobColors[2] }
         ];
 
         blobs.forEach(b => {
