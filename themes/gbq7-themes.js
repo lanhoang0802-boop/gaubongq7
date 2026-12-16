@@ -22,11 +22,17 @@
       introEmoji: '🎄',
       introStatusText: 'Đang chuẩn bị góc Giáng Sinh...',
       showTreeWrap: true,
+      showNoelDecor: true,
+      showTetDecor: false,
       showMascotHat: true,
+      showMascotTetOutfit: false,
       heroBadgeLeft: '🎄',
-      heroBadgeText: 'Giáng Sinh Ấm Áp · Gấu Bông Quận 7',
+      heroBadgeText: 'Giáng Sinh Ấm Áp · Gấu Bông Q7',
       heroBadgeRight: '❄️',
+      heroTitleLine2: 'Quà Tặng Giáng Sinh, Người Yêu & Tốt Nghiệp 🎁',
+      heroDesc: 'Gấu lông mềm mịn chuẩn xịn tặng người yêu, bạn gái & tốt nghiệp TDTU, RMIT — gói quà, thiệp Giáng Sinh & ship hỏa tốc 1–2h tại Quận 7!',
       showHeroBulb: true,
+      showHeroTetLantern: false,
       heroMeshBlobs: [
         'rgba(107, 24, 49, 0.55)',
         'rgba(242, 136, 50, 0.22)',
@@ -45,6 +51,47 @@
       chartLineColor: '#f28832',
       chartLineFill: 'rgba(242, 136, 50, 0.22)'
     },
+    tet: {
+      id: 'tet',
+      label: 'Tết 2027',
+      icon: '🧧',
+      particleBtnIcon: '🧨',
+      isDark: true,
+      heroPreset: 'tet',
+      faviconBg: '#7a0a16',
+      faviconEmoji: '🧧',
+      introEmoji: '🧧',
+      introStatusText: 'Đang chuẩn bị góc Tết 2026–2027...',
+      showTreeWrap: true,
+      showNoelDecor: false,
+      showTetDecor: true,
+      showMascotHat: false,
+      showMascotTetOutfit: true,
+      heroBadgeLeft: '🧧',
+      heroBadgeText: 'Chúc Mừng Năm Mới 2027 · Gấu Bông Q7',
+      heroBadgeRight: '🧨',
+      heroTitleLine2: 'Quà Tết 2027 An Khang, Người Yêu & Tốt Nghiệp 🧧',
+      heroDesc: 'Sắm gấu bông xinh rước lộc đầu năm — tặng người yêu, bạn bè & mừng tốt nghiệp TDTU, RMIT. Tặng kèm túi quà Tết, bao lì xì & ship hỏa tốc 1–2h Quận 7!',
+      showHeroBulb: false,
+      showHeroTetLantern: true,
+      heroMeshBlobs: [
+        'rgba(185, 28, 28, 0.52)',
+        'rgba(251, 191, 36, 0.28)',
+        'rgba(245, 158, 11, 0.22)'
+      ],
+      particleMode: 'firecracker',
+      previewColors: [
+        'rgba(239, 68, 68, 0.94)',
+        'rgba(251, 191, 36, 0.96)',
+        'rgba(220, 38, 38, 0.90)'
+      ],
+      hotspotMode: 'tet',
+      chartText: '#fef3c7',
+      chartGrid: 'rgba(251, 191, 36, 0.18)',
+      chartBorder: '#6e0812',
+      chartLineColor: '#fbbf24',
+      chartLineFill: 'rgba(251, 191, 36, 0.22)'
+    },
     sakura: {
       id: 'sakura',
       label: 'Sakura',
@@ -57,11 +104,17 @@
       introEmoji: '🌸',
       introStatusText: 'Đang chuẩn bị góc Gấu Bông Q7...',
       showTreeWrap: false,
+      showNoelDecor: false,
+      showTetDecor: false,
       showMascotHat: false,
+      showMascotTetOutfit: false,
       heroBadgeLeft: '🌸',
       heroBadgeText: 'Góc Gấu Bông Dễ Thương · Tân Quy, Q7',
       heroBadgeRight: '🧸',
+      heroTitleLine2: 'Quà Tặng Dễ Thương, Người Yêu & Tốt Nghiệp 🌸',
+      heroDesc: 'Đầy đủ mẫu gấu bông Bobova, Jellycat, Capybara & Bó hoa gấu bông tặng bạn gái, người yêu, tốt nghiệp TDTU, RMIT — gói quà xinh & giao hỏa tốc 1–2h Q7!',
       showHeroBulb: false,
+      showHeroTetLantern: false,
       heroMeshBlobs: [
         'rgba(255, 183, 197, 0.35)',
         'rgba(244, 63, 94, 0.14)',
@@ -108,7 +161,8 @@
     document.documentElement.setAttribute('data-gbq7-theme', theme.id);
     if (document.body) {
       document.body.classList.toggle('theme-sakura', theme.id === 'sakura');
-      document.body.classList.toggle('theme-noel-blog', theme.id === 'noel');
+      document.body.classList.toggle('theme-noel-blog', theme.id === 'noel' || theme.id === 'tet');
+      document.body.classList.toggle('theme-tet', theme.id === 'tet');
     }
 
     updateFavicon(theme);
@@ -124,6 +178,11 @@
     const treeWrap = document.getElementById('sakuraTreeWrap');
     if (treeWrap) treeWrap.style.display = theme.showTreeWrap ? '' : 'none';
 
+    const noelDecor = document.getElementById('noelTreeImgGroup');
+    const tetDecor = document.getElementById('tetDecorGroup');
+    if (noelDecor) noelDecor.style.display = theme.showNoelDecor !== false ? '' : 'none';
+    if (tetDecor) tetDecor.style.display = theme.showTetDecor ? '' : 'none';
+
     const heroBadgeL = document.getElementById('heroBadgeLeft');
     const heroBadgeT = document.getElementById('heroBadgeText');
     const heroBadgeR = document.getElementById('heroBadgeRight');
@@ -133,6 +192,11 @@
 
     const heroBulb = document.getElementById('heroNoelBulbSvg');
     if (heroBulb) heroBulb.style.display = theme.showHeroBulb ? '' : 'none';
+    const heroLantern = document.getElementById('heroTetLanternSvg');
+    if (heroLantern) heroLantern.style.display = theme.showHeroTetLantern ? '' : 'none';
+
+    const navBlogIcon = document.getElementById('navBlogIcon');
+    if (navBlogIcon) navBlogIcon.textContent = theme.id === 'sakura' ? '📝' : theme.icon;
 
     const introEmojiEl = document.getElementById('introThemeEmoji');
     const introStatusEl = document.getElementById('introLoadStatus');

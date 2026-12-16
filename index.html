@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="vi" class="scroll-smooth">
 <head>
 
@@ -6,10 +6,10 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <meta name="gbq7-ver" content="v2026.12.15-01" />
+  <meta name="gbq7-ver" content="v2026.12.16-01" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2332001e'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle'%3E🎄%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="themes/gbq7-theme.css?v=2026.12.15-01" />
-  <script src="themes/gbq7-themes.js?v=2026.12.15-01"></script>
+  <link rel="stylesheet" href="themes/gbq7-theme.css?v=2026.12.16-01" />
+  <script src="themes/gbq7-themes.js?v=2026.12.16-01"></script>
   <style>html, body { background-color: var(--gb-bg-page-solid, #32001e); color: var(--gb-text-heading, #fffbf5); margin: 0; }</style>
 
   <meta charset="UTF-8">
@@ -712,6 +712,19 @@
       backface-visibility: hidden;
     }
 
+    @keyframes tetBoomShockwave {
+      0% { transform: translate(-50%, -50%) scale(0.25); opacity: 0.95; }
+      100% { transform: translate(-50%, -50%) scale(2.2); opacity: 0; }
+    }
+    @keyframes tetSparkFly {
+      0% { transform: translate(-50%, -50%) translate(0, 0) scale(1); opacity: 1; }
+      100% { transform: translate(-50%, -50%) translate(var(--sx), var(--sy)) scale(0.2); opacity: 0; }
+    }
+    @keyframes tetBoomText {
+      0% { transform: translate(-50%, -40%) scale(0.5); opacity: 0; }
+      25% { transform: translate(-50%, -80%) scale(1.15); opacity: 1; }
+      100% { transform: translate(-50%, -140%) scale(0.95); opacity: 0; }
+    }
   </style>
 
   <!-- Robots -->
@@ -824,20 +837,75 @@
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/DRACOLoader.js"></script>
 
 </head>
-<!-- 🎄✨ Interactive Background Christmas Pine Tree & Garlands (Ảnh PNG thật tách nền) -->
+<!-- 🎄🧧 Interactive Background Seasonal Decor (Noel Pine Trees / Tet Mai-Dao & Lanterns) -->
   <div id="sakuraTreeWrap" aria-hidden="true">
-    <div id="sakuraTreeSvg" class="relative w-full h-full opacity-80">
-      <!-- Top-left corner pine swag with red & gold ornaments -->
-      <img src="images/noel/garland_3.png" alt="" class="absolute -top-3 -left-3 w-48 sm:w-72 lg:w-80 pointer-events-none select-none drop-shadow-md" />
-      <!-- Top-right corner pine swag (mirrored) -->
-      <img src="images/noel/garland_3.png" alt="" class="absolute -top-3 -right-3 w-48 sm:w-72 lg:w-80 pointer-events-none select-none drop-shadow-md" style="transform: scaleX(-1);" />
-      <!-- Left side lush pine garland with warm fairy lights -->
-      <img src="images/noel/garland_27.png" alt="" class="hidden md:block absolute top-1/3 -left-44 w-96 pointer-events-none select-none opacity-85" style="transform: rotate(84deg);" />
-      <!-- Right side lush pine garland with warm fairy lights -->
-      <img src="images/noel/garland_27.png" alt="" class="hidden md:block absolute top-1/3 -right-44 w-96 pointer-events-none select-none opacity-85" style="transform: rotate(-84deg);" />
-      <!-- Bottom-left & bottom-right realistic Christmas pine trees -->
-      <img src="images/noel/tree_1.png" alt="" class="absolute -bottom-6 -left-10 w-44 sm:w-64 lg:w-72 pointer-events-none select-none opacity-85 drop-shadow-lg" />
-      <img src="images/noel/tree_1.png" alt="" class="absolute -bottom-6 -right-10 w-44 sm:w-64 lg:w-72 pointer-events-none select-none opacity-85 drop-shadow-lg" style="transform: scaleX(-1);" />
+    <div id="sakuraTreeSvg" class="relative w-full h-full opacity-85">
+      <div id="noelTreeImgGroup" class="relative w-full h-full">
+        <!-- Top-left corner pine swag with red & gold ornaments -->
+        <img src="images/noel/garland_3.png" alt="" class="absolute -top-3 -left-3 w-40 sm:w-72 lg:w-80 pointer-events-none select-none drop-shadow-md" />
+        <!-- Top-right corner pine swag (mirrored) -->
+        <img src="images/noel/garland_3.png" alt="" class="absolute -top-3 -right-3 w-40 sm:w-72 lg:w-80 pointer-events-none select-none drop-shadow-md" style="transform: scaleX(-1);" />
+        <!-- Left side lush pine garland with warm fairy lights -->
+        <img src="images/noel/garland_27.png" alt="" class="hidden md:block absolute top-1/3 -left-44 w-96 pointer-events-none select-none opacity-85" style="transform: rotate(84deg);" />
+        <!-- Right side lush pine garland with warm fairy lights -->
+        <img src="images/noel/garland_27.png" alt="" class="hidden md:block absolute top-1/3 -right-44 w-96 pointer-events-none select-none opacity-85" style="transform: rotate(-84deg);" />
+        <!-- Bottom-left & bottom-right realistic Christmas pine trees -->
+        <img src="images/noel/tree_1.png" alt="" class="absolute -bottom-6 -left-10 w-36 sm:w-64 lg:w-72 pointer-events-none select-none opacity-85 drop-shadow-lg" />
+        <img src="images/noel/tree_1.png" alt="" class="absolute -bottom-6 -right-10 w-36 sm:w-64 lg:w-72 pointer-events-none select-none opacity-85 drop-shadow-lg" style="transform: scaleX(-1);" />
+      </div>
+
+      <!-- 🧧🎋 Tết 2027 Mai Vàng, Đào Hồng & Đèn Lồng SVG Decor -->
+      <div id="tetDecorGroup" style="display:none;" class="relative w-full h-full">
+        <!-- Top-left Cành Mai Vàng + Đèn Lồng Đỏ -->
+        <svg viewBox="0 0 260 220" class="absolute -top-2 -left-2 w-40 sm:w-64 lg:w-72 pointer-events-none select-none drop-shadow-lg" fill="none">
+          <path d="M-10,12 Q75,26 142,68 Q185,95 225,78" stroke="#5c2d16" stroke-width="7" stroke-linecap="round"/>
+          <path d="M55,28 Q82,78 58,125" stroke="#5c2d16" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M120,56 Q146,32 182,25" stroke="#5c2d16" stroke-width="4" stroke-linecap="round"/>
+          <!-- Golden Apricot Blossoms (Mai Vàng) -->
+          <g transform="translate(86,42)"><circle cx="0" cy="-9" r="5.5" fill="#fde047"/><circle cx="9" cy="-3" r="5.5" fill="#facc15"/><circle cx="6" cy="8" r="5.5" fill="#fde047"/><circle cx="-6" cy="8" r="5.5" fill="#facc15"/><circle cx="-9" cy="-3" r="5.5" fill="#fde047"/><circle cx="0" cy="0" r="3" fill="#dc2626"/></g>
+          <g transform="translate(152,66) scale(0.9)"><circle cx="0" cy="-9" r="5.5" fill="#fde047"/><circle cx="9" cy="-3" r="5.5" fill="#fbbf24"/><circle cx="6" cy="8" r="5.5" fill="#fde047"/><circle cx="-6" cy="8" r="5.5" fill="#fbbf24"/><circle cx="-9" cy="-3" r="5.5" fill="#fde047"/><circle cx="0" cy="0" r="3" fill="#dc2626"/></g>
+          <g transform="translate(185,26) scale(0.75)"><circle cx="0" cy="-9" r="5.5" fill="#fef08a"/><circle cx="9" cy="-3" r="5.5" fill="#fde047"/><circle cx="6" cy="8" r="5.5" fill="#fef08a"/><circle cx="-6" cy="8" r="5.5" fill="#fde047"/><circle cx="-9" cy="-3" r="5.5" fill="#fef08a"/><circle cx="0" cy="0" r="3" fill="#b91c1c"/></g>
+          <g transform="translate(222,76) scale(0.72)"><circle cx="0" cy="-9" r="5.5" fill="#fde047"/><circle cx="9" cy="-3" r="5.5" fill="#facc15"/><circle cx="6" cy="8" r="5.5" fill="#fde047"/><circle cx="-6" cy="8" r="5.5" fill="#facc15"/><circle cx="-9" cy="-3" r="5.5" fill="#fde047"/><circle cx="0" cy="0" r="3" fill="#dc2626"/></g>
+          <!-- Hanging Crimson Lantern -->
+          <line x1="60" y1="92" x2="60" y2="122" stroke="#fbbf24" stroke-width="2.5"/>
+          <rect x="48" y="120" width="24" height="5" rx="2" fill="#fbbf24"/>
+          <ellipse cx="60" cy="144" rx="22" ry="20" fill="#dc2626" stroke="#fbbf24" stroke-width="2"/>
+          <ellipse cx="60" cy="144" rx="11" ry="20" fill="none" stroke="#fde047" stroke-width="1.3" opacity="0.8"/>
+          <rect x="48" y="162" width="24" height="5" rx="2" fill="#fbbf24"/>
+          <line x1="56" y1="167" x2="54" y2="188" stroke="#ef4444" stroke-width="2.2"/>
+          <line x1="60" y1="167" x2="60" y2="192" stroke="#fbbf24" stroke-width="2.5"/>
+          <line x1="64" y1="167" x2="66" y2="188" stroke="#ef4444" stroke-width="2.2"/>
+        </svg>
+
+        <!-- Top-right Cành Đào Đỏ & Đèn Lồng (Mirrored) -->
+        <svg viewBox="0 0 260 220" class="absolute -top-2 -right-2 w-40 sm:w-64 lg:w-72 pointer-events-none select-none drop-shadow-lg" style="transform: scaleX(-1);" fill="none">
+          <path d="M-10,12 Q75,26 142,68 Q185,95 225,78" stroke="#5c2d16" stroke-width="7" stroke-linecap="round"/>
+          <path d="M55,28 Q82,78 58,125" stroke="#5c2d16" stroke-width="4.5" stroke-linecap="round"/>
+          <g transform="translate(86,42)"><circle cx="0" cy="-9" r="5.5" fill="#fda4af"/><circle cx="9" cy="-3" r="5.5" fill="#fb7185"/><circle cx="6" cy="8" r="5.5" fill="#fda4af"/><circle cx="-6" cy="8" r="5.5" fill="#fb7185"/><circle cx="-9" cy="-3" r="5.5" fill="#fda4af"/><circle cx="0" cy="0" r="3" fill="#fde047"/></g>
+          <g transform="translate(152,66) scale(0.9)"><circle cx="0" cy="-9" r="5.5" fill="#fecdd3"/><circle cx="9" cy="-3" r="5.5" fill="#fb7185"/><circle cx="6" cy="8" r="5.5" fill="#fecdd3"/><circle cx="-6" cy="8" r="5.5" fill="#fb7185"/><circle cx="-9" cy="-3" r="5.5" fill="#fecdd3"/><circle cx="0" cy="0" r="3" fill="#fbbf24"/></g>
+          <line x1="60" y1="92" x2="60" y2="122" stroke="#fbbf24" stroke-width="2.5"/>
+          <rect x="48" y="120" width="24" height="5" rx="2" fill="#fbbf24"/>
+          <ellipse cx="60" cy="144" rx="22" ry="20" fill="#dc2626" stroke="#fbbf24" stroke-width="2"/>
+          <ellipse cx="60" cy="144" rx="11" ry="20" fill="none" stroke="#fde047" stroke-width="1.3" opacity="0.8"/>
+          <rect x="48" y="162" width="24" height="5" rx="2" fill="#fbbf24"/>
+          <line x1="60" y1="167" x2="60" y2="192" stroke="#fbbf24" stroke-width="2.5"/>
+        </svg>
+
+        <!-- Bottom-left & Bottom-right Mai Vàng Pots -->
+        <svg viewBox="0 0 220 240" class="absolute -bottom-3 -left-4 w-36 sm:w-56 lg:w-64 pointer-events-none select-none opacity-85 drop-shadow-lg" fill="none">
+          <path d="M55,220 L48,175 L102,175 L95,220 Z" fill="#b45309" stroke="#fbbf24" stroke-width="2.5"/>
+          <path d="M75,175 Q70,115 112,72 M75,140 Q42,108 26,78 M88,118 Q138,108 174,82" stroke="#5c2d16" stroke-width="6" stroke-linecap="round"/>
+          <g transform="translate(112,72)"><circle cx="0" cy="-9" r="5.5" fill="#fde047"/><circle cx="9" cy="-3" r="5.5" fill="#facc15"/><circle cx="6" cy="8" r="5.5" fill="#fde047"/><circle cx="-6" cy="8" r="5.5" fill="#facc15"/><circle cx="-9" cy="-3" r="5.5" fill="#fde047"/><circle cx="0" cy="0" r="3" fill="#dc2626"/></g>
+          <g transform="translate(30,80) scale(0.85)"><circle cx="0" cy="-9" r="5.5" fill="#fde047"/><circle cx="9" cy="-3" r="5.5" fill="#facc15"/><circle cx="6" cy="8" r="5.5" fill="#fde047"/><circle cx="-6" cy="8" r="5.5" fill="#facc15"/><circle cx="-9" cy="-3" r="5.5" fill="#fde047"/><circle cx="0" cy="0" r="3" fill="#dc2626"/></g>
+          <g transform="translate(168,84) scale(0.9)"><circle cx="0" cy="-9" r="5.5" fill="#fef08a"/><circle cx="9" cy="-3" r="5.5" fill="#fbbf24"/><circle cx="6" cy="8" r="5.5" fill="#fef08a"/><circle cx="-6" cy="8" r="5.5" fill="#fbbf24"/><circle cx="-9" cy="-3" r="5.5" fill="#fef08a"/><circle cx="0" cy="0" r="3" fill="#dc2626"/></g>
+        </svg>
+        <svg viewBox="0 0 220 240" class="hidden sm:block absolute -bottom-3 -right-4 w-36 sm:w-56 lg:w-64 pointer-events-none select-none opacity-85 drop-shadow-lg" style="transform: scaleX(-1);" fill="none">
+          <path d="M55,220 L48,175 L102,175 L95,220 Z" fill="#b45309" stroke="#fbbf24" stroke-width="2.5"/>
+          <path d="M75,175 Q70,115 112,72 M75,140 Q42,108 26,78 M88,118 Q138,108 174,82" stroke="#5c2d16" stroke-width="6" stroke-linecap="round"/>
+          <g transform="translate(112,72)"><circle cx="0" cy="-9" r="5.5" fill="#fde047"/><circle cx="9" cy="-3" r="5.5" fill="#facc15"/><circle cx="6" cy="8" r="5.5" fill="#fde047"/><circle cx="-6" cy="8" r="5.5" fill="#facc15"/><circle cx="-9" cy="-3" r="5.5" fill="#fde047"/><circle cx="0" cy="0" r="3" fill="#dc2626"/></g>
+          <g transform="translate(168,84) scale(0.9)"><circle cx="0" cy="-9" r="5.5" fill="#fef08a"/><circle cx="9" cy="-3" r="5.5" fill="#fbbf24"/><circle cx="6" cy="8" r="5.5" fill="#fef08a"/><circle cx="-6" cy="8" r="5.5" fill="#fbbf24"/><circle cx="-9" cy="-3" r="5.5" fill="#fef08a"/><circle cx="0" cy="0" r="3" fill="#dc2626"/></g>
+        </svg>
+      </div>
     </div>
   </div>
 
@@ -882,49 +950,49 @@
 
   <!-- Top App Bar (Plug-and-Play Theme Header) -->
   <header class="gb-header sticky top-0 z-40 w-full backdrop-blur-md border-b transition-all shadow-[0_8px_24px_rgba(0,0,0,0.18)]">
-    <div class="w-full max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8 h-14 sm:h-18 py-2 sm:py-2.5 flex items-center justify-between gap-2 sm:gap-4">
+    <div class="w-full max-w-7xl mx-auto px-2 sm:px-6 lg:px-8 min-h-13 sm:h-18 py-1.5 sm:py-2.5 flex items-center justify-between gap-1.5 sm:gap-4">
       
       <!-- Brand Logo & Title -->
-      <div class="flex items-center gap-2 sm:gap-3 flex-1 min-w-0">
+      <div class="flex items-center gap-1.5 sm:gap-3 flex-1 min-w-0">
         <!-- 🐾 Bấm vào biểu tượng chân chó để vào Cài đặt Thứ tự & Nhãn Sản phẩm -->
-        <a href="store-settings.html" title="Cài đặt thứ tự & gắn nhãn Best Seller / New" class="gb-btn-secondary w-9 h-9 sm:w-11 sm:h-11 rounded-full border flex-shrink-0 flex items-center justify-center shadow-md hover:scale-105 transition-all">
-          <span class="material-symbols-outlined text-xl sm:text-2xl fill">pets</span>
+        <a href="store-settings.html" title="Cài đặt thứ tự & gắn nhãn Best Seller / New" class="gb-btn-secondary w-8 h-8 sm:w-11 sm:h-11 rounded-full border flex-shrink-0 flex items-center justify-center shadow-md hover:scale-105 transition-all">
+          <span class="material-symbols-outlined text-lg sm:text-2xl fill">pets</span>
         </a>
         <a href="#" class="min-w-0 flex-1 group">
-          <div class="flex items-center gap-2 min-w-0">
-            <span class="font-cute font-bold text-[15px] sm:text-xl tracking-tight gb-text-title whitespace-nowrap truncate group-hover:opacity-85 transition-opacity">Gấu Bông Q7</span>
+          <div class="flex items-center gap-1.5 sm:gap-2 min-w-0">
+            <span class="font-cute font-bold text-[14px] sm:text-xl tracking-tight gb-text-title whitespace-nowrap truncate group-hover:opacity-85 transition-opacity">Gấu Bông Q7</span>
             <span class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold gb-pill gb-text-accent border flex-shrink-0">
               <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Mở 24/7
             </span>
           </div>
-          <p class="text-[10px] sm:text-xs gb-text-muted font-medium truncate leading-tight mt-0.5">
-            <span class="sm:hidden inline-flex items-center gap-1 gb-text-accent font-bold"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>24/7 ·</span>
-            90 Đường 77, Tân Quy, Q7
+          <p class="text-[10px] sm:text-xs gb-text-muted font-medium truncate leading-tight">
+            <span class="sm:hidden inline-flex items-center gap-1 gb-text-accent font-bold"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>24/7 · 90 Đ.77</span>
+            <span class="hidden sm:inline">90 Đường 77, Tân Quy, Q7</span>
           </p>
         </a>
       </div>
 
       <!-- Quick Action Pill Cluster & CTA -->
-      <div class="flex items-center gap-1.5 sm:gap-2.5 flex-shrink-0">
+      <div class="flex items-center gap-1 sm:gap-2.5 flex-shrink-0">
         <div class="gb-pill inline-flex items-center gap-0.5 sm:gap-1 p-0.5 sm:p-1 rounded-full border shadow-md">
-          <!-- 🐧/🦆 Đổi Linh Vật 3D -->
-          <button id="mascotToggleBtn" onclick="toggleMascotModel()" title="Đổi linh vật 3D theo chuột (Cánh cụt / Vịt ngỗng)" class="gb-btn-secondary inline-flex items-center justify-center gap-1 h-7 sm:h-8 px-2 sm:px-2.5 rounded-full text-xs font-bold transition-colors cursor-pointer">
+          <!-- 🐧/🦆 Đổi Linh Vật 3D (Desktop/Hover only; hidden on phones where cursor mascot is hidden) -->
+          <button id="mascotToggleBtn" onclick="toggleMascotModel()" title="Đổi linh vật 3D theo chuột (Cánh cụt / Vịt ngỗng)" class="gb-btn-secondary hidden md:inline-flex items-center justify-center gap-1 h-7 sm:h-8 px-2 sm:px-2.5 rounded-full text-xs font-bold transition-colors cursor-pointer">
             <span id="mascotToggleIcon">🐧</span>
             <span class="hidden lg:inline">Đổi thú</span>
           </button>
           <!-- 📊 Thống Kê Lượt Xem Trang (Bảo vệ bằng mật khẩu) -->
-          <a href="analytics.html" id="visitorStatsBtn" title="Xem báo cáo phân tích & thống kê chi tiết" class="gb-card-alt inline-flex items-center gap-1 h-7 sm:h-8 px-2 sm:px-2.5 rounded-full text-[11px] sm:text-xs font-bold gb-text-title hover:opacity-90 transition-colors">
+          <a href="analytics.html" id="visitorStatsBtn" title="Xem báo cáo phân tích & thống kê chi tiết" class="gb-card-alt inline-flex items-center gap-1 h-7 sm:h-8 px-1.5 sm:px-2.5 rounded-full text-[10px] sm:text-xs font-bold gb-text-title hover:opacity-90 transition-colors">
             <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse flex-shrink-0"></span>
             <span id="visitorStatsNum">...</span>
             <span class="hidden md:inline">lượt xem</span>
           </a>
-          <!-- 🎨 Chuyển Theme Noel 🎄 ↔ Sakura 🌸 -->
-          <button id="themeSwitchBtn" onclick="toggleSiteTheme()" title="Chuyển giao diện: Giáng Sinh 🎄 / Hoa Anh Đào 🌸" class="gb-card-alt inline-flex items-center justify-center gap-1 h-7 sm:h-8 px-2 sm:px-2.5 rounded-full text-xs font-bold gb-text-title hover:opacity-90 transition-colors cursor-pointer">
+          <!-- 🎨 Chuyển Theme Noel 🎄 ↔ Tết 2027 🧧 ↔ Sakura 🌸 -->
+          <button id="themeSwitchBtn" onclick="toggleSiteTheme()" title="Chuyển giao diện: Giáng Sinh 🎄 / Tết 2027 🧧 / Hoa Anh Đào 🌸" class="gb-card-alt inline-flex items-center justify-center gap-1 h-7 sm:h-8 px-1.5 sm:px-2.5 rounded-full text-xs font-bold gb-text-title hover:opacity-90 transition-colors cursor-pointer">
             <span id="themeSwitchIcon">🎄</span>
-            <span class="hidden xl:inline" id="themeSwitchLabel">Noel</span>
+            <span class="hidden lg:inline" id="themeSwitchLabel">Noel</span>
           </button>
-          <!-- ⚙️ Cài Đặt Tuyết Rơi / Hoa Rơi 3D -->
-          <a href="sakura-settings.html" id="toggleSakuraBtn" title="Cài đặt hiệu ứng Tuyết Rơi / Hoa Rơi 3D (Số lượng, Kích thước, Tốc độ)" class="gb-card-alt inline-flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-full text-xs hover:opacity-90 transition-colors cursor-pointer">
+          <!-- ⚙️ Cài Đặt Tuyết Rơi / Xác Pháo / Hoa Rơi 3D -->
+          <a href="sakura-settings.html" id="toggleSakuraBtn" title="Cài đặt hiệu ứng 3D (Số lượng, Kích thước, Tốc độ)" class="gb-card-alt inline-flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-full text-xs hover:opacity-90 transition-colors cursor-pointer">
             ❄️
           </a>
         </div>
@@ -933,8 +1001,8 @@
           <span class="material-symbols-outlined text-sm gb-text-accent">location_on</span>
           Chỉ đường
         </a>
-        <a href="https://zalo.me/0333870846" target="_blank" onclick="trackGaubongEvent('gaubongq7-click-zalo-quick', 'click_zalo', {location:'header'})" class="gb-btn-primary btn-tactile inline-flex items-center gap-1 sm:gap-2 px-2.5 sm:px-4 h-8 sm:h-9 rounded-m3-full text-xs sm:text-sm font-bold shadow-md transition-all">
-          <span class="material-symbols-outlined text-[15px] sm:text-base">chat</span>
+        <a href="https://zalo.me/0333870846" target="_blank" onclick="trackGaubongEvent('gaubongq7-click-zalo-quick', 'click_zalo', {location:'header'})" class="gb-btn-primary btn-tactile inline-flex items-center gap-1 sm:gap-2 px-2.5 sm:px-4 h-7 sm:h-9 rounded-m3-full text-[11px] sm:text-sm font-bold shadow-md transition-all">
+          <span class="material-symbols-outlined text-[14px] sm:text-base">chat</span>
           <span class="hidden sm:inline">Hỏi Giá Zalo 0333.870.846</span>
           <span class="sm:hidden font-bold">Zalo</span>
         </a>
@@ -944,22 +1012,24 @@
   </header>
 
   <!-- Hero Banner (Plug-and-Play Expressive Card) -->
-  <section id="heroBanner" class="relative z-10 w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-2 min-w-0">
-    <div class="gb-hero relative w-full overflow-hidden rounded-m3-xl p-4 sm:p-8 lg:p-10 border shadow-lg">
+  <section id="heroBanner" class="relative z-10 w-full max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8 pt-2.5 sm:pt-6 pb-1.5 sm:pb-2 min-w-0">
+    <div class="gb-hero relative w-full overflow-hidden rounded-2xl sm:rounded-m3-xl p-3.5 sm:p-8 lg:p-10 border shadow-lg">
       <!-- 🎨 FX 2: Fluid Mesh Gradient Canvas -->
-      <canvas id="heroMeshCanvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-55 rounded-m3-xl"></canvas>
-      <!-- ❄️ Hero Seasonal Particle Canvas -->
-      <canvas id="heroSnowCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-20 rounded-m3-xl"></canvas>
-      <div class="w-full relative z-10 space-y-3 sm:space-y-4">
-        <div style="background:var(--gb-hero-badge-bg);" class="noel-hover-ring inline-flex items-center gap-2 px-3 py-1 rounded-full backdrop-blur-xs text-[11px] sm:text-xs font-bold gb-text-title border gb-border-card cursor-default">
-          <span id="heroBadgeLeft">🎄</span> <span id="heroBadgeText">Giáng Sinh Ấm Áp · Gấu Bông Quận 7</span> <span id="heroBadgeRight">❄️</span>
+      <canvas id="heroMeshCanvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-55 rounded-2xl sm:rounded-m3-xl"></canvas>
+      <!-- ❄️ Hero Seasonal Particle Canvas (Behind text on mobile for clear legibility) -->
+      <canvas id="heroSnowCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-10 rounded-2xl sm:rounded-m3-xl"></canvas>
+      <div class="w-full relative z-20 space-y-2 sm:space-y-4">
+        <div style="background:var(--gb-hero-badge-bg);" class="noel-hover-ring inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full backdrop-blur-xs text-[10px] sm:text-xs font-bold gb-text-title border gb-border-card cursor-default max-w-full">
+          <span id="heroBadgeLeft" class="shrink-0">🎄</span>
+          <span id="heroBadgeText" class="truncate">Giáng Sinh Ấm Áp · Gấu Bông Q7</span>
+          <span id="heroBadgeRight" class="shrink-0">❄️</span>
         </div>
 
-        <h1 id="proxStage" class="select-none w-full space-y-1">
+        <h1 id="proxStage" class="select-none w-full space-y-0.5 sm:space-y-1">
           <span class="sr-only" id="heroTitleLine1">Gấu Bông Quận 7</span>
-          <div class="flex flex-wrap items-center gap-2.5 sm:gap-3.5">
+          <div class="flex items-center gap-2 sm:gap-3.5 flex-nowrap">
             <!-- Golden Blinking Christmas Light Bulb (auto hidden in non-bulb themes) -->
-            <svg id="heroNoelBulbSvg" width="46" height="46" viewBox="0 0 100 100" fill="none" class="shrink-0 sm:w-[54px] sm:h-[54px] overflow-visible" aria-hidden="true">
+            <svg id="heroNoelBulbSvg" width="46" height="46" viewBox="0 0 100 100" fill="none" class="shrink-0 w-9 h-9 sm:w-[54px] sm:h-[54px] overflow-visible" aria-hidden="true">
               <defs>
                 <radialGradient id="noelBulbRadial" cx="50%" cy="45%" r="55%">
                   <stop offset="0%" stop-color="#ffffff" />
@@ -1002,29 +1072,68 @@
                 <ellipse cx="40" cy="48" rx="4.5" ry="9" transform="rotate(-20 40 48)" fill="#ffffff" opacity="0.65" />
               </g>
             </svg>
-            <div class="flex-1 min-w-[230px]">
+            <!-- 🏮 Glowing Red & Gold Tết 2027 Lantern (visible when theme === 'tet') -->
+            <svg id="heroTetLanternSvg" style="display:none;" width="46" height="46" viewBox="0 0 100 100" fill="none" class="shrink-0 w-9 h-9 sm:w-[54px] sm:h-[54px] overflow-visible" aria-hidden="true">
+              <defs>
+                <radialGradient id="tetLanternGlow" cx="50%" cy="52%" r="52%">
+                  <stop offset="0%" stop-color="rgba(254, 240, 138, 0.96)" />
+                  <stop offset="50%" stop-color="rgba(239, 68, 68, 0.42)" />
+                  <stop offset="100%" stop-color="rgba(220, 38, 38, 0)" />
+                </radialGradient>
+                <radialGradient id="tetLanternBody" cx="45%" cy="42%" r="58%">
+                  <stop offset="0%" stop-color="#fef08a" />
+                  <stop offset="35%" stop-color="#ef4444" />
+                  <stop offset="85%" stop-color="#991b1b" />
+                  <stop offset="100%" stop-color="#7f1d1d" />
+                </radialGradient>
+              </defs>
+              <g class="noel-bulb-rays">
+                <circle cx="50" cy="52" r="44" fill="url(#tetLanternGlow)" />
+                <line x1="10" y1="52" x2="18" y2="52" stroke="#fde047" stroke-width="2.5" stroke-linecap="round" />
+                <line x1="82" y1="52" x2="90" y2="52" stroke="#fde047" stroke-width="2.5" stroke-linecap="round" />
+              </g>
+              <line x1="50" y1="4" x2="50" y2="20" stroke="#fbbf24" stroke-width="3.5" stroke-linecap="round" />
+              <circle cx="50" cy="11" r="4" fill="none" stroke="#fde047" stroke-width="2.5" />
+              <g class="noel-bulb-glow">
+                <rect x="36" y="19" width="28" height="7" rx="3" fill="#fbbf24" stroke="#78350f" stroke-width="1.2" />
+                <ellipse cx="50" cy="50" rx="28" ry="26" fill="url(#tetLanternBody)" stroke="#fbbf24" stroke-width="2.2" />
+                <ellipse cx="50" cy="50" rx="15" ry="26" fill="none" stroke="#fde047" stroke-width="1.4" opacity="0.85" />
+                <line x1="50" y1="24" x2="50" y2="76" stroke="#fde047" stroke-width="1.3" opacity="0.7" />
+                <!-- Diamond Gold Fortune Center -->
+                <polygon points="50,38 61,50 50,62 39,50" fill="#fbbf24" stroke="#7f1d1d" stroke-width="1.4" />
+                <text x="50" y="53.5" text-anchor="middle" font-size="10.5" font-weight="900" fill="#7f1d1d" font-family="Plus Jakarta Sans, sans-serif">TẾT</text>
+                <rect x="37" y="74" width="26" height="6" rx="2.5" fill="#fbbf24" stroke="#78350f" stroke-width="1.2" />
+              </g>
+              <!-- Silk Tassel -->
+              <line x1="45" y1="80" x2="42" y2="95" stroke="#ef4444" stroke-width="2.4" stroke-linecap="round" />
+              <line x1="50" y1="80" x2="50" y2="97" stroke="#fde047" stroke-width="2.6" stroke-linecap="round" />
+              <line x1="55" y1="80" x2="58" y2="95" stroke="#ef4444" stroke-width="2.4" stroke-linecap="round" />
+            </svg>
+            <div class="flex-1 min-w-0">
               <svg viewBox="0 0 640 80" class="w-full max-w-[560px] h-auto overflow-visible" role="img" aria-label="Gấu Bông Quận 7">
                 <text x="2" y="60" class="noel-svg-text noel-ghost-base">Gấu Bông Quận 7</text>
                 <text x="2" y="60" class="noel-svg-text noel-dash" pathLength="360" stroke="url(#noelGradText)">Gấu Bông Quận 7</text>
               </svg>
             </div>
           </div>
-          <span id="heroTitleLine2" style="font-size: clamp(1.15rem, 2.2vw, 1.95rem); color: var(--gb-hero-line2); text-shadow: 0 2px 14px rgba(253, 224, 71, 0.25);" class="font-cute font-bold block leading-snug">Quà Tặng Giáng Sinh, Người Yêu &amp; Tốt Nghiệp 🎁</span>
+          <span id="heroTitleLine2" style="font-size: clamp(1rem, 2.2vw, 1.95rem); color: var(--gb-hero-line2); text-shadow: 0 2px 14px rgba(253, 224, 71, 0.25);" class="font-cute font-bold block leading-snug">Quà Tặng Giáng Sinh, Người Yêu &amp; Tốt Nghiệp 🎁</span>
         </h1>
-        <p id="heroDescText" style="font-size: clamp(0.875rem, 1.15vw, 1.1rem);" class="w-full gb-text-body font-medium leading-relaxed">
-          Gửi gắm hơi ấm mùa đông qua từng bé gấu lông mềm mịn chuẩn xịn — món quà Noel ngọt ngào dành tặng <strong class="gb-text-title">người yêu, bạn gái</strong> hay <strong class="gb-text-title">mừng lễ tốt nghiệp ĐH Tôn Đức Thắng, RMIT</strong>. Ghé tiệm hoặc nhắn Zalo để được tư vấn chọn mẫu &amp; <strong class="gb-text-title">giao hỏa tốc 1–2h tận tay tại Quận 7!</strong>
+        <p id="heroDescText" class="w-full gb-text-body text-xs sm:text-[1.02rem] font-medium leading-snug sm:leading-relaxed line-clamp-3 sm:line-clamp-none">
+          Gấu lông mềm mịn chuẩn xịn tặng <strong class="gb-text-title">người yêu, bạn gái</strong> &amp; <strong class="gb-text-title">tốt nghiệp TDTU, RMIT</strong><span class="hidden sm:inline"> — gói quà &amp; thiệp chúc mừng miễn phí</span>, <strong class="gb-text-title">giao hỏa tốc 1–2h tận tay tại Quận 7!</strong>
         </p>
         
-        <!-- Value Propositions Chips -->
-        <div class="flex flex-wrap items-center gap-2 pt-1">
-          <div style="background:var(--gb-hero-badge-bg);" class="noel-hover-ring inline-flex items-center gap-1.5 px-3 py-1.5 rounded-m3-lg backdrop-blur-xs text-xs font-semibold gb-text-title border gb-border-card shadow-xs cursor-default">
-            <span class="material-symbols-outlined text-base gb-text-accent fill">verified</span> 100% Gòn sạch tinh khiết
+        <!-- Value Propositions Chips (2-col balanced grid on mobile, inline flex on desktop) -->
+        <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-1.5 sm:gap-2 pt-0.5">
+          <div style="background:var(--gb-hero-badge-bg);" class="noel-hover-ring inline-flex items-center justify-center sm:justify-start gap-1 sm:gap-1.5 px-2 sm:px-3 py-1 sm:py-1.5 rounded-xl sm:rounded-m3-lg backdrop-blur-xs text-[11px] sm:text-xs font-semibold gb-text-title border gb-border-card shadow-xs cursor-default truncate">
+            <span class="material-symbols-outlined text-sm sm:text-base gb-text-accent fill shrink-0">verified</span> <span class="truncate">100% Gòn sạch</span>
           </div>
-          <div style="background:var(--gb-hero-badge-bg);" class="noel-hover-ring inline-flex items-center gap-1.5 px-3 py-1.5 rounded-m3-lg backdrop-blur-xs text-xs font-semibold gb-text-title border gb-border-card shadow-xs cursor-default">
-            <span class="material-symbols-outlined text-base gb-text-accent fill">bolt</span> Ship hỏa tốc Q7 trong 1-2h
+          <div style="background:var(--gb-hero-badge-bg);" class="noel-hover-ring inline-flex items-center justify-center sm:justify-start gap-1 sm:gap-1.5 px-2 sm:px-3 py-1 sm:py-1.5 rounded-xl sm:rounded-m3-lg backdrop-blur-xs text-[11px] sm:text-xs font-semibold gb-text-title border gb-border-card shadow-xs cursor-default truncate">
+            <span class="material-symbols-outlined text-sm sm:text-base gb-text-accent fill shrink-0">bolt</span> <span class="truncate">Ship Q7 1-2h</span>
           </div>
-          <a href="https://gaubongquan7.com/huong-dan-mua-va-tim-duong" class="gb-btn-primary noel-hover-ring inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-m3-lg text-xs font-bold shadow-xs hover:shadow-m3-1 transition-all cursor-pointer active:scale-95">
-            <span class="material-symbols-outlined text-base">directions</span> Click hướng dẫn đường đi tới shop
+          <a href="https://gaubongquan7.com/huong-dan-mua-va-tim-duong" class="col-span-2 sm:col-span-1 gb-btn-primary noel-hover-ring inline-flex items-center justify-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-xl sm:rounded-m3-lg text-xs font-bold shadow-xs hover:shadow-m3-1 transition-all cursor-pointer active:scale-95">
+            <span class="material-symbols-outlined text-sm sm:text-base">directions</span>
+            <span class="sm:hidden">Hướng dẫn đường đi tới shop →</span>
+            <span class="hidden sm:inline">Click hướng dẫn đường đi tới shop</span>
           </a>
         </div>
       </div>
@@ -1037,23 +1146,23 @@
   
 
   <!-- View Mode Tabs & Search Bar (z-20 to sit cleanly above side pine garlands) -->
-  <section class="relative z-20 w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3 sm:py-4 space-y-3 sm:space-y-4 min-w-0">
+  <section class="relative z-20 w-full max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8 py-2.5 sm:py-4 space-y-2.5 sm:space-y-4 min-w-0">
     
-    <!-- Top Controls: View Switcher & Search Input (Mobile 50/50 split tabs) -->
-    <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 min-w-0">
+    <!-- Top Controls: View Switcher & Search Input -->
+    <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-2.5 sm:gap-3 min-w-0">
       
-      <!-- View Switcher Tabs (Responsive 2x2 on mobile, inline on desktop) -->
-      <div class="gb-pill w-full md:w-auto grid grid-cols-2 sm:grid-cols-4 md:inline-flex p-1 rounded-m3-full border shadow-[0_10px_24px_rgba(0,0,0,0.18)] text-center min-w-0">
-        <button id="tabModels" onclick="switchView('models')" class="tab-active noel-hover-ring marshmallow-btn px-2.5 sm:px-4 py-2 rounded-m3-full text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer">
-          <span>🧸</span> <span>Sản Phẩm</span> (<span id="modelCount">...</span>)
+      <!-- View Switcher Tabs (Compact 2x2 on mobile, inline pill strip on desktop) -->
+      <div class="gb-pill w-full md:w-auto grid grid-cols-2 sm:grid-cols-4 md:inline-flex p-1 gap-1 md:gap-0 rounded-2xl md:rounded-m3-full border shadow-[0_10px_24px_rgba(0,0,0,0.18)] text-center min-w-0">
+        <button id="tabModels" onclick="switchView('models')" class="tab-active noel-hover-ring marshmallow-btn px-2 sm:px-4 py-1.5 sm:py-2 rounded-xl md:rounded-m3-full text-[11px] sm:text-xs font-bold transition-all flex items-center justify-center gap-1 cursor-pointer whitespace-nowrap">
+          <span>🧸</span> <span class="hidden sm:inline">Sản Phẩm</span><span class="sm:hidden">Mẫu</span> (<span id="modelCount">...</span>)
         </button>
-        <button id="tabAllPhotos" onclick="switchView('photos')" class="tab-inactive noel-hover-ring marshmallow-btn px-2.5 sm:px-4 py-2 rounded-m3-full text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer">
+        <button id="tabAllPhotos" onclick="switchView('photos')" class="tab-inactive noel-hover-ring marshmallow-btn px-2 sm:px-4 py-1.5 sm:py-2 rounded-xl md:rounded-m3-full text-[11px] sm:text-xs font-bold transition-all flex items-center justify-center gap-1 cursor-pointer whitespace-nowrap">
           <span>📷</span> <span id="allPhotosLabelDesktop" class="hidden sm:inline">Ảnh Gấu Bông</span><span id="allPhotosLabelMobile" class="sm:hidden">Ảnh Gấu</span>
         </button>
-        <a href="blog.html" title="Blog Gấu Bông Q7 - Quà tặng người yêu & tốt nghiệp TDTU, RMIT" class="tab-inactive noel-hover-ring marshmallow-btn px-2.5 sm:px-4 py-2 rounded-m3-full text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer">
-          <span>📝</span> <span class="hidden sm:inline">Blog Quà Tặng</span><span class="sm:hidden">Blog</span>
+        <a href="blog.html" title="Blog Gấu Bông Q7 - Quà tặng người yêu & tốt nghiệp TDTU, RMIT" class="tab-inactive noel-hover-ring marshmallow-btn px-2 sm:px-4 py-1.5 sm:py-2 rounded-xl md:rounded-m3-full text-[11px] sm:text-xs font-bold transition-all flex items-center justify-center gap-1 cursor-pointer whitespace-nowrap">
+          <span id="navBlogIcon">📝</span> <span class="hidden sm:inline">Blog Quà Tặng</span><span class="sm:hidden">Blog Q7</span>
         </a>
-        <a href="https://gaubongquan7.com/huong-dan-mua-va-tim-duong#anh-that-tai-tiem" title="Xem ảnh giao hàng & ảnh thật 100% tại tiệm" class="tab-inactive noel-hover-ring marshmallow-btn px-2.5 sm:px-4 py-2 rounded-m3-full text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer">
+        <a href="https://gaubongquan7.com/huong-dan-mua-va-tim-duong#anh-that-tai-tiem" title="Xem ảnh giao hàng & ảnh thật 100% tại tiệm" class="tab-inactive noel-hover-ring marshmallow-btn px-2 sm:px-4 py-1.5 sm:py-2 rounded-xl md:rounded-m3-full text-[11px] sm:text-xs font-bold transition-all flex items-center justify-center gap-1 cursor-pointer whitespace-nowrap">
           <span>🛵</span> <span>Ảnh Giao Hàng</span>
         </a>
       </div>
@@ -1420,7 +1529,7 @@
     <canvas id="auroraCanvas"></canvas>
   </div>
   <!-- Footer -->
-  <footer class="gb-footer relative z-10 w-full border-t py-8 sm:py-10 mt-auto min-w-0 shadow-[0_-12px_36px_rgba(0,0,0,0.2)]">
+  <footer class="gb-footer relative z-10 w-full border-t pt-8 pb-20 sm:py-10 mt-auto min-w-0 shadow-[0_-12px_36px_rgba(0,0,0,0.2)]">
     <div class="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 space-y-6 text-center sm:text-left min-w-0">
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
         <div class="space-y-2">
@@ -1448,7 +1557,7 @@
       </div>
       <div class="pt-6 border-t gb-border-subtle flex flex-col sm:flex-row items-center justify-between gap-2 text-xs gb-text-muted">
         <span>© 2026 Gấu Bông Q7 (gaubongquan7.com). Thiết kế chuẩn Google Material 3. Báo giá trực tiếp qua Zalo / Fanpage.</span>
-        <span id="siteVersionBadge" class="gb-pill border inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold gb-text-accent">v2026.12.15-01</span>
+        <span id="siteVersionBadge" class="gb-pill border inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold gb-text-accent">v2026.12.16-01</span>
       </div>
     </div>
   </footer>
@@ -1534,30 +1643,30 @@
   </div>
 
   <!-- Floating Action Buttons (FAB) -->
-  <div class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 flex flex-col items-center gap-2.5 sm:gap-3">
+  <div id="floatingActions" class="fixed bottom-2.5 right-2.5 sm:bottom-6 sm:right-6 z-40 flex flex-col items-center gap-1.5 sm:gap-3">
     <!-- Back to Top FAB -->
-    <button id="backToTopBtn" type="button" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" title="Lên đầu trang (Back to top)" aria-label="Lên đầu trang" class="hidden w-10 h-10 sm:w-11 sm:h-11 rounded-m3-full bg-white/95 backdrop-blur-xs text-rose-600 items-center justify-center shadow-m3-2 hover:scale-110 hover:bg-rose-50 transition-all border border-rose-200 cursor-pointer">
-      <span class="material-symbols-outlined text-xl">arrow_upward</span>
+    <button id="backToTopBtn" type="button" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" title="Lên đầu trang (Back to top)" aria-label="Lên đầu trang" class="hidden w-9 h-9 sm:w-11 sm:h-11 rounded-m3-full bg-white/95 backdrop-blur-xs text-rose-600 items-center justify-center shadow-m3-2 hover:scale-110 hover:bg-rose-50 transition-all border border-rose-200 cursor-pointer">
+      <span class="material-symbols-outlined text-lg sm:text-xl">arrow_upward</span>
     </button>
     <!-- Call Phone FAB -->
-    <a href="tel:0333870846" title="Gọi hotline" class="w-11 h-11 sm:w-13 sm:h-13 rounded-m3-full bg-white text-emerald-600 flex items-center justify-center shadow-m3-2 hover:scale-110 transition-transform border border-emerald-100">
-      <span class="material-symbols-outlined text-xl sm:text-2xl fill">call</span>
+    <a href="tel:0333870846" title="Gọi hotline" class="w-10 h-10 sm:w-13 sm:h-13 rounded-m3-full bg-white text-emerald-600 flex items-center justify-center shadow-m3-2 hover:scale-110 transition-transform border border-emerald-100">
+      <span class="material-symbols-outlined text-lg sm:text-2xl fill">call</span>
     </a>
     <!-- Messenger Fanpage Chat FAB -->
-    <a href="https://m.me/gaubongq7" target="_blank" rel="noopener noreferrer" title="Chat trực tiếp Fanpage Messenger" onclick="if(typeof trackGaubongEvent==='function') trackGaubongEvent('gaubongq7-click-messenger-fab')" class="relative group w-11 h-11 sm:w-13 sm:h-13 rounded-m3-full bg-[#0084FF] text-white flex items-center justify-center shadow-m3-2 hover:scale-110 transition-transform">
-      <span class="absolute right-14 sm:right-16 px-3 py-1 rounded-full text-xs font-bold bg-white text-[#0084FF] shadow-md border border-blue-100 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">Chat Fanpage 💬</span>
-      <svg class="w-6 h-6 sm:w-7 sm:h-7 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+    <a href="https://m.me/gaubongq7" target="_blank" rel="noopener noreferrer" title="Chat trực tiếp Fanpage Messenger" onclick="if(typeof trackGaubongEvent==='function') trackGaubongEvent('gaubongq7-click-messenger-fab')" class="relative group w-10 h-10 sm:w-13 sm:h-13 rounded-m3-full bg-[#0084FF] text-white flex items-center justify-center shadow-m3-2 hover:scale-110 transition-transform">
+      <span class="hidden sm:inline-block absolute right-16 px-3 py-1 rounded-full text-xs font-bold bg-white text-[#0084FF] shadow-md border border-blue-100 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">Chat Fanpage 💬</span>
+      <svg class="w-5 h-5 sm:w-7 sm:h-7 fill-current" viewBox="0 0 24 24" aria-hidden="true">
         <path d="M12 2C6.477 2 2 6.145 2 11.243c0 2.912 1.454 5.512 3.726 7.213V22l3.405-1.869c.909.252 1.872.388 2.869.388 5.523 0 10-4.145 10-9.243C22 6.145 17.523 2 12 2zm1.06 12.416-2.546-2.716-4.968 2.716 5.465-5.802 2.608 2.716 4.906-2.716-5.465 5.802z"/>
       </svg>
     </a>
     <!-- Zalo Chat FAB with pulse -->
-    <a href="https://zalo.me/0333870846" target="_blank" title="Nhắn Zalo tư vấn size & hỏi giá" class="relative group w-12 h-12 sm:w-14 sm:h-14 rounded-m3-full bg-m3-primary text-white flex items-center justify-center shadow-m3-3 hover:scale-110 transition-transform animate-wiggle">
-      <span class="absolute right-14 sm:right-16 px-3 py-1 rounded-full text-xs font-bold bg-white text-m3-primary shadow-md border border-pink-100 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">Tư vấn Zalo 24/7 ✨</span>
-      <span class="absolute -top-1 -right-1 flex h-4 w-4">
+    <a href="https://zalo.me/0333870846" target="_blank" title="Nhắn Zalo tư vấn size & hỏi giá" class="relative group w-11 h-11 sm:w-14 sm:h-14 rounded-m3-full bg-m3-primary text-white flex items-center justify-center shadow-m3-3 hover:scale-110 transition-transform animate-wiggle">
+      <span class="hidden sm:inline-block absolute right-16 px-3 py-1 rounded-full text-xs font-bold bg-white text-m3-primary shadow-md border border-pink-100 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">Tư vấn Zalo 24/7 ✨</span>
+      <span class="absolute -top-1 -right-1 flex h-3.5 w-3.5 sm:h-4 sm:w-4">
         <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75"></span>
-        <span class="relative inline-flex rounded-full h-4 w-4 bg-rose-500 text-[9px] text-white font-bold items-center justify-center">1</span>
+        <span class="relative inline-flex rounded-full h-3.5 w-3.5 sm:h-4 sm:w-4 bg-rose-500 text-[8px] sm:text-[9px] text-white font-bold items-center justify-center">1</span>
       </span>
-      <span class="material-symbols-outlined text-xl sm:text-2xl fill">chat</span>
+      <span class="material-symbols-outlined text-lg sm:text-2xl fill">chat</span>
     </a>
   </div>
 
@@ -1907,11 +2016,19 @@
       }
       const hTitle1 = (storeCfg.hero && storeCfg.hero.title1) || 'Gấu Bông Quận 7';
       const hTitle2 = (storeCfg.hero && storeCfg.hero.title2) || 'Quà Tặng Người Yêu & Tốt Nghiệp';
+      window._gbCustomNoelTitle2 = (storeCfg.hero && storeCfg.hero.title2) || '';
+      window._gbCustomNoelDesc = (storeCfg.hero && storeCfg.hero.desc) || '';
       renderProximityWords(document.getElementById('heroTitleLine1'), hTitle1);
-      renderProximityWords(document.getElementById('heroTitleLine2'), hTitle2);
-      if (storeCfg.hero && storeCfg.hero.desc) {
-        const descEl = document.getElementById('heroDescText');
-        if (descEl) descEl.textContent = storeCfg.hero.desc;
+      const activeCfg = window.GBQ7Theme ? window.GBQ7Theme.getTheme(siteTheme) : null;
+      const effectiveTitle2 = (siteTheme === 'noel' && window._gbCustomNoelTitle2) ? window._gbCustomNoelTitle2 : ((activeCfg && activeCfg.heroTitleLine2) || hTitle2);
+      renderProximityWords(document.getElementById('heroTitleLine2'), effectiveTitle2);
+      const descEl = document.getElementById('heroDescText');
+      if (descEl) {
+        if (siteTheme === 'noel' && window._gbCustomNoelDesc) {
+          descEl.textContent = window._gbCustomNoelDesc;
+        } else if (activeCfg && activeCfg.heroDesc) {
+          descEl.textContent = activeCfg.heroDesc;
+        }
       }
       if (storeCfg && storeCfg.watermark && typeof window.setGaubongWatermarkConfig === 'function') {
         window.setGaubongWatermarkConfig(storeCfg.watermark);
@@ -3039,17 +3156,101 @@
           wrapper.userData.santaHatTipPivot = tipPivot;
           wrapper.userData.hatSwayX = -0.78;
           wrapper.userData.hatSwayZ = 0;
+
+          // 🧧 Procedural 3D Tết 2027 Outfit (Mũ Khăn Đóng Đỏ-Vàng + Yếm Cổ Đồng Tiền May Mắn) for Penguin & Duck
+          const tetGroup = new THREE.Group();
+          const tetCrimsonMat = new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.45, metalness: 0.08 });
+          const tetGoldMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, roughness: 0.25, metalness: 0.72 });
+
+          // 1) Mũ Trạng Nguyên / Khăn Đóng Tết
+          const tetHatGroup = new THREE.Group();
+          if (type === 'duck') {
+            tetHatGroup.position.set(0, headTopY - 0.03, 0.24);
+            tetHatGroup.rotation.x = -0.08;
+            tetHatGroup.scale.setScalar(0.62);
+          } else {
+            tetHatGroup.position.set(0, headTopY - 0.015, -0.02);
+            tetHatGroup.rotation.x = -0.14;
+            tetHatGroup.scale.setScalar(0.72);
+          }
+          const tetBrim = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.052, 10, 24), tetGoldMat);
+          tetBrim.rotation.x = Math.PI / 2;
+          tetHatGroup.add(tetBrim);
+
+          const tetDome = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.23, 0.21, 20), tetCrimsonMat);
+          tetDome.position.y = 0.105;
+          tetHatGroup.add(tetDome);
+
+          const tetCapTop = new THREE.Mesh(new THREE.SphereGeometry(0.18, 18, 12, 0, Math.PI * 2, 0, Math.PI / 2), tetCrimsonMat);
+          tetCapTop.position.y = 0.21;
+          tetHatGroup.add(tetCapTop);
+
+          const tetFrontCoin = new THREE.Mesh(new THREE.CylinderGeometry(0.068, 0.068, 0.024, 18), tetGoldMat);
+          tetFrontCoin.rotation.x = Math.PI / 2;
+          tetFrontCoin.position.set(0, 0.11, 0.22);
+          tetHatGroup.add(tetFrontCoin);
+
+          const tetKnot = new THREE.Mesh(new THREE.SphereGeometry(0.052, 12, 12), tetGoldMat);
+          tetKnot.position.set(0, 0.38, 0);
+          tetHatGroup.add(tetKnot);
+
+          const tetTasselPivot = new THREE.Group();
+          tetTasselPivot.position.set(0, 0.38, -0.02);
+          tetTasselPivot.rotation.x = -0.55;
+          const tetCord = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.16, 8), tetGoldMat);
+          tetCord.position.set(0, -0.08, 0);
+          tetTasselPivot.add(tetCord);
+          const tetTassel = new THREE.Mesh(new THREE.ConeGeometry(0.048, 0.16, 12), tetCrimsonMat);
+          tetTassel.position.set(0, -0.20, 0);
+          tetTasselPivot.add(tetTassel);
+          tetHatGroup.add(tetTasselPivot);
+          tetGroup.add(tetHatGroup);
+
+          // 2) Yếm / Cổ Áo Dài Tết Đỏ Viền Vàng + Đồng Xu Vàng
+          const collarGroup = new THREE.Group();
+          const bodyHeight = (box.max.y - box.min.y) * s;
+          if (type === 'duck') {
+            collarGroup.position.set(0, -0.52 + bodyHeight * 0.50, 0.08);
+            collarGroup.scale.setScalar(0.84);
+          } else {
+            collarGroup.position.set(0, -0.52 + bodyHeight * 0.56, 0.03);
+            collarGroup.scale.setScalar(0.95);
+          }
+          const collarRing = new THREE.Mesh(new THREE.TorusGeometry(0.31, 0.055, 10, 26), tetCrimsonMat);
+          collarRing.rotation.x = Math.PI / 2 - 0.14;
+          collarGroup.add(collarRing);
+
+          const collarTrim = new THREE.Mesh(new THREE.TorusGeometry(0.33, 0.018, 8, 26), tetGoldMat);
+          collarTrim.rotation.x = Math.PI / 2 - 0.14;
+          collarTrim.position.y = -0.025;
+          collarGroup.add(collarTrim);
+
+          const chestCharm = new THREE.Mesh(new THREE.CylinderGeometry(0.082, 0.082, 0.025, 18), tetGoldMat);
+          chestCharm.rotation.x = Math.PI / 2;
+          chestCharm.position.set(0, -0.09, 0.34);
+          collarGroup.add(chestCharm);
+
+          const chestCore = new THREE.Mesh(new THREE.BoxGeometry(0.042, 0.042, 0.032), tetCrimsonMat);
+          chestCore.position.set(0, -0.09, 0.34);
+          collarGroup.add(chestCore);
+
+          tetGroup.add(collarGroup);
+          tetGroup.visible = (typeof siteTheme !== 'undefined' && siteTheme === 'tet');
+          wrapper.add(tetGroup);
+          wrapper.userData.tetCostumeGroup = tetGroup;
+          wrapper.userData.tetTasselPivot = tetTasselPivot;
         }
 
         loadedModels[type] = wrapper;
         return wrapper;
       }
 
-      window.updateMascotThemeHat = function(isNoel) {
+      window.updateMascotThemeHat = function(themeMode) {
+        const mode = (typeof themeMode === 'string') ? themeMode : (themeMode ? 'noel' : 'sakura');
         Object.values(loadedModels).forEach(m => {
-          if (m && m.userData && m.userData.santaHatGroup) {
-            m.userData.santaHatGroup.visible = isNoel;
-          }
+          if (!m || !m.userData) return;
+          if (m.userData.santaHatGroup) m.userData.santaHatGroup.visible = (mode === 'noel');
+          if (m.userData.tetCostumeGroup) m.userData.tetCostumeGroup.visible = (mode === 'tet');
         });
       };
 
@@ -3292,9 +3493,8 @@
         // Animate alternating left/right leg stride on active 3D mesh
         const activeModel = mascotRoot.children[0];
         if (activeModel && activeModel.userData) {
-          // 🎅 Secondary follow-through sway on Santa Hat pom-pom tip
-          if (activeModel.userData.santaHatTipPivot) {
-            const pivot = activeModel.userData.santaHatTipPivot;
+          // 🎅🧧 Secondary follow-through sway on Santa Hat / Tet Cap Tassel
+          if (activeModel.userData.santaHatTipPivot || activeModel.userData.tetTasselPivot) {
             let targetHatX = -0.78;
             let targetHatZ = 0;
             if (autoPlayState === 'dancing') {
@@ -3310,8 +3510,14 @@
             }
             activeModel.userData.hatSwayX += (targetHatX - activeModel.userData.hatSwayX) * 0.22;
             activeModel.userData.hatSwayZ += (targetHatZ - activeModel.userData.hatSwayZ) * 0.22;
-            pivot.rotation.x = activeModel.userData.hatSwayX;
-            pivot.rotation.z = activeModel.userData.hatSwayZ;
+            if (activeModel.userData.santaHatTipPivot) {
+              activeModel.userData.santaHatTipPivot.rotation.x = activeModel.userData.hatSwayX;
+              activeModel.userData.santaHatTipPivot.rotation.z = activeModel.userData.hatSwayZ;
+            }
+            if (activeModel.userData.tetTasselPivot) {
+              activeModel.userData.tetTasselPivot.rotation.x = activeModel.userData.hatSwayX * 0.55 - 0.15;
+              activeModel.userData.tetTasselPivot.rotation.z = activeModel.userData.hatSwayZ * 1.15;
+            }
           }
 
           if (activeModel.userData.legMeshes) {
@@ -3351,10 +3557,24 @@
 
     function syncSiteThemeEffects(cfg) {
       siteTheme = (cfg && cfg.id) || siteTheme;
-      const showHat = (cfg && cfg.showMascotHat !== undefined) ? !!cfg.showMascotHat : (siteTheme !== 'sakura');
+
+      const heroLine2El = document.getElementById('heroTitleLine2');
+      if (heroLine2El && cfg) {
+        const nextT2 = (siteTheme === 'noel' && window._gbCustomNoelTitle2) ? window._gbCustomNoelTitle2 : (cfg.heroTitleLine2 || '');
+        if (nextT2) heroLine2El.textContent = nextT2;
+      }
+      const heroDescEl = document.getElementById('heroDescText');
+      if (heroDescEl && cfg) {
+        const nextDesc = (siteTheme === 'noel' && window._gbCustomNoelDesc) ? window._gbCustomNoelDesc : (cfg.heroDesc || '');
+        if (nextDesc) heroDescEl.textContent = nextDesc;
+      }
+      const blogIconEl = document.getElementById('navBlogIcon');
+      if (blogIconEl && cfg && cfg.icon) {
+        blogIconEl.textContent = cfg.id === 'sakura' ? '📝' : cfg.icon;
+      }
 
       if (typeof window.updateMascotThemeHat === 'function') {
-        window.updateMascotThemeHat(showHat);
+        window.updateMascotThemeHat(siteTheme);
       }
       if (window._pastelEnginesReady) {
         if (typeof buildSakuraSprites === 'function') {
@@ -3436,7 +3656,9 @@
 
     function buildSakuraSprites() {
       const blurLevels = { 0: 0, 1: 0.9, 2: 1.8, 3: 3.0 };
-      const isSakura = (typeof siteTheme !== 'undefined' && siteTheme === 'sakura');
+      const mode = (typeof siteTheme !== 'undefined' ? siteTheme : 'noel');
+      const isSakura = mode === 'sakura';
+      const isTet = mode === 'tet';
       Object.keys(blurLevels).forEach(lvl => {
         const blurPx = blurLevels[lvl];
         sakuraSprites[lvl] = [0, 1, 2].map(variant => {
@@ -3459,6 +3681,36 @@
             ctx.bezierCurveTo(10, -8, 10, 6, 0, 11);
             ctx.bezierCurveTo(-10, 6, -10, -8, 0, -10);
             ctx.fill();
+            return c;
+          }
+
+          if (isTet) {
+            // 🧨 Xác Pháo Đỏ & Kim Tuyến Vàng Tết 2027
+            if (variant === 0) {
+              ctx.rotate(-0.35);
+              ctx.fillStyle = '#ef4444';
+              ctx.beginPath();
+              ctx.roundRect ? ctx.roundRect(-8, -4.5, 16, 9, 1.5) : ctx.rect(-8, -4.5, 16, 9);
+              ctx.fill();
+              ctx.fillStyle = 'rgba(254, 202, 202, 0.55)';
+              ctx.fillRect(-6, -2.5, 12, 2);
+            } else if (variant === 1) {
+              ctx.rotate(0.42);
+              ctx.fillStyle = '#b91c1c';
+              ctx.fillRect(-7, -3.5, 14, 7);
+              ctx.fillStyle = '#fbbf24';
+              ctx.fillRect(-7, -3.5, 3, 7);
+            } else {
+              ctx.rotate(0.25);
+              ctx.fillStyle = '#fbbf24';
+              ctx.beginPath();
+              ctx.moveTo(0, -7);
+              ctx.lineTo(7, 0);
+              ctx.lineTo(0, 7);
+              ctx.lineTo(-7, 0);
+              ctx.closePath();
+              ctx.fill();
+            }
             return c;
           }
 
@@ -3545,7 +3797,8 @@
 
       sakuraPetals = [];
       const baseCount = Number(sakuraSettings.count) || 80;
-      const count = window.innerWidth < 640 ? Math.max(8, Math.round(baseCount * 0.5)) : baseCount;
+      const isMobileVw = window.innerWidth < 640;
+      const count = isMobileVw ? Math.max(8, Math.round(baseCount * 0.42)) : baseCount;
       const minS = Number(sakuraSettings.minSize) || 6;
       const maxS = Math.max(minS, Number(sakuraSettings.maxSize) || 24);
       const speedMult = Number(sakuraSettings.speedMultiplier) || 1.0;
@@ -3564,7 +3817,7 @@
         // Phép chiếu phối cảnh: scale = f / z, chuẩn hoá vào [minS, maxS]
         const rawProj = FOCAL_LENGTH / z; // ~ [0.43, 2.57]
         const normT = Math.max(0, Math.min(1, (rawProj - 0.43) / (2.57 - 0.43)));
-        const targetPx = minS + normT * (maxS - minS);
+        const targetPx = (minS + normT * (maxS - minS)) * (isMobileVw ? 0.72 : 1);
         const depthScale = targetPx / 12;
 
         // Multi-plane Z-occlusion theo độ sâu z
@@ -3941,6 +4194,25 @@
     let activeHotspotCoords = [];
 
     function renderHotspotFlowerSvg(palette) {
+      if (typeof siteTheme !== 'undefined' && siteTheme === 'tet') {
+        return `
+          <svg viewBox="-30 -30 60 60" style="transform:rotate(${palette.rot}deg)" aria-hidden="true">
+            <!-- Dây Pháo Đỏ Đuôi Vàng Tết -->
+            <path d="M0,-25 L0,-16" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="0" cy="-16" r="3.2" fill="#fbbf24"/>
+            <!-- 3 Ống Pháo Đỏ Viền Vàng -->
+            <rect x="-12" y="-13" width="8" height="24" rx="2.5" fill="#dc2626" stroke="#fbbf24" stroke-width="1.3" transform="rotate(-12 -8 0)"/>
+            <rect x="-4" y="-14" width="8" height="26" rx="2.5" fill="#ef4444" stroke="#fde047" stroke-width="1.4"/>
+            <rect x="4" y="-13" width="8" height="24" rx="2.5" fill="#b91c1c" stroke="#fbbf24" stroke-width="1.3" transform="rotate(12 8 0)"/>
+            <rect x="-4" y="-8" width="8" height="2.6" fill="#fbbf24"/>
+            <rect x="-4" y="4" width="8" height="2.6" fill="#fbbf24"/>
+            <!-- Ngòi Cháy Lấp Lánh -->
+            <path d="M0,12 Q3,18 -2,22" fill="none" stroke="#fde047" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="-2" cy="22" r="3.2" fill="#fde047"/>
+            <circle cx="-2" cy="22" r="1.5" fill="#ffffff"/>
+          </svg>
+        `;
+      }
       if (typeof siteTheme !== 'undefined' && siteTheme === 'sakura') {
         const petals = [0, 72, 144, 216, 288].map(deg =>
           `<ellipse cx="0" cy="-12" rx="6.2" ry="11" fill="#ffb7c5" stroke="#e86f93" stroke-width="1" transform="rotate(${deg})"/>`
@@ -3986,24 +4258,24 @@
       const vh = window.innerHeight;
       // 18 toạ độ tiềm năng dọc theo các tán hoa anh đào um tùm hai bên
       const candidates = [
-        { x: 24, y: Math.round(vh * 0.16) },
-        { x: vw - 72, y: Math.round(vh * 0.15) },
-        { x: 38, y: Math.round(vh * 0.28) },
-        { x: vw - 84, y: Math.round(vh * 0.27) },
-        { x: 22, y: Math.round(vh * 0.41) },
-        { x: vw - 70, y: Math.round(vh * 0.40) },
-        { x: 46, y: Math.round(vh * 0.54) },
-        { x: vw - 92, y: Math.round(vh * 0.52) },
-        { x: 24, y: Math.round(vh * 0.67) },
-        { x: vw - 74, y: Math.round(vh * 0.65) },
-        { x: 48, y: Math.round(vh * 0.80) },
-        { x: vw - 96, y: Math.round(vh * 0.78) },
-        { x: 96, y: Math.round(vh * 0.14) },
-        { x: vw - 144, y: Math.round(vh * 0.14) },
-        { x: 108, y: Math.round(vh * 0.34) },
-        { x: vw - 154, y: Math.round(vh * 0.33) },
-        { x: 98, y: Math.round(vh * 0.59) },
-        { x: vw - 146, y: Math.round(vh * 0.58) }
+        { x: 10, y: Math.round(vh * 0.14) },
+        { x: vw - 56, y: Math.round(vh * 0.14) },
+        { x: 14, y: Math.round(vh * 0.28) },
+        { x: vw - 60, y: Math.round(vh * 0.27) },
+        { x: 10, y: Math.round(vh * 0.43) },
+        { x: vw - 56, y: Math.round(vh * 0.42) },
+        { x: 16, y: Math.round(vh * 0.58) },
+        { x: vw - 62, y: Math.round(vh * 0.56) },
+        { x: 12, y: Math.round(vh * 0.72) },
+        { x: vw - 60, y: Math.round(vh * 0.70) },
+        { x: 24, y: Math.round(vh * 0.84) },
+        { x: 76, y: Math.round(vh * 0.12) },
+        { x: vw - 122, y: Math.round(vh * 0.12) },
+        { x: 84, y: Math.round(vh * 0.34) },
+        { x: vw - 130, y: Math.round(vh * 0.33) },
+        { x: 78, y: Math.round(vh * 0.62) },
+        { x: vw - 126, y: Math.round(vh * 0.60) },
+        { x: 10, y: Math.max(76, Math.round(vh * 0.82)) }
       ];
 
       // Shuffle ngẫu nhiên nhẹ nhưng ổn định theo phiên
@@ -4011,15 +4283,15 @@
         window._hotspotSeedOrder = candidates.map((_, idx) => idx).sort(() => Math.random() - 0.5);
       }
 
-      const obstacles = Array.from(document.querySelectorAll('header, #heroBanner, section, #productGrid > div, footer, #floatingActions'));
-      const pad = 6;
+      const obstacles = Array.from(document.querySelectorAll('header, #floatingActions, #sortFilterBar, #categoryChipsBar, #productGrid > div, #preOrderGrid > div, #bigSizeGrid > div'));
+      const pad = 4;
       const size = 46;
       const placed = [];
 
       for (const idx of window._hotspotSeedOrder) {
         if (placed.length >= targetCount) break;
         const pt = candidates[idx];
-        if (pt.x < 8 || pt.x + size > vw - 8 || pt.y < 72 || pt.y + size > vh - 16) continue;
+        if (pt.x < 6 || pt.x + size > vw - 6 || pt.y < 68 || pt.y + size > vh - 16) continue;
 
         // Không chồng lên điểm khác
         if (placed.some(p => Math.hypot(p.x - pt.x, p.y - pt.y) < 68)) continue;
@@ -4039,18 +4311,76 @@
         }
       }
 
+      // Guarantee interactive corner firecrackers/baubles on tight viewports (e.g. 1280px laptop / mobile)
+      const fallbackSlots = [
+        { x: 10, y: 74 },
+        { x: vw - 56, y: 74 },
+        { x: 10, y: Math.min(vh - 64, Math.round(vh * 0.52)) },
+        { x: vw - 56, y: Math.min(vh - 220, Math.round(vh * 0.44)) }
+      ];
+      for (let fIdx = 0; fIdx < fallbackSlots.length && placed.length < Math.min(4, targetCount); fIdx++) {
+        const pt = fallbackSlots[fIdx];
+        if (pt.x < 6 || pt.x + size > vw - 6 || pt.y < 68 || pt.y + size > vh - 16) continue;
+        if (placed.some(p => Math.hypot(p.x - pt.x, p.y - pt.y) < 64)) continue;
+        const fabEl = document.getElementById('floatingActions');
+        if (fabEl) {
+          const fr = fabEl.getBoundingClientRect();
+          if (!(pt.x + size + 8 < fr.left || pt.x - 8 > fr.right || pt.y + size + 8 < fr.top || pt.y - 8 > fr.bottom)) continue;
+        }
+        placed.push({ ...pt, palette: TREE_HOTSPOT_PALETTES[fIdx % TREE_HOTSPOT_PALETTES.length] });
+      }
+
       activeHotspotCoords = placed;
+      const hsTitle = (typeof siteTheme !== 'undefined' && siteTheme === 'tet')
+        ? 'Bấm vào dây pháo để đốt pháo nổ & rơi thêm xác pháo Tết 🧨💥'
+        : (typeof siteTheme !== 'undefined' && siteTheme === 'sakura')
+          ? 'Bấm vào hoa anh đào để rung cành rơi thêm cánh hoa 🌸'
+          : 'Bấm vào trái châu / ngôi sao để rung cây thông Noel 🎄❄️';
       container.innerHTML = placed.map((pt, i) => `
-        <button class="tree-shake-hotspot" style="left:${pt.x}px; top:${pt.y}px; animation-delay:${(i * 0.45).toFixed(2)}s;" onclick="triggerTreeShake(${pt.x + 23}, ${pt.y + 23})" title="Bấm vào trái châu / ngôi sao để rung cây thông Noel 🎄❄️">
+        <button class="tree-shake-hotspot" style="left:${pt.x}px; top:${pt.y}px; animation-delay:${(i * 0.45).toFixed(2)}s;" onclick="triggerTreeShake(${pt.x + 23}, ${pt.y + 23})" title="${hsTitle}">
           ${renderHotspotFlowerSvg(pt.palette)}
         </button>
       `).join('');
+    }
+
+    function spawnFirecrackerExplosionFx(ox, oy) {
+      const fxLayer = document.createElement('div');
+      fxLayer.style.cssText = `position:fixed; left:0; top:0; width:0; height:0; pointer-events:none; z-index:45;`;
+
+      const ring = document.createElement('div');
+      ring.style.cssText = `position:fixed; left:${ox}px; top:${oy}px; width:76px; height:76px; border-radius:9999px; border:4px solid #fde047; box-shadow:0 0 26px rgba(239,68,68,0.9), inset 0 0 18px rgba(251,191,36,0.85); animation:tetBoomShockwave 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;`;
+      fxLayer.appendChild(ring);
+
+      const label = document.createElement('div');
+      label.textContent = 'PÒM! 🧨';
+      label.style.cssText = `position:fixed; left:${ox}px; top:${oy}px; font-family:'Quicksand',sans-serif; font-weight:800; font-size:15px; color:#fde047; text-shadow:0 2px 10px rgba(153,27,27,0.95), 0 0 8px rgba(239,68,68,0.9); white-space:nowrap; animation:tetBoomText 0.72s ease-out forwards;`;
+      fxLayer.appendChild(label);
+
+      const sparkColors = ['#fde047', '#fbbf24', '#ef4444', '#ffffff'];
+      for (let s = 0; s < 14; s++) {
+        const ang = (Math.PI * 2 * s) / 14 + (Math.random() - 0.5) * 0.35;
+        const dist = 38 + Math.random() * 52;
+        const spark = document.createElement('span');
+        spark.style.cssText = `position:fixed; left:${ox}px; top:${oy}px; width:7px; height:7px; border-radius:9999px; background:${sparkColors[s % sparkColors.length]}; box-shadow:0 0 8px #fde047; --sx:${Math.round(Math.cos(ang) * dist)}px; --sy:${Math.round(Math.sin(ang) * dist)}px; animation:tetSparkFly 0.52s cubic-bezier(0.16, 1, 0.3, 1) forwards;`;
+        fxLayer.appendChild(spark);
+      }
+
+      document.body.appendChild(fxLayer);
+      setTimeout(() => fxLayer.remove(), 800);
     }
 
     function triggerTreeShake(originX, originY, isAutoPoke = false) {
       if (!isAutoPoke && typeof window.onHotspotManualClick === 'function') {
         window.onHotspotManualClick(originX, originY);
       }
+      const isTet = (typeof siteTheme !== 'undefined' && siteTheme === 'tet');
+      const ox = typeof originX === 'number' ? originX : window.innerWidth * 0.12;
+      const oy = typeof originY === 'number' ? originY : window.innerHeight * 0.25;
+
+      if (isTet) {
+        spawnFirecrackerExplosionFx(ox, oy);
+      }
+
       const svg = document.getElementById('sakuraTreeSvg');
       if (svg) {
         svg.classList.remove('tree-shaking');
@@ -4059,37 +4389,41 @@
         setTimeout(() => svg.classList.remove('tree-shaking'), 1100);
       }
 
-      // Thả thêm cánh hoa anh đào từ vị trí vừa bấm theo độ spread tuỳ chỉnh!
+      // Thả thêm tuyết / cánh hoa / xác pháo nổ tung từ vị trí vừa bấm!
       if (typeof sakuraPetals !== 'undefined' && sakuraActive) {
-        const ox = typeof originX === 'number' ? originX : window.innerWidth * 0.12;
-        const oy = typeof originY === 'number' ? originY : window.innerHeight * 0.25;
         const speedMult = (typeof sakuraSettings !== 'undefined' ? Number(sakuraSettings.speedMultiplier) : 1.0) || 1.0;
         const spreadMult = (typeof sakuraSettings !== 'undefined' ? Number(sakuraSettings.treeBurstSpread) : 1.0) || 1.0;
-        const burstCount = Math.round(36 * Math.max(0.6, Math.min(2.0, spreadMult)));
+        const baseBurst = isTet ? 52 : 36;
+        const burstCount = Math.round(baseBurst * Math.max(0.6, Math.min(2.0, spreadMult)));
 
         for (let i = 0; i < burstCount; i++) {
           const z = 200 + Math.random() * 750;
           const parallax = 450 / z;
           const layer = sakuraSettings.dofEnabled ? (z > 660 ? 'back' : (z > 460 ? 'mid' : 'front')) : 'front';
           const cocBucket = typeof computeCoCBucket === 'function' ? computeCoCBucket(z, 450) : 0;
-          const burstVx = (Math.random() - 0.5) * 6.5 * spreadMult * parallax;
-          const burstVy = (Math.random() * 1.8 + 0.4) * Math.max(0.8, spreadMult * 0.85) * parallax * speedMult;
+          const ang = Math.random() * Math.PI * 2;
+          const burstVx = isTet
+            ? Math.cos(ang) * (2.5 + Math.random() * 7.5) * spreadMult * parallax
+            : (Math.random() - 0.5) * 6.5 * spreadMult * parallax;
+          const burstVy = isTet
+            ? Math.sin(ang) * (2.0 + Math.random() * 6.0) * spreadMult * parallax - 1.2
+            : (Math.random() * 1.8 + 0.4) * Math.max(0.8, spreadMult * 0.85) * parallax * speedMult;
 
           sakuraPetals.push({
-            x: ox + (Math.random() - 0.5) * 150 * spreadMult,
-            y: oy + (Math.random() - 0.5) * 100 * spreadMult,
+            x: ox + (Math.random() - 0.5) * (isTet ? 36 : 150) * spreadMult,
+            y: oy + (Math.random() - 0.5) * (isTet ? 36 : 100) * spreadMult,
             z: z,
             parallax: parallax,
             layer: layer,
             cocBucket: cocBucket,
-            scale: Math.max(0.5, Math.min(2.0, parallax)),
-            opacity: 0.9,
+            scale: Math.max(0.45, Math.min(1.85, parallax)) * (window.innerWidth < 640 ? 0.72 : 1),
+            opacity: 0.94,
             baseSpeedY: (0.28 + Math.random() * 0.25) * parallax * speedMult,
             baseSpeedX: (Math.random() - 0.25) * 0.25 * parallax * speedMult,
             speedY: burstVy,
             speedX: burstVx,
             angle: Math.random() * Math.PI * 2,
-            rotSpeed: (Math.random() - 0.5) * 0.04,
+            rotSpeed: (Math.random() - 0.5) * (isTet ? 0.08 : 0.04),
             colorIdx: Math.floor(Math.random() * 3)
           });
         }
@@ -4137,6 +4471,7 @@
       function tick() {
         const w = c.parentElement.clientWidth;
         const h = c.parentElement.clientHeight;
+        const mode = (typeof siteTheme !== 'undefined' ? siteTheme : 'noel');
         ctx.clearRect(0, 0, w, h);
         for (let i = 0; i < flakes.length; i++) {
           const f = flakes[i];
@@ -4145,7 +4480,33 @@
           f.x += Math.sin(f.phase) * 0.55;
           f.rot += f.vRot;
           if (f.y > h + 12) flakes[i] = makeFlake(false);
-          if (f.crystal) {
+
+          if (mode === 'tet') {
+            ctx.save();
+            ctx.translate(f.x, f.y);
+            ctx.rotate(f.rot);
+            const cw = Math.max(4, f.r * 2.1);
+            const ch = Math.max(2.2, f.r * 1.05);
+            ctx.fillStyle = f.crystal
+              ? `rgba(239, 68, 68, ${Math.min(0.95, f.alpha + 0.15)})`
+              : `rgba(251, 191, 36, ${Math.min(0.95, f.alpha + 0.15)})`;
+            ctx.fillRect(-cw / 2, -ch / 2, cw, ch);
+            ctx.restore();
+          } else if (mode === 'sakura') {
+            ctx.save();
+            ctx.translate(f.x, f.y);
+            ctx.rotate(f.rot);
+            ctx.fillStyle = f.crystal
+              ? `rgba(255, 183, 197, ${Math.min(0.9, f.alpha)})`
+              : `rgba(244, 114, 182, ${Math.min(0.75, f.alpha)})`;
+            const pr = f.r * 1.15;
+            ctx.beginPath();
+            ctx.moveTo(0, -pr);
+            ctx.bezierCurveTo(pr, -pr * 0.6, pr, pr * 0.6, 0, pr);
+            ctx.bezierCurveTo(-pr, pr * 0.6, -pr, -pr * 0.6, 0, -pr);
+            ctx.fill();
+            ctx.restore();
+          } else if (f.crystal) {
             ctx.save();
             ctx.translate(f.x, f.y);
             ctx.rotate(f.rot);

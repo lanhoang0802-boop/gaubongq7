@@ -1,16 +1,16 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <meta name="gbq7-ver" content="v2026.12.15-01" />
+  <meta name="gbq7-ver" content="v2026.12.16-01" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Thống Kê & Phân Tích Chi Tiết - Gấu Bông Q7</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2332001e'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle'%3E🎄%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="themes/gbq7-theme.css?v=2026.12.15-01" />
-  <script src="themes/gbq7-themes.js?v=2026.12.15-01"></script>
+  <link rel="stylesheet" href="themes/gbq7-theme.css?v=2026.12.16-01" />
+  <script src="themes/gbq7-themes.js?v=2026.12.16-01"></script>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
@@ -426,7 +426,7 @@
           labels: ['Facebook / IG', 'Google / Maps', 'TikTok', 'Zalo', 'Trực tiếp / QR'],
           datasets: [{
             data: total === 0 ? [0, 0, 0, 0, 1] : data,
-            backgroundColor: ['#1877F2', '#EA4335', '#000000', '#0068FF', '#f43f5e'],
+            backgroundColor: ['#1877F2', '#EA4335', '#2dd4bf', '#0068FF', '#f43f5e'],
             borderWidth: 2,
             borderColor: t.chartBorder
           }]

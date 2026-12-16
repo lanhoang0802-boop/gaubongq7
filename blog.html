@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="vi" class="scroll-smooth">
 <head>
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
@@ -19,13 +19,13 @@
   <meta property="og:type" content="blog" />
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2332001e'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle'%3E🎄%3C/text%3E%3C/svg%3E" />
-  <meta name="gbq7-ver" content="v2026.12.15-01" />
+  <meta name="gbq7-ver" content="v2026.12.16-01" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="themes/gbq7-theme.css?v=2026.12.15-01" />
-  <script src="themes/gbq7-themes.js?v=2026.12.15-01"></script>
+  <link rel="stylesheet" href="themes/gbq7-theme.css?v=2026.12.16-01" />
+  <script src="themes/gbq7-themes.js?v=2026.12.16-01"></script>
   <script>
     tailwind.config = {
       theme: {
@@ -66,67 +66,67 @@
         box-shadow: 0 0 0 0 rgba(247, 183, 122, 0);
       }
     }
-    /* Costa UK Plum Noel Skin for Blog Cards & Badges (active under data-gbq7-theme="noel") */
-    [data-gbq7-theme="noel"] body.theme-noel-blog .blog-item:not(section),
-    [data-gbq7-theme="noel"] body.theme-noel-blog .blog-item article.bg-white,
-    [data-gbq7-theme="noel"] body.theme-noel-blog #seo-keywords-footer {
-      background-color: rgba(77, 9, 41, 0.94) !important;
-      border-color: rgba(247, 183, 122, 0.24) !important;
-      color: #fce2cc !important;
+    /* Dark Theme Skin (Costa Plum Noel & Crimson Tet) for Blog Cards & Badges */
+    :is([data-gbq7-theme="noel"], [data-gbq7-theme="tet"]) .blog-item:not(section),
+    :is([data-gbq7-theme="noel"], [data-gbq7-theme="tet"]) .blog-item article.bg-white,
+    :is([data-gbq7-theme="noel"], [data-gbq7-theme="tet"]) #seo-keywords-footer {
+      background-color: var(--gb-bg-card-solid) !important;
+      border-color: var(--gb-border-card) !important;
+      color: var(--gb-text-body) !important;
     }
-    [data-gbq7-theme="noel"] body.theme-noel-blog .blog-item h2,
-    [data-gbq7-theme="noel"] body.theme-noel-blog .blog-item h3,
-    [data-gbq7-theme="noel"] body.theme-noel-blog .blog-item strong,
-    [data-gbq7-theme="noel"] body.theme-noel-blog .blog-item .text-slate-900 {
-      color: #fffbf5 !important;
+    :is([data-gbq7-theme="noel"], [data-gbq7-theme="tet"]) .blog-item h2,
+    :is([data-gbq7-theme="noel"], [data-gbq7-theme="tet"]) .blog-item h3,
+    :is([data-gbq7-theme="noel"], [data-gbq7-theme="tet"]) .blog-item strong,
+    :is([data-gbq7-theme="noel"], [data-gbq7-theme="tet"]) .blog-item .text-slate-900 {
+      color: var(--gb-text-heading) !important;
     }
-    [data-gbq7-theme="noel"] body.theme-noel-blog .blog-item p,
-    [data-gbq7-theme="noel"] body.theme-noel-blog .blog-item li,
-    [data-gbq7-theme="noel"] body.theme-noel-blog .blog-item .text-slate-700,
-    [data-gbq7-theme="noel"] body.theme-noel-blog .blog-item .text-slate-600,
-    [data-gbq7-theme="noel"] body.theme-noel-blog .blog-item .text-slate-500,
-    [data-gbq7-theme="noel"] body.theme-noel-blog #seo-keywords-footer summary {
-      color: #fce2cc !important;
+    :is([data-gbq7-theme="noel"], [data-gbq7-theme="tet"]) .blog-item p,
+    :is([data-gbq7-theme="noel"], [data-gbq7-theme="tet"]) .blog-item li,
+    :is([data-gbq7-theme="noel"], [data-gbq7-theme="tet"]) .blog-item .text-slate-700,
+    :is([data-gbq7-theme="noel"], [data-gbq7-theme="tet"]) .blog-item .text-slate-600,
+    :is([data-gbq7-theme="noel"], [data-gbq7-theme="tet"]) .blog-item .text-slate-500,
+    :is([data-gbq7-theme="noel"], [data-gbq7-theme="tet"]) #seo-keywords-footer summary {
+      color: var(--gb-text-body) !important;
     }
-    [data-gbq7-theme="noel"] body.theme-noel-blog .blog-item [class*="bg-rose-50"],
-    [data-gbq7-theme="noel"] body.theme-noel-blog .blog-item [class*="bg-pink-50"],
-    [data-gbq7-theme="noel"] body.theme-noel-blog .blog-item [class*="bg-amber-50"],
-    [data-gbq7-theme="noel"] body.theme-noel-blog .blog-item [class*="bg-emerald-50"],
-    [data-gbq7-theme="noel"] body.theme-noel-blog .blog-item [class*="bg-sky-50"],
-    [data-gbq7-theme="noel"] body.theme-noel-blog .blog-item [class*="bg-slate-50"] {
-      background-color: rgba(50, 0, 30, 0.72) !important;
-      border-color: rgba(247, 183, 122, 0.28) !important;
-      color: #fce2cc !important;
+    :is([data-gbq7-theme="noel"], [data-gbq7-theme="tet"]) .blog-item [class*="bg-rose-50"],
+    :is([data-gbq7-theme="noel"], [data-gbq7-theme="tet"]) .blog-item [class*="bg-pink-50"],
+    :is([data-gbq7-theme="noel"], [data-gbq7-theme="tet"]) .blog-item [class*="bg-amber-50"],
+    :is([data-gbq7-theme="noel"], [data-gbq7-theme="tet"]) .blog-item [class*="bg-emerald-50"],
+    :is([data-gbq7-theme="noel"], [data-gbq7-theme="tet"]) .blog-item [class*="bg-sky-50"],
+    :is([data-gbq7-theme="noel"], [data-gbq7-theme="tet"]) .blog-item [class*="bg-slate-50"] {
+      background-color: var(--gb-bg-card-alt) !important;
+      border-color: var(--gb-border-subtle) !important;
+      color: var(--gb-text-body) !important;
     }
-    [data-gbq7-theme="noel"] body.theme-noel-blog .blog-item [class*="bg-rose-100"],
-    [data-gbq7-theme="noel"] body.theme-noel-blog .blog-item [class*="bg-amber-100"],
-    [data-gbq7-theme="noel"] body.theme-noel-blog .blog-item [class*="bg-purple-100"],
-    [data-gbq7-theme="noel"] body.theme-noel-blog .blog-item [class*="bg-slate-100"] {
-      background-color: rgba(50, 0, 30, 0.85) !important;
-      border: 1px solid rgba(247, 183, 122, 0.3) !important;
-      color: #f7b77a !important;
+    :is([data-gbq7-theme="noel"], [data-gbq7-theme="tet"]) .blog-item [class*="bg-rose-100"],
+    :is([data-gbq7-theme="noel"], [data-gbq7-theme="tet"]) .blog-item [class*="bg-amber-100"],
+    :is([data-gbq7-theme="noel"], [data-gbq7-theme="tet"]) .blog-item [class*="bg-purple-100"],
+    :is([data-gbq7-theme="noel"], [data-gbq7-theme="tet"]) .blog-item [class*="bg-slate-100"] {
+      background-color: var(--gb-bg-pill) !important;
+      border: 1px solid var(--gb-border-subtle) !important;
+      color: var(--gb-text-accent) !important;
     }
-    [data-gbq7-theme="noel"] body.theme-noel-blog .blog-item [class*="text-rose-"],
-    [data-gbq7-theme="noel"] body.theme-noel-blog .blog-item [class*="text-amber-"],
-    [data-gbq7-theme="noel"] body.theme-noel-blog .blog-item [class*="text-purple-"],
-    [data-gbq7-theme="noel"] body.theme-noel-blog .blog-item [class*="text-pink-"],
-    [data-gbq7-theme="noel"] body.theme-noel-blog .blog-item [class*="text-sky-"] {
-      color: #f7b77a !important;
+    :is([data-gbq7-theme="noel"], [data-gbq7-theme="tet"]) .blog-item [class*="text-rose-"],
+    :is([data-gbq7-theme="noel"], [data-gbq7-theme="tet"]) .blog-item [class*="text-amber-"],
+    :is([data-gbq7-theme="noel"], [data-gbq7-theme="tet"]) .blog-item [class*="text-purple-"],
+    :is([data-gbq7-theme="noel"], [data-gbq7-theme="tet"]) .blog-item [class*="text-pink-"],
+    :is([data-gbq7-theme="noel"], [data-gbq7-theme="tet"]) .blog-item [class*="text-sky-"] {
+      color: var(--gb-text-accent) !important;
     }
-    [data-gbq7-theme="noel"] body.theme-noel-blog .blog-item [class*="text-emerald-"] {
+    :is([data-gbq7-theme="noel"], [data-gbq7-theme="tet"]) .blog-item [class*="text-emerald-"] {
       color: #6ee7b7 !important;
     }
-    [data-gbq7-theme="noel"] body.theme-noel-blog .blog-item a.bg-rose-600 {
-      background-color: #f28832 !important;
-      color: #32001e !important;
+    :is([data-gbq7-theme="noel"], [data-gbq7-theme="tet"]) .blog-item a.bg-rose-600 {
+      background-color: var(--gb-accent) !important;
+      color: var(--gb-on-accent) !important;
     }
-    [data-gbq7-theme="noel"] body.theme-noel-blog .blog-item a.bg-rose-600:hover {
-      background-color: #f7b77a !important;
+    :is([data-gbq7-theme="noel"], [data-gbq7-theme="tet"]) .blog-item a.bg-rose-600:hover {
+      background-color: var(--gb-accent-hover) !important;
     }
-    [data-gbq7-theme="noel"] body.theme-noel-blog #seo-keywords-footer .rounded-full {
-      background-color: rgba(50, 0, 30, 0.78) !important;
-      border-color: rgba(247, 183, 122, 0.28) !important;
-      color: #fce2cc !important;
+    :is([data-gbq7-theme="noel"], [data-gbq7-theme="tet"]) #seo-keywords-footer .rounded-full {
+      background-color: var(--gb-bg-card-alt) !important;
+      border-color: var(--gb-border-subtle) !important;
+      color: var(--gb-text-body) !important;
     }
     article.sakura-jump-glow {
       animation: sakuraCardGlow 2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
@@ -185,7 +185,7 @@
         ← <span class="hidden sm:inline">Xem Toàn Bộ </span>Mẫu Gấu
       </a>
       <div class="hidden md:block font-cute font-bold text-base lg:text-lg gb-text-accent truncate">
-        🎄 Nhật Ký & Cẩm Nang Gấu Bông Q7
+        <span id="navBlogIcon">🎄</span> Nhật Ký &amp; Cẩm Nang Gấu Bông Q7
       </div>
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
         <button id="themeSwitchBtn" type="button" onclick="window.GBQ7Theme && window.GBQ7Theme.toggle()" class="gb-pill gb-pill-hover border inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-bold transition-colors cursor-pointer" title="Đổi giao diện Noel / Sakura">
@@ -213,7 +213,8 @@
         Tổng hợp các bài chia sẻ thực tế từ Fanpage <strong class="gb-text-accent">Gấu Bông Quận 7 TPHCM</strong> cùng cẩm nang chọn gấu bông, bó hoa gấu bông tặng lễ tốt nghiệp tại <strong class="gb-text-heading">Đại học Tôn Đức Thắng (TDTU)</strong>, <strong class="gb-text-heading">ĐH RMIT Nam Sài Gòn</strong>, khu vực <strong class="gb-text-heading">Tân Hưng – Tân Quy – Lotte Mart Quận 7</strong>.
       </p>
       <div class="flex flex-wrap gap-2 mt-5 text-xs font-bold">
-        <a href="#tim-shop-gaubongquan7" class="gb-btn-primary px-3.5 py-2 rounded-full shadow-xs">🆕 Ra Mắt gaubongquan7.com & fb.com/gaubongq7</a>
+        <a href="#theme-tet-2027-gau-bong-q7" class="gb-btn-primary px-3.5 py-2 rounded-full shadow-xs">🧧 Mới: Theme Tết 2026–2027 Đã Sẵn Sàng</a>
+        <a href="#tim-shop-gaubongquan7" class="gb-pill gb-pill-hover px-3.5 py-2 rounded-full">🌐 gaubongquan7.com & fb.com/gaubongq7</a>
         <a href="#tot-nghiep-tdtu-rmit" class="gb-pill gb-pill-hover px-3.5 py-2 rounded-full">🎓 Quà Tốt Nghiệp TDTU & RMIT</a>
         <a href="#tan-hung-lotte-q7" class="gb-pill gb-pill-hover px-3.5 py-2 rounded-full">📍 Gấu Bông Tân Hưng & Lotte Q7</a>
         <a href="#fanpage-posts" class="gb-pill gb-pill-hover px-3.5 py-2 rounded-full">📸 Bài Đăng Mới Từ Fanpage</a>
@@ -225,7 +226,7 @@
     <section class="gb-card-solid backdrop-blur-sm rounded-2xl px-4 py-3 shadow-xs flex flex-wrap items-center justify-between gap-3">
       <div class="flex flex-wrap items-center gap-1.5 text-xs font-bold">
         <span class="gb-text-muted mr-1">Lọc:</span>
-        <button type="button" onclick="setBlogFilter('all')" data-filter="all" class="blog-filter-btn gb-btn-primary px-3 py-1.5 rounded-full cursor-pointer transition-colors">Tất cả (<span id="blogCountAll">7</span>)</button>
+        <button type="button" onclick="setBlogFilter('all')" data-filter="all" class="blog-filter-btn gb-btn-primary px-3 py-1.5 rounded-full cursor-pointer transition-colors">Tất cả (<span id="blogCountAll">8</span>)</button>
         <button type="button" onclick="setBlogFilter('news')" data-filter="news" class="blog-filter-btn gb-pill gb-pill-hover px-3 py-1.5 rounded-full cursor-pointer transition-colors">🆕 Tin mới</button>
         <button type="button" onclick="setBlogFilter('guide')" data-filter="guide" class="blog-filter-btn gb-pill gb-pill-hover px-3 py-1.5 rounded-full cursor-pointer transition-colors">🎓 Cẩm nang Q7</button>
         <button type="button" onclick="setBlogFilter('fanpage')" data-filter="fanpage" class="blog-filter-btn gb-pill gb-pill-hover px-3 py-1.5 rounded-full cursor-pointer transition-colors">📸 Mẫu Fanpage</button>
@@ -242,7 +243,60 @@
     </section>
 
     <div id="blogFeedList" class="space-y-8">
-    <!-- BÀI MỚI HÔM NAY (04/12/2026): QUÀ TẶNG GIÁNG SINH & NOEL 2026 -->
+    <!-- BÀI MỚI HÔM NAY (16/12/2026): THEME TẾT 2026–2027 ĐÃ SẴN SÀNG CHO MỌI NGƯỜI -->
+    <article id="theme-tet-2027-gau-bong-q7" data-date="2026-12-16" data-cat="news" data-featured="1" class="blog-item bg-white rounded-3xl p-6 sm:p-8 border-2 border-rose-200 shadow-sm space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-rose-600">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded-full bg-rose-600 text-white">🧧 CẬP NHẬT MỚI · TẾT 2027</span>
+          <time datetime="2026-12-16" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200">📅 16/12/2026</time>
+          <span class="text-slate-500 font-semibold">· Giao diện Tết tương tác 3D trên gaubongquan7.com</span>
+        </div>
+        <span class="text-[11px] text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">🧨 Đốt pháo nổ ngay trên web</span>
+      </div>
+
+      <h2 class="text-xl sm:text-2xl font-cute font-bold text-slate-900 leading-snug">
+        Theme Tết 2026–2027 Đã Chính Thức Sẵn Sàng Cho Mọi Người Trên Gấu Bông Quận 7 — Bấm Đốt Pháo Đỏ &amp; Săn Quà Tết Sớm!
+      </h2>
+
+      <div class="space-y-3.5 text-sm text-slate-700 leading-relaxed">
+        <p>
+          Tin vui dành cho khách yêu của <strong>Gấu Bông Quận 7</strong>! Từ hôm nay (<strong>16/12/2026</strong>), bên cạnh không khí Giáng Sinh ấm áp (<strong>🎄 Noel</strong>) và sắc hồng nhẹ nhàng (<strong>🌸 Sakura</strong>), website <a href="https://gaubongquan7.com/" class="text-rose-600 font-bold underline">gaubongquan7.com</a> đã hoàn thiện và mở khóa chính thức <strong>giao diện Tết 2026–2027 (🧧 Tết 2027)</strong> để mọi người cùng trải nghiệm không khí du xuân ngay khi chọn gấu bông!
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 my-2 text-xs">
+          <div class="p-4 rounded-2xl bg-rose-50/80 border border-rose-200 space-y-1">
+            <div class="font-extrabold text-rose-700 text-sm">🧨 Đốt Pháo Đỏ &amp; Mưa Xác Pháo</div>
+            <p class="text-slate-600">Toàn bộ bông tuyết đổi thành xác pháo giấy đỏ – kim tuyến vàng bay 3D. Bấm trực tiếp vào các dây pháo quanh màn hình để pháo nổ <strong>“PÒM!”</strong> và rơi thêm xác pháo rộn ràng.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-amber-50/80 border border-amber-200 space-y-1">
+            <div class="font-extrabold text-amber-800 text-sm">🏮 Đèn Lồng Tết &amp; Mai Đào 2027</div>
+            <p class="text-slate-600">Tông đỏ nhung – vàng kim may mắn cùng đèn lồng chữ TẾT tỏa sáng trên Banner, cành mai vàng đào hồng rực rỡ và gọn đẹp mượt mà trên cả điện thoại lẫn máy tính.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-emerald-50/80 border border-emerald-200 space-y-1">
+            <div class="font-extrabold text-emerald-700 text-sm">🐧 Cánh Cụt &amp; Vịt Diện Đồ Tết</div>
+            <p class="text-slate-600">Hai bé linh vật 3D chạy theo con trỏ chuột (trên máy tính) cũng đã đội mũ khăn đóng đỏ viền vàng và đeo đồng tiền may mắn mừng xuân mới!</p>
+          </div>
+        </div>
+
+        <p>
+          Dù bạn đang chọn mua <strong>gấu bông quà Giáng Sinh</strong> ngay lúc này hay muốn xem trước mẫu <strong>Pre-Order</strong>, <strong>Big Size 90cm+</strong> chuẩn bị tặng người yêu, bạn bè, mừng tốt nghiệp TDTU / RMIT dịp đầu năm mới, bạn có thể bấm nút chuyển giao diện ngay trên thanh header của trang web bất cứ lúc nào — hoàn toàn miễn phí, gói quà &amp; viết thiệp tay chu đáo, <strong>giao hỏa tốc Quận 7 chỉ 1–2 giờ</strong>!
+        </p>
+
+        <div class="flex flex-wrap gap-2 pt-1">
+          <a href="index.html" onclick="if(window.GBQ7Theme)GBQ7Theme.apply('tet');" class="px-4 py-2 rounded-full text-xs font-bold bg-rose-600 text-white hover:bg-rose-700 shadow-xs">
+            🧧 Trải Nghiệm Theme Tết 2027 Ngay →
+          </a>
+          <button type="button" onclick="if(window.GBQ7Theme)GBQ7Theme.apply('tet');" class="px-4 py-2 rounded-full text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 cursor-pointer">
+            ✨ Xem Thử Theme Tết Ngay Tại Trang Này
+          </button>
+          <a href="https://zalo.me/0333870846" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-700 shadow-xs">
+            💬 Nhắn Zalo Chọn Quà &amp; Pre-Order
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <!-- BÀI MỚI (04/12/2026): QUÀ TẶNG GIÁNG SINH & NOEL 2026 -->
     <article id="qua-tang-giang-sinh-gau-bong-q7-2026" data-date="2026-12-04" data-cat="news" data-featured="1" class="blog-item bg-white rounded-3xl p-6 sm:p-8 border-2 border-rose-200 shadow-sm space-y-5">
       <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-rose-600">
         <div class="flex flex-wrap items-center gap-2">
@@ -626,6 +680,8 @@
       if (!container) return;
       const sortMode = (document.getElementById('blogSortSelect') && document.getElementById('blogSortSelect').value) || 'newest';
       const items = Array.from(container.children).filter(el => el.classList.contains('blog-item'));
+      const countAllEl = document.getElementById('blogCountAll');
+      if (countAllEl) countAllEl.textContent = String(items.length);
 
       items.sort((a, b) => {
         if (sortMode === 'featured') {

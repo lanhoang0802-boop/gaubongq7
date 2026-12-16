@@ -1,22 +1,22 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Cài Đặt Hiệu Ứng Tuyết Rơi / Hoa Anh Đào 3D - Gấu Bông Q7</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2332001e'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle'%3E❄️%3C/text%3E%3C/svg%3E" />
-  <meta name="gbq7-ver" content="v2026.12.15-01" />
+  <meta name="gbq7-ver" content="v2026.12.16-01" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,1,0" rel="stylesheet" />
-  <link rel="stylesheet" href="themes/gbq7-theme.css?v=2026.12.15-01" />
-  <script src="themes/gbq7-themes.js?v=2026.12.15-01"></script>
+  <link rel="stylesheet" href="themes/gbq7-theme.css?v=2026.12.16-01" />
+  <script src="themes/gbq7-themes.js?v=2026.12.16-01"></script>
   <style>
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
     }
-    [data-gbq7-theme="noel"] .glass-card .bg-rose-50\/70,
-    [data-gbq7-theme="noel"] .glass-card .bg-pink-50\/60 {
+    :is([data-gbq7-theme="noel"], [data-gbq7-theme="tet"]) .glass-card .bg-rose-50\/70,
+    :is([data-gbq7-theme="noel"], [data-gbq7-theme="tet"]) .glass-card .bg-pink-50\/60 {
       background: var(--gb-bg-card-alt) !important;
       border-color: var(--gb-border-subtle) !important;
     }
@@ -69,10 +69,10 @@
       </div>
 
       <!-- 1. Bật / Tắt Hoa Anh Đào -->
-      <div class="flex items-center justify-between p-3.5 rounded-2xl bg-rose-50/70 border border-rose-100">
+      <div class="gb-card-alt border flex items-center justify-between p-3.5 rounded-2xl">
         <div>
-          <div class="font-bold text-sm text-slate-900">Bật hiệu ứng Hoa Anh Đào</div>
-          <div class="text-xs text-slate-500">Tắt nếu muốn giao diện tĩnh hoàn toàn</div>
+          <div class="font-bold text-sm gb-text-heading">Bật hiệu ứng 3D rơi theo mùa</div>
+          <div class="text-xs gb-text-body">Tắt nếu muốn giao diện tĩnh hoàn toàn</div>
         </div>
         <label class="relative inline-flex items-center cursor-pointer">
           <input type="checkbox" id="optEnabled" class="sr-only peer" onchange="onSettingChange()">
@@ -81,10 +81,10 @@
       </div>
 
       <!-- 2. Bật / Tắt 3D Depth of Field -->
-      <div class="flex items-center justify-between p-3.5 rounded-2xl bg-pink-50/60 border border-rose-100">
+      <div class="gb-card-alt border flex items-center justify-between p-3.5 rounded-2xl">
         <div>
-          <div class="font-bold text-sm text-slate-900">Hiệu ứng 3D Depth of Field (2 Lớp)</div>
-          <div class="text-xs text-slate-500">Hoa rơi cả đằng sau & đằng trước thẻ sản phẩm, xa mờ gần rõ</div>
+          <div class="font-bold text-sm gb-text-heading">Hiệu ứng 3D Depth of Field (2 Lớp)</div>
+          <div class="text-xs gb-text-body">Hạt rơi cả đằng sau & đằng trước thẻ sản phẩm, xa mờ gần rõ</div>
         </div>
         <label class="relative inline-flex items-center cursor-pointer">
           <input type="checkbox" id="optDof" class="sr-only peer" onchange="onSettingChange()">
@@ -378,23 +378,28 @@
           if (p.x < -20) p.x = backCanvas.width + 20;
 
           const ctx = p.layer === 'back' ? backCtx : frontCtx;
-          const isSakura = window.GBQ7Theme && window.GBQ7Theme.getThemeId() === 'sakura';
+          const themeId = window.GBQ7Theme ? window.GBQ7Theme.getThemeId() : 'noel';
           ctx.save();
           ctx.globalAlpha = p.opacity;
           if (p.blur > 0) ctx.filter = `blur(${p.blur}px)`;
           ctx.translate(p.x, p.y);
           ctx.fillStyle = p.color;
-          if (!isSakura) {
-            const r = Math.max(2, p.size * 0.28);
-            ctx.beginPath();
-            ctx.arc(0, 0, r, 0, Math.PI * 2);
-            ctx.fill();
-          } else {
+          if (themeId === 'sakura') {
             ctx.rotate(p.angle);
             ctx.beginPath();
             ctx.moveTo(0, 0);
             ctx.bezierCurveTo(p.size / 2, -p.size / 2, p.size, 0, p.size / 2, p.size);
             ctx.bezierCurveTo(0, p.size / 2, -p.size / 2, 0, 0, 0);
+            ctx.fill();
+          } else if (themeId === 'tet') {
+            ctx.rotate(p.angle);
+            const w = Math.max(4, p.size * 0.7);
+            const h = Math.max(2.5, p.size * 0.36);
+            ctx.fillRect(-w / 2, -h / 2, w, h);
+          } else {
+            const r = Math.max(2, p.size * 0.28);
+            ctx.beginPath();
+            ctx.arc(0, 0, r, 0, Math.PI * 2);
             ctx.fill();
           }
           ctx.restore();
